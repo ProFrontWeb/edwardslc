@@ -1,0 +1,61 @@
+---
+import Seo from "../../components/Seo.astro";
+import Footer from "../../components/Footer.astro";
+import Navigation from "../../components/Navigation.astro";
+import TopBar from "../../components/TopBar.astro";
+---
+<html lang="en">
+<head>
+  <Seo />
+  <title>Lynchburg Lawn Care & Landscaping | Edwards</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Explore lawn mowing, fertilization, planting beds and landscape design in Lynchburg, VA. Request a tailored quote from Edwards Landscape Group." />
+  <link rel="icon" href="/assets/favicon.ico" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Lato:300,400,700&amp;display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700,800,900&amp;display=swap" />
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <TopBar />
+  <Navigation />
+  <main class="area-page">
+    <section class="area-hero" style="background-image: linear-gradient(90deg, rgba(4,30,20,.85), rgba(4,30,20,.18)), url('/assets/Service-Areas/lynchburg-banner.jpg');">
+      <div class="container"><p class="hero-eyebrow">Edwards Landscape Group · Lynchburg, Virginia</p><h1>A better-kept landscape, right here in Lynchburg</h1><p>From a compact city yard to a larger property on the edge of town, a well-planned routine makes outdoor space easier to enjoy.</p><a class="btn btn-primary" href="/contact">Request a quote</a></div>
+    </section>
+    <div class="area-content"><section class="area-intro"><div><p class="eyebrow">Lynchburg landscape planning</p><h2>Care that follows your property through the year</h2><p>Shady lawns, sunny slopes and busy walkways can call for different approaches even within the same yard. Tell us what is working and where maintenance is falling behind; we will discuss a practical scope for your Lynchburg property.</p></div><div class="photo-placeholder" role="img" aria-label="Lynchburg property photo placeholder"><span>Photo placeholder</span><small>Lynchburg property</small></div></section>
+<section class="area-services"><p class="eyebrow">Explore your options</p><h2>Services for Lynchburg properties</h2><p>Explore the services below, then contact us to discuss your property and confirm availability.</p><ul class="service-links"><li><a href="/services/mowing">Lawn mowing</a></li>
+<li><a href="/services/fertilization-weed-control">Fertilization &amp; weed control</a></li>
+<li><a href="/services/aeration-seeding">Aeration &amp; seeding</a></li>
+<li><a href="/services/fall-winter-cleanup">Fall &amp; winter cleanup</a></li>
+<li><a href="/services/mulching">Mulching</a></li>
+<li><a href="/services/bed-maintenance">Bed maintenance</a></li>
+<li><a href="/services/tree-shrub-care">Tree &amp; shrub care</a></li>
+<li><a href="/services/hardscaping">Hardscaping</a></li>
+<li><a href="/services/landscaping">Landscaping</a></li>
+<li><a href="/services/landscape-design">Landscape design</a></li></ul></section>
+<section class="area-details"><p class="eyebrow">A practical starting point</p><h2>Make an entrance worth coming home to</h2><p>A tidy lawn is only one part of the picture. Edging, shrubs, mulch and the transition from drive to front door all contribute to a property that feels cared for.</p><ul class="highlights"><li>Keep lawn edges and walkways neat with mowing and routine bed work.</li><li>Plan aeration, seeding and feeding around turf conditions.</li><li>Refresh planting areas or discuss a larger landscape improvement.</li></ul><div class="photo-placeholder" role="img" aria-label="Lynchburg landscape detail photo placeholder"><span>Photo placeholder</span><small>Lynchburg landscape detail</small></div></section>
+<section class="area-faq"><h2>Planning your visit in Lynchburg</h2><details><summary>What should I include when asking for a Lynchburg estimate?</summary><p>Send your address, the parts of the yard you want cared for and your priorities. We can discuss the work and availability.</p></details><details><summary>Can lawn and landscape work be discussed together?</summary><p>Yes. Tell us which turf, bed or project needs you want covered so we can consider them together.</p></details></section>
+      <section class="area-cta"><h2>Let's talk about your Lynchburg property</h2><p>Share your address and priorities; we will discuss the work and confirm service availability.</p><a class="btn btn-primary" href="/contact">Contact Edwards</a></section>
+    </div>
+  </main>
+  <Footer />
+  <script src="/js/jquery.min.js" is:inline></script>
+  <script src="/js/popper.min.js" is:inline></script>
+  <script src="/js/bootstrap.min.js" is:inline></script>
+  <script src="/js/jquery.waypoints.min.js" is:inline></script>
+  <script src="/js/main.js" is:inline></script>
+</body>
+</html>
+<style>
+.area-page{--accent:#1e5c43;color:#24362c;background:#fff}
+.area-hero{background-size:cover;background-position:center;min-height:480px;display:flex;align-items:center;padding:5rem 0;color:#fff}
+.area-hero .container{width:100%}.area-hero h1{color:#fff;max-width:780px;font-size:clamp(2.4rem,5vw,4.5rem);line-height:1.08}.area-hero p{color:#fff;max-width:700px;font-size:1.15rem}.hero-eyebrow{text-transform:uppercase;letter-spacing:.14em;font-weight:700}
+.area-content{max-width:1160px;margin:auto;padding:0 24px}.area-content>section{margin:4rem 0}.area-content h2{color:#163f2b}.eyebrow{color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:.09em}
+.photo-placeholder{min-height:230px;border:2px dashed #9aaea1;background:#f3f6f2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1rem;color:#405a4b}.photo-placeholder span{font-weight:700}.photo-placeholder small{display:block}
+.highlights li{padding:.45rem 0}.service-links{padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;list-style:none}.service-links a{display:block;padding:1rem;background:#f1f6f1;border-left:3px solid var(--accent);height:100%}
+.area-faq details{border-bottom:1px solid #d6e0d6;padding:1rem 0}.area-faq summary{cursor:pointer;font-weight:700;color:#163f2b}.area-cta{background:#153e2c;color:#fff;padding:3rem;text-align:center}.area-cta h2,.area-cta p{color:#fff}
+.area-intro{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center}.area-details{background:#edf5ee;padding:3rem;border-radius:6px}.area-details .highlights{columns:3;column-gap:2rem}
+@media(max-width:767px){.area-intro,.area-details{display:block}.area-details .highlights{display:block;columns:1}.area-details .photo-placeholder{margin-top:1.5rem}.service-links{grid-template-columns:1fr 1fr}.area-hero{min-height:420px}}
+</style>
