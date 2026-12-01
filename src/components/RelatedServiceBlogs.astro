@@ -13,8 +13,6 @@ const blogsForService = serviceBlogs.filter((blog) => blog.serviceTypes.includes
 const relatedPosts = blogsForService.map((blog) => ({
   ...blog,
   category: "Related article",
-  image: "/assets/bg_1.jpg",
-  imageAlt: "Freshly maintained lawn and landscaped beds",
 }));
 
 ---
