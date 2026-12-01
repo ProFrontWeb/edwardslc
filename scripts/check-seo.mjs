@@ -64,6 +64,13 @@ for (const file of pages) {
   assert.match(html, /<!--email_off-->[\s\S]*?mailto:Will@edwardscapes\.com[\s\S]*?<!--\/email_off-->/, `${route}: email exclusion survives build`);
   checked++;
 }
+const winterArticle = "/blogs/Winter-Lawn-Prep-Blog";
+for (const source of ["blog.html", "services/aeration-seeding.html", "services/fertilization-weed-control.html"]) {
+  assert(
+    read(path.join(root, source)).includes(`href="${winterArticle}"`),
+    `${source}: missing winter lawn prep link`,
+  );
+}
 assert.equal(locations.length, checked, "Sitemap contains unexpected pages");
 assert.match(read(path.join(root, "robots.txt")), /Sitemap: https:\/\/edwardscapes\.com\/sitemap\.xml/);
 console.log(`SEO checks passed for ${checked} pages: canonical URLs, sitemap, headings, descriptions, image alt text, local links, and email exclusions.`);
