@@ -41,8 +41,8 @@ export const serviceBlogs: ServiceBlog[] = [
   {
     title: "Winter Lawn Prep: Fertilization & Overseeding",
     href: "/blogs/Winter-Lawn-Prep-Blog",
-    image: "/assets/bg_2.jpg",
-    imageAlt: "Green lawn bordered by planting beds and mature shade trees",
+    image: "/assets/Blog/winter-lawn-prep-banner.jpg",
+    imageAlt: "A green lawn bordered by trees and golden leaves in late autumn",
     description:
       "Explore fertilization and overseeding steps to help prepare your lawn for winter and the following spring.",
     serviceTypes: ["aeration-seeding", "fertilization-weed-control"],
