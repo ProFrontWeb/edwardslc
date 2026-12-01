@@ -12,6 +12,7 @@ export type ServiceType =
 
 export interface ServiceBlog {
   title: string;
+  publishedAt: string;
   href: string;
   image: string;
   imageAlt: string;
@@ -19,9 +20,10 @@ export interface ServiceBlog {
   serviceTypes: ServiceType[];
 }
 
-export const serviceBlogs: ServiceBlog[] = [
+const blogs: ServiceBlog[] = [
   {
     title: "Summer to Fall Lawn Care: Help Your Lawn Recover",
+    publishedAt: "2026-10-05",
     href: "/blog/summer-to-fall-lawn-care",
     image: "/assets/Blog/Summer-to-fall-lawn.webp",
     imageAlt: "Green residential lawn with scattered leaves and trees turning gold in early fall",
@@ -31,6 +33,7 @@ export const serviceBlogs: ServiceBlog[] = [
   },
   {
     title: "Spring to Summer Lawn Care: A Healthy Transition",
+    publishedAt: "2026-05-05",
     href: "/blog/spring-to-summer-lawn-care",
     image: "/assets/bg_2.jpg",
     imageAlt: "Green lawn bordered by planting beds and mature shade trees",
@@ -40,6 +43,7 @@ export const serviceBlogs: ServiceBlog[] = [
   },
   {
     title: "Winter Lawn Prep: Fertilization & Overseeding",
+    publishedAt: "2025-11-28",
     href: "/blogs/Winter-Lawn-Prep-Blog",
     image: "/assets/Blog/winter-lawn-prep-banner.jpg",
     imageAlt: "A landscaper using a broadcast spreader on a lawn in late autumn",
@@ -49,6 +53,7 @@ export const serviceBlogs: ServiceBlog[] = [
   },
   {
     title: "From Winter to Spring: Smart Lawn Care for a Strong Start",
+    publishedAt: "2026-02-15",
     href: "/blog/winter-to-spring-lawn-care",
     image: "/assets/Blog/Winter-to-spring-transition.jpg",
     imageAlt: "Aerial view of a residential lawn with crosshatched mowing stripes",
@@ -57,3 +62,6 @@ export const serviceBlogs: ServiceBlog[] = [
     serviceTypes: [],
   }
 ];
+
+// ISO dates sort chronologically; use the same order on blog and service pages.
+export const serviceBlogs = blogs.sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
