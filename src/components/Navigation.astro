@@ -88,3 +88,29 @@
     </div>
   </nav>
 </header>
+
+<style>
+  /* Keep the full desktop navigation visible when the viewport is narrowed
+     by browser chrome, zoom, or a smaller window. */
+  @media (min-width: 992px) and (max-width: 1599.98px) {
+    .main-header .navbar-brand {
+      font-size: clamp(20px, 1.9vw, 28px);
+      margin-right: 0.5rem;
+    }
+
+    .main-header .navbar-brand img {
+      height: 44px;
+      width: auto;
+    }
+
+    .main-header .ftco-navbar-light .navbar-nav > .nav-item > .nav-link {
+      padding-left: clamp(6px, 0.7vw, 10px);
+      padding-right: clamp(6px, 0.7vw, 10px);
+      letter-spacing: 1px;
+    }
+
+    .main-header .nav-item.nav-cta .btn {
+      white-space: nowrap;
+    }
+  }
+</style>
