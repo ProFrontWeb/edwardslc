@@ -2,6 +2,12 @@
 
 Open `index.html` locally, or run `python3 -m http.server 8000` in this directory and visit `http://localhost:8000`. Navigation also works after extracting the ZIP without starting a server. These are review pages, not replacement production routes.
 
+## Cloudflare branch preview
+
+The root of the `codex/2027-responsive-wireframe` Pages deployment serves this wireframe. Use the **Branch Preview URL** in the Cloudflare PR comment; a commit-specific preview URL stays pinned to its original build. Only this exact branch selects the wireframe routes. Production and other branches still build the existing Astro site.
+
+To reproduce the branch build locally, run `CF_PAGES_BRANCH=codex/2027-responsive-wireframe npm run build` at the repository root and serve `dist/`.
+
 ## Editing
 
 Edit shared templates and content in `build.py`, styles and interactions in `assets/`, then run `python3 build.py` to regenerate the 21 static pages. No dependencies are required for a normal rebuild. An optional path to the original reference HTML re-extracts its artwork and requires Pillow with WebP support.
