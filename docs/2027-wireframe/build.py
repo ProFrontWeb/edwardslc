@@ -30,7 +30,38 @@ def heading(s): return '<h2>'+s+'</h2>'
 def sec(content,cls='',id=''): return f'<section class="section {cls}"'+(f' id="{id}"' if id else '')+'><div class="wrap">'+content+'</div></section>'
 def grid(items,cls=''): return f'<div class="grid {cls}">'+''.join(items)+'</div>'
 def card(k,title,body='',action='',media=''): return '<article class="card">'+media+eye(k)+'<h3>'+title+'</h3>'+para(body)+action+'</article>'
-def plate(label): return '<figure><div class="plate" aria-hidden="true"></div><figcaption>'+draft(label)+'</figcaption></figure>'
+images={
+ 'Homepage still image':('landscaping','Landscaped lawn and garden'),
+ 'Service overview':('landscaping','Landscaped lawn and garden'),
+ 'Gallery cover':('hardscaping','Stone hardscaping project'),
+ 'Owner portrait':('owner','William Edwards, owner'),
+ 'Owner photo':('owner','William Edwards, owner'),
+ 'Team photo':('team','Edwards team performing lawn maintenance'),
+ 'Approved project photo':('landscaping','Landscaped yard'),
+ 'Featured project':('hardscaping','Stone hardscaping project'),
+ 'Turf project image':('mowing','Freshly mowed lawn'),
+ 'Planting project image':('landscaping','Landscaped yard'),
+ 'Outdoor surface project image':('hardscaping','Stone patio'),
+ 'Garden bed project image':('bed-maintenance','Landscape bed maintenance'),
+ 'Resources header image':('mowing','Freshly mowed lawn'),
+ 'Lawn Mowing image':('mowing','Freshly mowed lawn'),
+ 'Aeration &amp; Seeding image':('aeration-seeding','Lawn aeration and seeding'),
+ 'Fertilization &amp; Weed Control image':('fertilization-weed-control','Lawn fertilization and weed control'),
+ 'Mulching image':('mulching','Mulched landscape beds'),
+ 'Bed Maintenance image':('bed-maintenance','Landscape bed maintenance'),
+ 'Tree &amp; Shrub Care image':('tree-shrub-care','Tree and shrub care'),
+ 'Fall &amp; Winter Cleanup image':('fall-winter-cleanup','Seasonal landscape cleanup'),
+ 'Hardscaping image':('hardscaping','Stone patio hardscape'),
+ 'Landscaping image':('landscaping','Landscaped yard'),
+ 'Landscape Design image':('landscape-design','Landscape design project'),
+}
+def photo(key,alt,eager=False):
+    return '<figure class="photo"><img src="@assets/photos/'+key+'.webp" width="1200" height="800" alt="'+escape(alt,quote=True)+'"'+(' fetchpriority="high"' if eager else ' loading="lazy"')+'></figure>'
+def plate(label):
+    if label in images:
+        key,alt=images[label]
+        return photo(key,alt,label=='Homepage still image')
+    return '<figure><div class="plate" aria-hidden="true"></div><figcaption>'+draft(label)+'</figcaption></figure>'
 def action(path,label): return link(path,draft(label)+' <span aria-hidden="true">↗</span>','btn')
 def tel(label='Call (434) 942-2455'):
     if label.startswith('Call '): label='<span class="call-short">Call Edwards</span><span class="call-full">'+label+'</span>'
@@ -49,7 +80,7 @@ def header(current):
     links=navlinks(nav,current)
     return '<a class="skip" href="#main">Skip to content</a><header><div class="head wrap">'+brand+'<nav class="wide" aria-label="Main navigation">'+links+'</nav><details class="menu"><summary>Menu</summary><nav aria-label="Mobile navigation">'+links+'</nav></details><div class="head-actions">'+tel() +action('contact','Request a Quote')+'</div></div></header>'
 def footer(current):
-    return '<footer><div class="wrap foot"><div>'+art('edwards-logo','Edwards Landscape Group, Inc.')+para(draft('Lawn and landscape care for Central Virginia.'))+para('Lynchburg, Virginia<br>'+tel('(434) 942-2455'))+'<div class="social">'+draft('Instagram')+' &nbsp; '+draft('Facebook')+'</div></div><div>'+eye('Explore')+'<nav aria-label="Footer">'+navlinks([nav[0],nav[1],nav[3],nav[4],('contact','Contact'),('privacy','Privacy policy')],current)+'</nav>'+eye('Accreditation')+'<a class="seal" href="https://www.bbb.org/us/va/lynchburg/profile/lawn-care/edwards-landscape-group-inc-0613-90039688/#sealclick"><img src="@assets/bbb.png" width="200" height="65" loading="lazy" alt="Edwards Landscape Group BBB business profile"></a>'+para(draft('Business hours to be confirmed.'))+'</div></div></footer>'
+    return '<footer><div class="wrap foot"><div>'+art('edwards-logo','Edwards Landscape Group, Inc.')+para(draft('Lawn and landscape care for Central Virginia.'))+para('Lynchburg, Virginia<br>'+tel('(434) 942-2455'))+'<div class="social"><a href="https://www.instagram.com/edwardslandscapegroup/">Instagram</a> &nbsp; <a href="https://www.facebook.com/profile.php?id=61571902403468">Facebook</a></div></div><div>'+eye('Explore')+'<nav aria-label="Footer">'+navlinks([nav[0],nav[1],nav[3],nav[4],('contact','Contact'),('privacy','Privacy policy')],current)+'</nav>'+eye('Accreditation')+'<a class="seal" href="https://www.bbb.org/us/va/lynchburg/profile/lawn-care/edwards-landscape-group-inc-0613-90039688/#sealclick"><img src="@assets/bbb.png" width="200" height="65" loading="lazy" alt="Edwards Landscape Group BBB business profile"></a>'+para('Hours: Monday–Saturday, 8 am–5 pm')+'</div></div></footer>'
 def page(path,title,desc,body):
     dest=ROOT/path/'index.html'
     dest.parent.mkdir(parents=True,exist_ok=True)
@@ -80,7 +111,7 @@ groups=[('Lawn care',services[:3]),('Landscape maintenance',services[3:7]),('Lan
 by={x[0]:x for x in services}
 def sl(k): return link('services/'+k,escape(by[k][1]))
 def crumbs(items): return '<nav class="crumb" aria-label="Breadcrumb">'+ ' / '.join(items)+'</nav>'
-def beforeafter(): return grid([plate('Before'),plate('After')],'two')
+def beforeafter(): return grid([photo('mowing','Mowed lawn'),photo('landscaping','Landscaped yard')],'two')
 categories=[('01 / Ongoing care','Lawn care &amp; mowing','Mowing, turf nutrition and seasonal seeding.','services#group-1','Explore lawn care'),('02 / Landscaping','Landscape design &amp; care','Planting, bed care and the design of outdoor spaces.','services#group-3','Explore landscaping'),('03 / Outdoor spaces','Hardscaping','Paths, patios and the surfaces that connect them.','services/hardscaping','Explore hardscaping')]
 page('','Lawn care & landscaping in Lynchburg, VA','Review the Lynchburg lawn care and landscaping homepage wireframe.',
     hero('Central Virginia',draft('Lawn care &amp; landscaping in Lynchburg, VA.'),draft('From the first spring cut to a new garden path, start with the care your property needs.'),'Homepage still image',actions(action('contact','Request a Quote'),link('services','Explore services','outline'))) +
@@ -120,14 +151,15 @@ articles=[
 ('blogs/Winter-Lawn-Prep-Blog','Winter Lawn Prep: Fertilization & Overseeding','2025-11-28','Seasonal care','aeration-seeding','Preparing turf for colder conditions')]
 topics=['Lawn care','Seasonal care','Landscape care','Projects and planning']
 articlecards=[]
-for path,title,date,topic,related,focus in articles:
-    articlecards.append(card(topic,escape(title),f'<time datetime="{date}">{date}</time>',link(path,'Read article: '+escape(title)),plate('Article image')).replace('<article ',f'<article data-topic="{topic}" '))
+article_photos=['summer-fall','spring-summer','winter-spring','winter-prep']
+for (path,title,date,topic,related,focus),image in zip(articles,article_photos):
+    articlecards.append(card(topic,escape(title),f'<time datetime="{date}">{date}</time>',link(path,'Read article: '+escape(title)),photo(image,'Image for '+title)).replace('<article ',f'<article data-topic="{topic}" '))
     page(path,title,'Article layout for '+title+' from Edwards Landscape Group in Lynchburg.',
-         hero(topic,escape(title),f'<time datetime="{date}">{date}</time>','Article header image',crumb=crumbs([link('','Home'),link('blog','Resources')]))+
+         hero(topic,escape(title),f'<time datetime="{date}">{date}</time>','Article header image',crumb=crumbs([link('','Home'),link('blog','Resources')])).replace(plate('Article header image'),photo(image,'Image for '+title))+
          sec(eye('Article layout')+heading(draft(focus))+para(draft('Editorial introduction and locally relevant guidance.'))+
              heading('Related service')+sl(related)+para(link('blog','Back to all resources →')))+quote())
 for topic,title,related in [('Landscape care','When to refresh mulch around established plants','mulching'),('Projects and planning','Planning the route of a garden path','hardscaping')]:
-    articlecards.append(card(topic,draft(title),draft('Proposed article for editorial review.'),sl(related),plate('Article image')).replace('<article ',f'<article data-topic="{topic}" '))
+    articlecards.append(card(topic,draft(title),draft('Proposed article for editorial review.'),sl(related),photo('mulching' if related=='mulching' else 'hardscaping','Landscape service example')).replace('<article ',f'<article data-topic="{topic}" '))
 page('blog','Lawn Care Tips & Resources for Lynchburg','Browse seasonal lawn care and landscape planning resources for Lynchburg and Central Virginia.',
      hero('Resources','Lawn Care Tips &amp; Resources',draft('Seasonal reading for the lawn, planting beds and outdoor projects ahead.'),'Resources header image')+
      sec(eye('Browse by topic')+heading(draft('Advice for every season.'))+filters(topics)+grid(articlecards))+quote())
@@ -141,6 +173,6 @@ fields=[field('first','First Name',auto='given-name'),field('last','Last Name',a
 checks=['Aeration and Seeding','Bed Maintenance','Seasonal Cleanup','Fertilization and Weed Control','Drainage','Landscape Design','Hardscaping','Mulching','Tree and Shrub Care','Weekly Mowing','Grading and Land Clearing','New Landscape Installs']
 form='<form id="quote-form"><p>Fields marked * are required. This preview does not send or save your information.</p>'+grid(fields,'two')+'<fieldset><legend>Which service(s) are you interested in?</legend>'+grid([check(x) for x in checks],'two')+'</fieldset><div class="field"><label for="message">Message</label><textarea id="message" rows="5"></textarea></div>'+check('I have a hard deadline for this project.')+check('By providing your phone number, you agree to receive text messages from Edwards Landscape Group.')+'<button class="btn" id="review" type="button" hidden>Check quote request</button><noscript>Enable JavaScript to check the form locally. Nothing will be sent.</noscript><p role="status" id="status"></p></form>'
 page('contact','Request a landscaping quote in Lynchburg, VA','Preview the Edwards Landscape Group contact form or call the Lynchburg office.',
-     sec(eye('Contact Edwards')+'<h1>Request a Quote</h1>'+para(draft('Tell us what you need and where your property is.'))+ '<div class="contact-grid">'+form+'<aside class="note">'+eye('Prefer to call?')+heading('Lynchburg, Virginia')+tel()+para(draft('Office hours and response time.'))+'</aside></div>','soft'))
+     sec(eye('Contact Edwards')+'<h1>Request a Quote</h1>'+para(draft('Tell us what you need and where your property is.'))+ '<div class="contact-grid">'+form+'<aside class="note">'+eye('Prefer to call?')+heading('Lynchburg, Virginia')+tel()+para('Monday–Saturday, 8 am–5 pm')+'</aside></div>','soft'))
 page('privacy','Privacy policy','Privacy policy review placeholder for Edwards Landscape Group.',
      sec(eye('Edwards Landscape Group')+'<h1>Privacy policy</h1>'+para(draft('Approved policy text to be inserted before launch.'))+link('contact','Contact Edwards')))
