@@ -154,10 +154,10 @@ articlecards=[]
 article_photos=['summer-fall','spring-summer','winter-spring','winter-prep']
 for (path,title,date,topic,related,focus),image in zip(articles,article_photos):
     articlecards.append(card(topic,escape(title),f'<time datetime="{date}">{date}</time>',link(path,'Read article: '+escape(title)),photo(image,'Image for '+title)).replace('<article ',f'<article data-topic="{topic}" '))
+    content=(ROOT/'content'/(path.split('/')[-1]+'.html')).read_text()
     page(path,title,'Article layout for '+title+' from Edwards Landscape Group in Lynchburg.',
          hero(topic,escape(title),f'<time datetime="{date}">{date}</time>','Article header image',crumb=crumbs([link('','Home'),link('blog','Resources')])).replace(plate('Article header image'),photo(image,'Image for '+title))+
-         sec(eye('Article layout')+heading(draft(focus))+para(draft('Editorial introduction and locally relevant guidance.'))+
-             heading('Related service')+sl(related)+para(link('blog','Back to all resources →')))+quote())
+         sec(content+heading('Related service')+sl(related)+para(link('blog','Back to all resources →')))+quote())
 for topic,title,related in [('Landscape care','When to refresh mulch around established plants','mulching'),('Projects and planning','Planning the route of a garden path','hardscaping')]:
     articlecards.append(card(topic,draft(title),draft('Proposed article for editorial review.'),sl(related),photo('mulching' if related=='mulching' else 'hardscaping','Landscape service example')).replace('<article ',f'<article data-topic="{topic}" '))
 page('blog','Lawn Care Tips & Resources for Lynchburg','Browse seasonal lawn care and landscape planning resources for Lynchburg and Central Virginia.',
