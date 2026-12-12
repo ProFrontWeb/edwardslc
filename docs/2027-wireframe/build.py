@@ -1,0 +1,178 @@
+"""Generate the offline-friendly review pages from shared templates. Not a production deploy."""
+import base64, io, os, re, sys
+from pathlib import Path
+from html import escape
+
+ROOT = Path(__file__).resolve().parent
+if not (ROOT/'assets/site.css').exists():
+    ROOT = ROOT.parents[1] / 'outputs/edwards-2027'
+ASSETS = ROOT / 'assets'
+ASSETS.mkdir(parents=True, exist_ok=True)
+if len(sys.argv)>1:
+    from PIL import Image
+    ref = Path(sys.argv[1]).expanduser().read_text()
+    for key, size in [('edwards-mark',120), ('edwards-logo',400), ('award-image',200)]:
+        encoded = re.search('--'+key+r':url\("data:image/[^;]+;base64,([^"]+)',ref)[1]
+        im = Image.open(io.BytesIO(base64.b64decode(encoded)))
+        im.thumbnail((size,size))
+        im.save(ASSETS/(key+'.webp'), 'WEBP', quality=88)
+
+def art(key, alt, lazy=True):
+    w,h={'edwards-mark':(119,120),'edwards-logo':(400,225),'award-image':(200,200)}[key]
+    return f'<img class="{key}" src="@assets/{key}.webp" width="{w}" height="{h}" alt="{alt}"'+(' loading="lazy"' if lazy else '')+'>'
+
+def link(path, label, cls=''):
+    return f'<a class="{cls}" href="@{path}">{label}</a>'
+def draft(s): return '<span class="marker">[Placeholder]</span> '+s
+def eye(s): return f'<p class="eye">{s}</p>'
+def para(s): return '<p>'+s+'</p>'
+def heading(s): return '<h2>'+s+'</h2>'
+def sec(content,cls='',id=''): return f'<section class="section {cls}"'+(f' id="{id}"' if id else '')+'><div class="wrap">'+content+'</div></section>'
+def grid(items,cls=''): return f'<div class="grid {cls}">'+''.join(items)+'</div>'
+def card(k,title,body='',action='',media=''): return '<article class="card">'+media+eye(k)+'<h3>'+title+'</h3>'+para(body)+action+'</article>'
+images={
+ 'Homepage still image':('landscaping','Landscaped lawn and garden'),
+ 'Service overview':('landscaping','Landscaped lawn and garden'),
+ 'Gallery cover':('hardscaping','Stone hardscaping project'),
+ 'Owner portrait':('owner','William Edwards, owner'),
+ 'Owner photo':('owner','William Edwards, owner'),
+ 'Team photo':('team','Edwards team performing lawn maintenance'),
+ 'Approved project photo':('landscaping','Landscaped yard'),
+ 'Featured project':('hardscaping','Stone hardscaping project'),
+ 'Turf project image':('mowing','Freshly mowed lawn'),
+ 'Planting project image':('landscaping','Landscaped yard'),
+ 'Outdoor surface project image':('hardscaping','Stone patio'),
+ 'Garden bed project image':('bed-maintenance','Landscape bed maintenance'),
+ 'Resources header image':('mowing','Freshly mowed lawn'),
+ 'Lawn Mowing image':('mowing','Freshly mowed lawn'),
+ 'Aeration &amp; Seeding image':('aeration-seeding','Lawn aeration and seeding'),
+ 'Fertilization &amp; Weed Control image':('fertilization-weed-control','Lawn fertilization and weed control'),
+ 'Mulching image':('mulching','Mulched landscape beds'),
+ 'Bed Maintenance image':('bed-maintenance','Landscape bed maintenance'),
+ 'Tree &amp; Shrub Care image':('tree-shrub-care','Tree and shrub care'),
+ 'Fall &amp; Winter Cleanup image':('fall-winter-cleanup','Seasonal landscape cleanup'),
+ 'Hardscaping image':('hardscaping','Stone patio hardscape'),
+ 'Landscaping image':('landscaping','Landscaped yard'),
+ 'Landscape Design image':('landscape-design','Landscape design project'),
+}
+def photo(key,alt,eager=False):
+    return '<figure class="photo"><img src="@assets/photos/'+key+'.webp" width="1200" height="800" alt="'+escape(alt,quote=True)+'"'+(' fetchpriority="high"' if eager else ' loading="lazy"')+'></figure>'
+def plate(label):
+    if label in images:
+        key,alt=images[label]
+        return photo(key,alt,label=='Homepage still image')
+    return '<figure><div class="plate" aria-hidden="true"></div><figcaption>'+draft(label)+'</figcaption></figure>'
+def action(path,label): return link(path,draft(label)+' <span aria-hidden="true">↗</span>','btn')
+def tel(label='Call (434) 942-2455'):
+    if label.startswith('Call '): label='<span class="call-short">Call Edwards</span><span class="call-full">'+label+'</span>'
+    return f'<a class="call" href="tel:+14349422455">{label}</a>'
+def actions(*xs): return '<div class="actions">'+''.join(xs)+'</div>'
+def hero(k,title,body,media,buttons='',crumb=''):
+    return '<section class="hero"><div class="hero-copy">'+crumb+eye(k)+'<h1>'+title+'</h1>'+para(body)+buttons+'</div>'+plate(media)+'</section>'
+def quote(): return sec(eye('Request a quote')+heading(draft('Tell us about your property.'))+action('contact', 'Request a Quote'),'quote')
+areas=['Lynchburg','Forest','Bedford','Amherst','Madison Heights','Smith Mountain Lake']
+def area(): return sec(eye('Service areas')+heading(draft('Lynchburg &amp; Central Virginia.'))+para(draft('Confirm service availability at your address.'))+'<ul class="pills">'+''.join('<li>'+x+'</li>' for x in areas)+'</ul>','', 'service-areas')
+nav=[('services','Services'),('gallery','Our Work'),('#service-areas','Service Areas'),('about','About'),('blog','Resources')]
+def navlinks(items,current):
+    return ''.join(link(k,s).replace(' href=', ' aria-current="page" href=') if k==current else link(k,s) for k,s in items)
+def header(current):
+    brand=link('',art('edwards-mark','',False)+'<span>EDWARDS<small>LANDSCAPE GROUP</small></span>','brand')
+    links=navlinks(nav,current)
+    return '<a class="skip" href="#main">Skip to content</a><header><div class="head wrap">'+brand+'<nav class="wide" aria-label="Main navigation">'+links+'</nav><details class="menu"><summary>Menu</summary><nav aria-label="Mobile navigation">'+links+'</nav></details><div class="head-actions">'+tel() +action('contact','Request a Quote')+'</div></div></header>'
+def footer(current):
+    return '<footer><div class="wrap foot"><div>'+art('edwards-logo','Edwards Landscape Group, Inc.')+para(draft('Lawn and landscape care for Central Virginia.'))+para('Lynchburg, Virginia<br>'+tel('(434) 942-2455'))+'<div class="social"><a href="https://www.instagram.com/edwardslandscapegroup/">Instagram</a> &nbsp; <a href="https://www.facebook.com/profile.php?id=61571902403468">Facebook</a></div></div><div>'+eye('Explore')+'<nav aria-label="Footer">'+navlinks([nav[0],nav[1],nav[3],nav[4],('contact','Contact'),('privacy','Privacy policy')],current)+'</nav>'+eye('Accreditation')+'<a class="seal" href="https://www.bbb.org/us/va/lynchburg/profile/lawn-care/edwards-landscape-group-inc-0613-90039688/#sealclick"><img src="@assets/bbb.png" width="200" height="65" loading="lazy" alt="Edwards Landscape Group BBB business profile"></a>'+para('Hours: Monday–Saturday, 8 am–5 pm')+'</div></div></footer>'
+def page(path,title,desc,body):
+    dest=ROOT/path/'index.html'
+    dest.parent.mkdir(parents=True,exist_ok=True)
+    def local(m):
+        key=m[2]
+        if key.startswith('assets/'): target=ROOT/key; fragment=''
+        else:
+            slug,_,fragment=key.partition('#')
+            target=ROOT/slug/'index.html'
+            fragment=('#'+fragment) if fragment else ''
+        return m[1]+'="'+os.path.relpath(target,dest.parent)+fragment+'"'
+    html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>'+escape(title)+' | Edwards Landscape Group</title><meta name="description" content="'+escape(desc,quote=True)+'"><link rel="icon" href="@assets/edwards-mark.webp"><link rel="stylesheet" href="@assets/site.css"><script defer src="@assets/site.js"></script></head><body>'+header(path)+'<main id="main" tabindex="-1">'+body+'</main>'+footer(path)+'</body></html>'
+    dest.write_text(re.sub(r'(href|src)="@([^"]*)"',local,html).replace('assets/site.css"','assets/site.css?v=2"'))
+
+# Each entry supplies its own scope, benefit, process, FAQ, and related service.
+services=[
+('mowing','Lawn Mowing','Plan mowing around grass growth and how you use the lawn.','Discuss cutting height, edging, gates and where to leave clippings.','A consistent cut gives turf time to recover between visits.','Walk the mowing area and mark sprinkler heads before agreeing on a schedule.','What if the ground is wet?','Ask how soil conditions affect the next visit and how a schedule change is communicated.','fertilization-weed-control'),
+('aeration-seeding','Aeration & Seeding','Identify thin turf and places where foot traffic has compacted the soil.','Review bare patches, seed selection and access for aeration equipment.','Opening compacted ground gives water and air a path into the root zone.','Map irrigation lines, discuss seed-to-soil contact and plan watering after seeding.','When can I mow after seeding?','Ask for a first-cut plan based on the grass species and seedling height.','mowing'),
+('fertilization-weed-control','Fertilization & Weed Control','Start with the condition of the turf and the weeds present.','Identify target weeds and discuss soil testing before choosing treatments.','A targeted plan can address nutrient needs without treating every patch alike.','Record recent applications and review timing, label directions and re-entry information.','What should I share about previous treatments?','Bring product names and dates, especially if you plan to overseed.','aeration-seeding'),
+('mulching','Mulching','Refresh planting beds with attention to depth and clearance.','Measure beds and check the existing layer before adding material.','A suitable mulch layer helps slow moisture loss around established plants.','Choose a material and agree on bed edges and space around trunks.','Does old mulch have to come out?','Its depth, condition and the planting underneath guide that decision.','bed-maintenance'),
+('bed-maintenance','Bed Maintenance','Review weeds, bed edges and the needs of established plantings.','Distinguish volunteer seedlings from plants you want to keep.','Regular attention can keep crowded beds easier to manage.','Mark priority beds and talk through seasonal tasks and disposal.','Can some plants be left untouched?','Identify pollinator patches, bulbs and self-seeding plants before work begins.','mulching'),
+('tree-shrub-care','Tree & Shrub Care','Discuss the form and condition of woody plants in your landscape.','Identify species, sight lines and branches near paths or structures.','Plant-specific care helps preserve natural shape and flowering wood.','Review pruning goals and confirm which work is within scope.','Should a spring-flowering shrub be pruned now?','Identify the shrub and its flowering cycle before choosing the pruning window.','bed-maintenance'),
+('fall-winter-cleanup','Fall & Winter Cleanup','Prioritize leaf collection and seasonal cleanup around the property.','Separate paths and turf from beds where leaf cover is wanted.','Clearing heavy leaf mats can keep light and air reaching the lawn.','Agree on collection areas, timing and how debris will be handled.','Can leaves stay in selected beds?','Mark those beds and discuss the amount of cover suitable for the planting.','mowing'),
+('landscaping','Landscaping','Plan planting and bed changes around the conditions of your site.','Review sunlight, drainage, access and the plants already in place.','Matching plants to the site can reduce future maintenance.','Identify what stays, set priorities and discuss establishment care.','Which existing plants can stay?','Flag valued plants on a site walk and discuss how work could affect their roots.','landscape-design'),
+('landscape-design','Landscape Design','Turn goals for circulation, planting and outdoor use into a plan.','Discuss site measurements, design priorities and preferred materials.','A shared plan helps coordinate planting and hardscape decisions.','Gather a property sketch and references, then confirm design deliverables.','Can the design accommodate work in phases?','Discuss the sequence early so access and grading are considered from the start.','hardscaping'),
+('hardscaping','Hardscaping','Evaluate the layout and function of paths, patios and outdoor surfaces.','Discuss slopes, drainage, material choices and installation access.','A planned route can make entrances and outdoor gathering areas easier to use.','Review dimensions, transitions and runoff before selecting finishes.','What should I consider before choosing a patio surface?','Compare traction, maintenance, drainage and the transition to nearby doors.','landscape-design')]
+groups=[('Lawn care',services[:3]),('Landscape maintenance',services[3:7]),('Landscaping and outdoor spaces',services[7:])]
+by={x[0]:x for x in services}
+def sl(k): return link('services/'+k,escape(by[k][1]))
+def crumbs(items): return '<nav class="crumb" aria-label="Breadcrumb">'+ ' / '.join(items)+'</nav>'
+def beforeafter(): return grid([photo('mowing','Mowed lawn'),photo('landscaping','Landscaped yard')],'two')
+categories=[('01 / Ongoing care','Lawn care &amp; mowing','Mowing, turf nutrition and seasonal seeding.','services#group-1','Explore lawn care'),('02 / Landscaping','Landscape design &amp; care','Planting, bed care and the design of outdoor spaces.','services#group-3','Explore landscaping'),('03 / Outdoor spaces','Hardscaping','Paths, patios and the surfaces that connect them.','services/hardscaping','Explore hardscaping')]
+page('','Lawn care & landscaping in Lynchburg, VA','Review the Lynchburg lawn care and landscaping homepage wireframe.',
+    hero('Central Virginia',draft('Lawn care &amp; landscaping in Lynchburg, VA.'),draft('From the first spring cut to a new garden path, start with the care your property needs.'),'Homepage still image',actions(action('contact','Request a Quote'),link('services','Explore services','outline'))) +
+    '<div class="trust"><div class="wrap">Lynchburg, Virginia <span aria-hidden="true">/</span> Lawn care <span aria-hidden="true">/</span> Landscaping</div></div><aside class="award wrap">'+art('award-image','Lynchburg Living: The Best of Lynchburg 2027',False)+'<div>'+eye('Local recognition')+'<strong>Lynchburg Living<br>Best of Lynchburg 2027</strong></div></aside>'+
+    sec(eye('Services')+heading(draft('Make the most of your outdoors.'))+grid([card(k,t,draft(p),link(dst,draft(a)+' →')) for k,t,p,dst,a in categories]))+
+    sec('<div class="split">'+beforeafter()+'<div>'+eye('Featured project')+heading(draft('Local work. Lasting care.'))+para(draft('Project location, original condition and completed work.'))+link('gallery','Our Work →','outline')+'</div></div>','soft')+area()+
+    sec(eye('Why choose Edwards')+heading(draft('The people behind the work.'))+grid([card('01','Communication',draft('Quote, scheduling and follow-up details.')),card('02','Local experience',draft('Verified company background.')),card('03','Customer review',draft('Approved review and attribution.'))]),'soft')+quote())
+page('services','Lawn care & landscaping services in Lynchburg','Browse ten lawn care, landscape maintenance and outdoor design service wireframes for Lynchburg.',
+    hero('Services', 'Lawn care &amp; landscaping services',draft('Choose a service to see what to discuss when requesting a quote in Lynchburg.'),'Service overview')+''.join(sec(eye(f'0{i} / Services')+heading(g)+grid([card('Service',escape(x[1]),draft(x[2]),sl(x[0])) for x in group]),'soft' if i==2 else '',f'group-{i}') for i,(g,group) in enumerate(groups,1))+quote())
+for k,name,intro,scope,benefit,process,q,a,related in services:
+    name=escape(name)
+    page('services/'+k,by[k][1]+' in Lynchburg, VA',intro+' Lynchburg service-page wireframe.',
+        hero('Service guide',draft(name+' in Lynchburg, VA.'),draft(intro),name+' image',actions(action('contact','Request a Quote'),tel()),crumbs([link('','Home'),link('services','Services'),name]))+
+        sec(eye('Service details')+heading('What’s included')+grid([card('01','Scope',draft(scope)),card('02','Benefit',draft(benefit)),card('03','Process',draft(process))]))+
+        sec(eye('Our work')+heading('Project examples')+beforeafter()+link('gallery','Explore Our Work →'),'soft')+
+        sec(eye('Good to know')+heading('Common questions')+'<details class="faq"><summary>'+draft(q)+'</summary>'+para(draft(a))+'</details>')+
+        area()+sec(heading('Related services &amp; resources')+actions(sl(related),link('blog','Lawn Care Tips &amp; Resources')),'soft')+quote())
+
+gallery=[('Lawn care','Turf project','mowing'),('Landscaping','Planting project','landscaping'),('Hardscaping','Outdoor surface project','hardscaping'),('Maintenance','Garden bed project','bed-maintenance')]
+def filters(names):
+    return '<div class="filters" role="group" aria-label="Filter by topic" hidden>'+''.join(f'<button type="button" aria-pressed="{str(x=="All").lower()}" data-filter="{x}">{x}</button>' for x in ['All']+names)+'</div>'
+page('gallery','Lynchburg landscape projects | Our Work','Gallery wireframe for approved Lynchburg lawn care, landscaping and hardscaping project photography.',
+    hero('Our work',draft('Real projects. Landscapes to enjoy.'),draft('Explore the conditions, choices and finished work behind each project.'),'Gallery cover')+
+    sec(eye('Project gallery')+heading('Browse projects')+filters([x[0] for x in gallery])+grid([card(c,draft(t),draft('Town · Project description pending owner approval.'),'<span class="unavailable">'+draft('View project — story pending')+'</span>'+sl(k),plate(t+' image')).replace('<article ',f'<article data-topic="{c}" ') for c,t,k in gallery],'gallery'))+
+    sec('<div class="split">'+plate('Featured project')+'<div>'+eye('Featured project')+heading(draft('From first idea to finished landscape.'))+para(draft('Initial challenge, selected services and approved result.'))+link('services','Browse services →')+'</div></div>','soft')+quote())
+page('about','About Edwards Landscape Group in Lynchburg, VA','Meet the people behind the Lynchburg landscaping company in this About page wireframe.',
+    hero('About Edwards Landscape Group',draft('Local people. Thoughtful landscape care.'),draft('An introduction to Will and the team in Lynchburg, Virginia.'),'Owner portrait')+
+    sec(eye('Our story')+heading(draft('Built around care and communication.'))+para(draft('Verified company history, in the owner’s words.'))) +
+    sec(eye('The people behind the work')+heading('Meet Will and the team')+grid([card('Owner',draft('Will’s profile'),draft('Approved biography and role.'),media=plate('Owner photo')),card('Team',draft('Meet the crew'),draft('Approved names, roles and team introduction.'),media=plate('Team photo'))],'two'),'soft')+
+    sec(eye('What to expect')+heading(draft('From first conversation to follow-up.'))+grid([card('01','Quote',draft('How the team reviews your request.')),card('02','Scheduling &amp; work',draft('How scope, dates and site access are agreed.')),card('03','Follow-up',draft('What happens after the work is complete.'))]))+
+    sec('<div class="split">'+plate('Approved project photo')+'<div>'+eye('Local work, real feedback')+heading('Customer review')+para(draft('Verified review and permission to attribute.'))+actions(link('gallery','Our Work'),link('services','Services'))+'</div></div>','soft')+area()+quote())
+
+articles=[
+('blog/summer-to-fall-lawn-care','Summer to Fall Lawn Care: Help Your Lawn Recover','2026-10-05','Seasonal care','aeration-seeding','Turf recovery after summer stress'),
+('blog/spring-to-summer-lawn-care','Spring to Summer Lawn Care: A Healthy Transition','2026-05-05','Lawn care','mowing','Preparing the lawn for summer heat'),
+('blog/winter-to-spring-lawn-care','From Winter to Spring: Smart Lawn Care for a Strong Start','2026-02-15','Seasonal care','fertilization-weed-control','Assessing turf as growth resumes'),
+('blogs/Winter-Lawn-Prep-Blog','Winter Lawn Prep: Fertilization & Overseeding','2025-11-28','Seasonal care','aeration-seeding','Preparing turf for colder conditions')]
+topics=['Lawn care','Seasonal care','Landscape care','Projects and planning']
+articlecards=[]
+article_photos=['summer-fall','spring-summer','winter-spring','winter-prep']
+for (path,title,date,topic,related,focus),image in zip(articles,article_photos):
+    articlecards.append(card(topic,escape(title),f'<time datetime="{date}">{date}</time>',link(path,'Read article: '+escape(title)),photo(image,'Image for '+title)).replace('<article ',f'<article data-topic="{topic}" '))
+    content=(ROOT/'content'/(path.split('/')[-1]+'.html')).read_text()
+    page(path,title,'Article layout for '+title+' from Edwards Landscape Group in Lynchburg.',
+         hero(topic,escape(title),f'<time datetime="{date}">{date}</time>','Article header image',crumb=crumbs([link('','Home'),link('blog','Resources')])).replace(plate('Article header image'),photo(image,'Image for '+title))+
+         sec(content+heading('Related service')+sl(related)+para(link('blog','Back to all resources →')))+quote())
+for topic,title,related in [('Landscape care','When to refresh mulch around established plants','mulching'),('Projects and planning','Planning the route of a garden path','hardscaping')]:
+    articlecards.append(card(topic,draft(title),draft('Proposed article for editorial review.'),sl(related),photo('mulching' if related=='mulching' else 'hardscaping','Landscape service example')).replace('<article ',f'<article data-topic="{topic}" '))
+page('blog','Lawn Care Tips & Resources for Lynchburg','Browse seasonal lawn care and landscape planning resources for Lynchburg and Central Virginia.',
+     hero('Resources','Lawn Care Tips &amp; Resources',draft('Seasonal reading for the lawn, planting beds and outdoor projects ahead.'),'Resources header image')+
+     sec(eye('Browse by topic')+heading(draft('Advice for every season.'))+filters(topics)+grid(articlecards))+quote())
+def field(id,label,kind='text',auto='',options=None):
+    required = id!='referral'
+    attrs=f'id="{id}" aria-describedby="{id}-error"'+(' required' if required else '')+(f' autocomplete="{auto}"' if auto else '')
+    control=(f'<select {attrs}><option value="">{options[0]}</option>'+''.join('<option>'+escape(x)+'</option>' for x in options[1:])+'</select>') if options else f'<input type="{kind}" {attrs}>'
+    return '<div class="field"><label for="'+id+'">'+label+(' *' if required else '')+'</label>'+control+f'<span class="error" id="{id}-error"></span></div>'
+def check(s): return '<label class="check"><input type="checkbox"><span>'+s+'</span></label>'
+fields=[field('first','First Name',auto='given-name'),field('last','Last Name',auto='family-name'),field('email','Email Address','email','email'),field('phone','Phone Number','tel','tel'),field('address','Address',auto='street-address'),field('budget','Estimated Budget',options=['Select a budget range','$0 - $5k','$5k - $10k','$10k - $25k','$25k - $50k','$50k - $75k','$75k - $100k','$100k+']),field('referral','How did you hear about us?',options=['Select an option','Referral','Google','Word of Mouth','Social Media','Mail'])]
+checks=['Aeration and Seeding','Bed Maintenance','Seasonal Cleanup','Fertilization and Weed Control','Drainage','Landscape Design','Hardscaping','Mulching','Tree and Shrub Care','Weekly Mowing','Grading and Land Clearing','New Landscape Installs']
+form='<form id="quote-form"><p>Fields marked * are required. This preview does not send or save your information.</p>'+grid(fields,'two')+'<fieldset><legend>Which service(s) are you interested in?</legend>'+grid([check(x) for x in checks],'two')+'</fieldset><div class="field"><label for="message">Message</label><textarea id="message" rows="5"></textarea></div>'+check('I have a hard deadline for this project.')+check('By providing your phone number, you agree to receive text messages from Edwards Landscape Group.')+'<button class="btn" id="review" type="button" hidden>Check quote request</button><noscript>Enable JavaScript to check the form locally. Nothing will be sent.</noscript><p role="status" id="status"></p></form>'
+page('contact','Request a landscaping quote in Lynchburg, VA','Preview the Edwards Landscape Group contact form or call the Lynchburg office.',
+     sec(eye('Contact Edwards')+'<h1>Request a Quote</h1>'+para(draft('Tell us what you need and where your property is.'))+ '<div class="contact-grid">'+form+'<aside class="note">'+eye('Prefer to call?')+heading('Lynchburg, Virginia')+tel()+para('Monday–Saturday, 8 am–5 pm')+'</aside></div>','soft'))
+page('privacy','Privacy policy','Privacy policy review placeholder for Edwards Landscape Group.',
+     sec(eye('Edwards Landscape Group')+'<h1>Privacy policy</h1>'+para(draft('Approved policy text to be inserted before launch.'))+link('contact','Contact Edwards')))
