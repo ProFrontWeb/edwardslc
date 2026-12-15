@@ -29,7 +29,10 @@ def para(s): return '<p>'+s+'</p>'
 def heading(s): return '<h2>'+s+'</h2>'
 def sec(content,cls='',id=''): return f'<section class="section {cls}"'+(f' id="{id}"' if id else '')+'><div class="wrap">'+content+'</div></section>'
 def grid(items,cls=''): return f'<div class="grid {cls}">'+''.join(items)+'</div>'
-def card(k,title,body='',action='',media=''): return '<article class="card">'+media+eye(k)+'<h3>'+title+'</h3>'+para(body)+action+'</article>'
+def card(k,title,body='',action='',media=''):
+    action=re.sub(r'\s*→\s*</a>', '</a>', action)
+    action=action.replace('</a>', ' <span aria-hidden="true">→</span></a>')
+    return '<article class="card">'+media+eye(k)+'<h3>'+title+'</h3>'+para(body)+action+'</article>'
 images={
  'Homepage still image':('landscaping','Landscaped lawn and garden'),
  'Service overview':('landscaping','Landscaped lawn and garden'),
@@ -95,7 +98,7 @@ def page(path,title,desc,body):
             fragment=('#'+fragment) if fragment else ''
         return m[1]+'="'+os.path.relpath(target,dest.parent)+fragment+'"'
     html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>'+escape(title)+' | Edwards Landscape Group</title><meta name="description" content="'+escape(desc,quote=True)+'"><link rel="icon" href="@assets/edwards-mark.webp"><link rel="stylesheet" href="@assets/site.css"><script defer src="@assets/site.js"></script></head><body>'+header(path)+'<main id="main" tabindex="-1">'+body+'</main>'+footer(path)+'</body></html>'
-    dest.write_text(re.sub(r'(href|src)="@([^"]*)"',local,html).replace('assets/site.css"','assets/site.css?v=4"'))
+    dest.write_text(re.sub(r'(href|src)="@([^"]*)"',local,html).replace('assets/site.css"','assets/site.css?v=5"'))
 
 # Each entry supplies its own scope, benefit, process, FAQ, and related service.
 services=[
