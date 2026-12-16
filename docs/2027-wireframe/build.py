@@ -61,7 +61,7 @@ images={
 }
 def photo(key,alt,eager=False):
     if key=='owner':
-        return '<figure class="photo owner-photo"><img src="@assets/photos/will-portrait-new.png" width="572" height="596" alt="'+escape(alt,quote=True)+'" loading="lazy"></figure>'
+        return '<figure class="photo owner-photo"><img src="@assets/photos/will-headshot.jpg" width="1000" height="1500" alt="'+escape(alt,quote=True)+'" loading="lazy"></figure>'
     if key=='team-group':
         return '<figure class="photo"><img src="@assets/photos/edwards-team.jpg" width="1440" height="960" alt="'+escape(alt,quote=True)+'" loading="lazy"></figure>'
     return '<figure class="photo"><img src="@assets/photos/'+key+'.webp" width="1200" height="800" alt="'+escape(alt,quote=True)+'"'+(' fetchpriority="high"' if eager else ' loading="lazy"')+'></figure>'
@@ -103,7 +103,7 @@ def page(path,title,desc,body):
             fragment=('#'+fragment) if fragment else ''
         return m[1]+'="'+os.path.relpath(target,dest.parent)+fragment+'"'
     html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>'+escape(title)+' | Edwards Landscape Group</title><meta name="description" content="'+escape(desc,quote=True)+'"><link rel="icon" href="@assets/edwards-mark.webp"><link rel="stylesheet" href="@assets/site.css"><script defer src="@assets/site.js"></script></head><body>'+header(path)+'<main id="main" tabindex="-1">'+body+'</main>'+footer(path)+'</body></html>'
-    dest.write_text(re.sub(r'(href|src)="@([^"]*)"',local,html).replace('assets/site.css"','assets/site.css?v=8"'))
+    dest.write_text(re.sub(r'(href|src)="@([^"]*)"',local,html).replace('assets/site.css"','assets/site.css?v=9"'))
 
 # Each entry supplies its own scope, benefit, process, FAQ, and related service.
 services=[
