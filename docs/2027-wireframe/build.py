@@ -61,7 +61,7 @@ images={
 }
 def photo(key,alt,eager=False):
     if key=='owner':
-        return '<figure class="photo owner-photo"><img src="@assets/photos/will-headshot.jpg" width="1000" height="1500" alt="'+escape(alt,quote=True)+'" loading="lazy"></figure>'
+        return '<figure class="photo owner-photo"><img src="@assets/photos/will-headshot-updated.jpg" width="776" height="858" alt="'+escape(alt,quote=True)+'" loading="lazy"></figure>'
     if key=='team-group':
         return '<figure class="photo"><img src="@assets/photos/edwards-team.jpg" width="1440" height="960" alt="'+escape(alt,quote=True)+'" loading="lazy"></figure>'
     return '<figure class="photo"><img src="@assets/photos/'+key+'.webp" width="1200" height="800" alt="'+escape(alt,quote=True)+'"'+(' fetchpriority="high"' if eager else ' loading="lazy"')+'></figure>'
