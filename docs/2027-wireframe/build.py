@@ -34,8 +34,8 @@ def card(k,title,body='',action='',media=''):
     action=action.replace('</a>', ' <span aria-hidden="true">→</span></a>')
     return '<article class="card">'+media+eye(k)+'<h3>'+title+'</h3>'+para(body)+action+'</article>'
 images={
- 'Homepage still image':('landscaping','Landscaped lawn and garden'),
- 'Service overview':('landscaping','Landscaped lawn and garden'),
+ 'Homepage still image':('crew-planting','Edwards crew working together in a landscape bed'),
+ 'Service overview':('crew-pavers','Edwards crew working on a paver walkway'),
  'Gallery cover':('hardscaping','Stone hardscaping project'),
  'Owner portrait':('owner','William Edwards, owner'),
  'Owner photo':('owner','William Edwards, owner'),
@@ -55,11 +55,17 @@ images={
  'Tree &amp; Shrub Care image':('shrub-hero','Trees and shrubs in a mulched landscape bed'),
  'Fall &amp; Winter Cleanup image':('fall-winter-cleanup','Seasonal landscape cleanup'),
  'Hardscaping image':('hardscape-patio','Paver patio installation'),
- 'Landscaping image':('landscaping','Landscaped yard'),
+ 'Landscaping image':('crew-landscaping','Edwards crew working in a garden bed'),
  'Landscape Design image':('landscape-design','Landscape design project'),
  'Drainage image':('landscaping','Landscape and lawn'),
 }
 def photo(key,alt,eager=False):
+    if key in ('crew-planting','crew-landscaping','crew-pavers'):
+        dimensions={'crew-planting':(800,1200),'crew-landscaping':(800,1200),'crew-pavers':(644,360)}
+        width,height=dimensions[key]
+        position=' style="object-position:center 58%"' if key!='crew-pavers' else ''
+        loading=' fetchpriority="high"' if eager else ' loading="lazy"'
+        return '<figure class="photo"><img src="@assets/photos/'+key+'.jpg" width="'+str(width)+'" height="'+str(height)+'" alt="'+escape(alt,quote=True)+'"'+position+loading+'></figure>'
     if key=='shrub-hero':
         return '<figure class="photo"><img src="@assets/photos/shrub-hero.jpg" width="900" height="1200" alt="'+escape(alt,quote=True)+'" fetchpriority="high"></figure>'
     if key=='lawn-hero':
