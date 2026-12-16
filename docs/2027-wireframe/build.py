@@ -124,12 +124,20 @@ def sl(k): return link('services/'+k,escape(by[k][1]))
 def crumbs(items): return '<nav class="crumb" aria-label="Breadcrumb">'+ ' / '.join(items)+'</nav>'
 def beforeafter(): return grid([photo('mowing','Mowed lawn'),photo('landscaping','Landscaped yard')],'two')
 categories=[('01 / Ongoing care','Lawn care &amp; mowing','Mowing, turf nutrition and seasonal seeding.','services#group-1','Explore lawn care'),('02 / Landscaping','Landscape design &amp; care','Planting, bed care and the design of outdoor spaces.','services#group-3','Explore landscaping'),('03 / Outdoor spaces','Hardscaping','Paths, patios and the surfaces that connect them.','services/hardscaping','Explore hardscaping')]
+google_reviews_url='https://www.google.com/maps/search/?api=1&amp;query=Edwards+Landscape+Group&amp;query_place_id=ChIJ657FRVRLSaIR9JOl_BJDDQo'
+reviews=[
+('Julianne Albert','From start to finish they were professional, quick to respond, and provided quality work.'),
+('Barbara Kelly','The crew showed up on time, was hardworking from the start…'),
+('Denise Rowland','Communication was excellent from day one…'),
+]
+def review_card(name,text):
+    return '<article class="card">'+eye('5 out of 5 stars · Google review')+'<blockquote><p>“'+escape(text)+'”</p></blockquote><p>— '+escape(name)+'</p></article>'
 page('','Lawn care & landscaping in Lynchburg, VA','Review the Lynchburg lawn care and landscaping homepage wireframe.',
     hero('Central Virginia',draft('Lawn care &amp; landscaping in Lynchburg, VA.'),draft('From the first spring cut to a new garden path, start with the care your property needs.'),'Homepage still image',actions(action('contact','Request a Quote'),link('services','Explore services','outline'))) +
     '<div class="trust"><div class="wrap"><span class="trust-item">Lynchburg, Virginia</span><span class="trust-item">Lawn care</span><span class="trust-item">Mowing</span><span class="trust-item">Aeration &amp; seeding</span><span class="trust-item">Landscaping</span><span class="trust-item">Hardscaping</span></div></div><aside class="award wrap">'+art('award-image','Lynchburg Living: The Best of Lynchburg 2027',False)+'<div>'+eye('Local recognition')+'<strong>Lynchburg Living<br>Best of Lynchburg 2027</strong></div></aside>'+
     sec(eye('Services')+heading(draft('Make the most of your outdoors.'))+grid([card(k,t,draft(p),link(dst,draft(a)+' →')) for k,t,p,dst,a in categories]))+
     sec('<div class="split">'+beforeafter()+'<div>'+eye('Featured project')+heading(draft('Local work. Lasting care.'))+para(draft('Project location, original condition and completed work.'))+link('gallery','Our Work →','outline')+'</div></div>','soft')+area()+
-    sec(eye('Why choose Edwards')+heading(draft('The people behind the work.'))+grid([card('01','Communication',draft('Quote, scheduling and follow-up details.')),card('02','Local experience',draft('Verified company background.')),card('03','Customer review',draft('Approved review and attribution.'))]),'soft')+quote())
+    sec(eye('Why choose Edwards')+heading(draft('The people behind the work.'))+grid([card('01','Communication',draft('Quote, scheduling and follow-up details.')),card('02','Local experience',draft('Verified company background.')),card('03','Customer review','“'+reviews[0][1]+'” — '+reviews[0][0]+', Google',link('about#reviews','Read customer reviews'))]),'soft')+quote())
 page('services','Lawn care, landscaping & drainage services in Lynchburg','Browse lawn care, landscape maintenance, drainage and outdoor design services in Lynchburg.',
     hero('Services', 'Lawn care &amp; landscaping services',draft('Choose a service to see what to discuss when requesting a quote in Lynchburg.'),'Service overview')+''.join(sec(eye(f'0{i} / Services')+heading(g)+grid([card('Service',escape(x[1]),draft(x[2]),sl(x[0])) for x in group]),'soft' if i==2 else '',f'group-{i}') for i,(g,group) in enumerate(groups,1))+quote())
 for k,name,intro,scope,benefit,process,q,a,related in services:
@@ -154,7 +162,7 @@ page('about','About Edwards Landscape Group in Lynchburg, VA','Meet the people b
     sec(eye('Our story')+heading(draft('Built around care and communication.'))+para(draft('Verified company history, in the owner’s words.'))) +
     sec(eye('The people behind the work')+heading('Meet Will and the team')+grid([card('Owner',draft('Will’s profile'),draft('Approved biography and role.'),media=plate('Owner photo')),card('Team',draft('Meet the crew'),draft('Approved names, roles and team introduction.'),media=plate('Team photo'))],'two'),'soft')+
     sec(eye('What to expect')+heading(draft('From first conversation to follow-up.'))+grid([card('01','Quote',draft('How the team reviews your request.')),card('02','Scheduling &amp; work',draft('How scope, dates and site access are agreed.')),card('03','Follow-up',draft('What happens after the work is complete.'))]))+
-    sec('<div class="split">'+plate('Approved project photo')+'<div>'+eye('Local work, real feedback')+heading('Customer review')+para(draft('Verified review and permission to attribute.'))+actions(link('gallery','Our Work'),link('services','Services'))+'</div></div>','soft')+area()+quote())
+    sec(eye('Local work, real feedback')+heading('Customer reviews')+para('A few words from customers who shared their experiences on Google.')+grid([review_card(name,excerpt) for name,excerpt in reviews])+'<div class="actions"><a class="outline" href="'+google_reviews_url+'">See our Google profile ↗</a></div>','soft','reviews')+area()+quote())
 
 articles=[
 ('blog/summer-to-fall-lawn-care','Summer to Fall Lawn Care: Help Your Lawn Recover','2026-10-05','Seasonal care','aeration-seeding','Turf recovery after summer stress'),
