@@ -119,6 +119,42 @@ services=[
 ('hardscaping','Hardscaping','Evaluate the layout and function of paths, patios and outdoor surfaces.','Discuss slopes, drainage, material choices and installation access.','A planned route can make entrances and outdoor gathering areas easier to use.','Review dimensions, transitions and runoff before selecting finishes.','What should I consider before choosing a patio surface?','Compare traction, maintenance, drainage and the transition to nearby doors.','landscape-design'),
 ('drainage','Drainage','Discuss standing water and drainage concerns around your landscape. Edwards Landscape Group holds an NDS Professional Drainage Contractor certification.','Review where water collects and how it moves across the property.','A site-specific drainage plan can help address problem areas and manage surface water.','Share where water collects, when it appears, and any existing drainage features so we can discuss the next steps.','What should I note before requesting a drainage quote?','Note where and how long water collects, especially after rain, and identify any existing drains or downspouts.','landscaping')]
 groups=[('Lawn care',services[:3]),('Landscape maintenance',services[3:7]),('Landscaping and outdoor spaces',services[7:])]
+extra_faqs={
+ 'mowing':[
+  ('How often should my lawn be mowed?','Frequency depends on grass growth, weather, and the desired cutting height. Discuss a schedule that fits your lawn and season.'),
+  ('Should I clear the lawn before a visit?','Please move toys, hoses, and other loose items, and let the crew know about gates, pets, and obstacles before service.')],
+ 'aeration-seeding':[
+  ('When is a good time to aerate and seed?','Timing depends on the grass type and weather. For cool-season lawns, early fall is often a suitable time to establish new grass.'),
+  ('How should I care for new seed?','Keep the seedbed consistently moist without puddling during germination, and discuss a watering and mowing plan for your lawn.')],
+ 'fertilization-weed-control':[
+  ('Can weed control be planned around overseeding?','Yes. Product selection and timing matter because some weed-control products can interfere with new grass seed. Tell us about your seeding plans before treatment.'),
+  ('When can children and pets return to the lawn?','Re-entry timing depends on the product applied. Follow the product label and the instructions provided with your treatment.')],
+ 'mulching':[
+  ('How much mulch should be applied?','The right amount depends on the existing mulch layer, the material, and the plants in the bed. We can review depth when discussing your project.'),
+  ('Should mulch touch tree trunks or plant stems?','Keep mulch away from direct contact with trunks and stems so moisture does not build up against the plant.')],
+ 'bed-maintenance':[
+  ('What kinds of tasks can bed maintenance include?','Depending on the agreed scope, a visit may address weeds, edges, and general tidying. Discuss the specific tasks and beds you want included.'),
+  ('How often do planting beds need attention?','The timing varies with plant growth, weeds, and the season. We can discuss a schedule that fits your property.')],
+ 'tree-shrub-care':[
+  ('When is the right time to prune shrubs?','It depends on the species, flowering cycle, and purpose of the pruning. Identify the plants and your goals before choosing a time.'),
+  ('Can you shape shrubs near walkways?','Tell us which plants affect access or sight lines. We can review the work and confirm what is appropriate and within scope.')],
+ 'fall-winter-cleanup':[
+  ('What can be included in a seasonal cleanup?','Discuss leaves, seasonal debris, lawn areas, and beds when requesting a quote. The final scope depends on your property and priorities.'),
+  ('What happens to the collected debris?','Debris handling depends on the agreed scope. Ask about collection and disposal options when arranging the work.')],
+ 'landscaping':[
+  ('Can landscaping be done in stages?','A project can be discussed in phases. Sharing your priorities and budget early helps determine a practical sequence.'),
+  ('How do I choose plants for my yard?','Consider sunlight, soil moisture, available space, and the care you want to provide. We can discuss options suited to the site.')],
+ 'landscape-design':[
+  ('What should I bring to a design consultation?','A property sketch, inspiration photos, budget range, and a list of priorities can help communicate your goals.'),
+  ('Can existing landscape features be included in the design?','Yes. Point out plants, paths, and other features you want to keep so they can be considered during planning.')],
+ 'hardscaping':[
+  ('How should drainage be considered for a patio or walkway?','Discuss site slopes and where water currently flows before choosing a layout or surface. The right approach depends on the property.'),
+  ('How do I prepare for a hardscaping quote?','Share approximate dimensions, the intended use, preferred materials, access constraints, and any photos or sketches.')],
+ 'drainage':[
+  ('What information helps identify a drainage concern?','Photos after rainfall, the location of downspouts, and notes about where and how long water collects can help explain the issue.'),
+  ('Is the same drainage solution right for every property?','No. The appropriate approach depends on site conditions, where water comes from, and where it can safely go. An evaluation helps define the options.')],
+}
+assert set(extra_faqs)=={service[0] for service in services}
 by={x[0]:x for x in services}
 def sl(k): return link('services/'+k,escape(by[k][1]))
 def crumbs(items): return '<nav class="crumb" aria-label="Breadcrumb">'+ ' / '.join(items)+'</nav>'
@@ -147,7 +183,7 @@ for k,name,intro,scope,benefit,process,q,a,related in services:
         (sec(eye('Professional certification')+heading('NDS Professional Drainage Contractor')+para('Edwards Landscape Group has earned the NDS Professional Drainage Contractor certification, issued December 16, 2026. The certificate is valid for two years from the date of issuance.'),'soft') if k=='drainage' else '')+
         sec(eye('Service details')+heading('What’s included')+grid([card('01','Scope',draft(scope)),card('02','Benefit',draft(benefit)),card('03','Process',draft(process))]))+
         sec(eye('Our work')+heading('Project examples')+beforeafter()+link('gallery','Explore Our Work →'),'soft')+
-        sec(eye('Good to know')+heading('Common questions')+'<details class="faq"><summary>'+draft(q)+'</summary>'+para(draft(a))+'</details>')+
+        sec(eye('Good to know')+heading('Common questions')+''.join('<details class="faq"><summary>'+escape(question)+'</summary>'+para(escape(answer))+'</details>' for question,answer in [(q,a)]+extra_faqs[k]))+
         area()+sec(heading('Related services &amp; resources')+actions(sl(related),link('blog','Lawn Care Tips &amp; Resources')),'soft')+quote())
 
 gallery=[('Lawn care','Turf project','mowing'),('Landscaping','Planting project','landscaping'),('Hardscaping','Outdoor surface project','hardscaping'),('Maintenance','Garden bed project','bed-maintenance')]
