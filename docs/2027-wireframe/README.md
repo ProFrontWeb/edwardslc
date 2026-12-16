@@ -10,7 +10,7 @@ To reproduce the branch build locally, run `CF_PAGES_BRANCH=codex/2027-responsiv
 
 ## Editing
 
-Edit shared templates and content in `build.py`, styles and interactions in `assets/`, then run `python3 build.py` to regenerate the 21 static pages. No dependencies are required for a normal rebuild. An optional path to the original reference HTML re-extracts its artwork and requires Pillow with WebP support.
+Edit shared templates and content in `build.py`, styles and interactions in `assets/`, then run `python3 build.py` to regenerate the static pages. No dependencies are required for a normal rebuild. An optional path to the original reference HTML re-extracts its artwork and requires Pillow with WebP support.
 
 Photos are optimized copies of existing repository images. Hours and social URLs come from the existing website. The BBB badge links to the supplied business profile. The form checks inputs locally; it neither submits nor stores them. All pages request no indexing. Draft text remains subject to review, including project descriptions, reviews, availability, privacy language and any form integration before launch.
 

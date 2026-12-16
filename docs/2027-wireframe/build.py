@@ -57,6 +57,7 @@ images={
  'Hardscaping image':('hardscaping','Stone patio hardscape'),
  'Landscaping image':('landscaping','Landscaped yard'),
  'Landscape Design image':('landscape-design','Landscape design project'),
+ 'Drainage image':('landscaping','Landscape and lawn'),
 }
 def photo(key,alt,eager=False):
     return '<figure class="photo"><img src="@assets/photos/'+key+'.webp" width="1200" height="800" alt="'+escape(alt,quote=True)+'"'+(' fetchpriority="high"' if eager else ' loading="lazy"')+'></figure>'
@@ -111,7 +112,8 @@ services=[
 ('fall-winter-cleanup','Fall & Winter Cleanup','Prioritize leaf collection and seasonal cleanup around the property.','Separate paths and turf from beds where leaf cover is wanted.','Clearing heavy leaf mats can keep light and air reaching the lawn.','Agree on collection areas, timing and how debris will be handled.','Can leaves stay in selected beds?','Mark those beds and discuss the amount of cover suitable for the planting.','mowing'),
 ('landscaping','Landscaping','Plan planting and bed changes around the conditions of your site.','Review sunlight, drainage, access and the plants already in place.','Matching plants to the site can reduce future maintenance.','Identify what stays, set priorities and discuss establishment care.','Which existing plants can stay?','Flag valued plants on a site walk and discuss how work could affect their roots.','landscape-design'),
 ('landscape-design','Landscape Design','Turn goals for circulation, planting and outdoor use into a plan.','Discuss site measurements, design priorities and preferred materials.','A shared plan helps coordinate planting and hardscape decisions.','Gather a property sketch and references, then confirm design deliverables.','Can the design accommodate work in phases?','Discuss the sequence early so access and grading are considered from the start.','hardscaping'),
-('hardscaping','Hardscaping','Evaluate the layout and function of paths, patios and outdoor surfaces.','Discuss slopes, drainage, material choices and installation access.','A planned route can make entrances and outdoor gathering areas easier to use.','Review dimensions, transitions and runoff before selecting finishes.','What should I consider before choosing a patio surface?','Compare traction, maintenance, drainage and the transition to nearby doors.','landscape-design')]
+('hardscaping','Hardscaping','Evaluate the layout and function of paths, patios and outdoor surfaces.','Discuss slopes, drainage, material choices and installation access.','A planned route can make entrances and outdoor gathering areas easier to use.','Review dimensions, transitions and runoff before selecting finishes.','What should I consider before choosing a patio surface?','Compare traction, maintenance, drainage and the transition to nearby doors.','landscape-design'),
+('drainage','Drainage','Discuss standing water and drainage concerns around your landscape. Edwards Landscape Group holds an NDS Professional Drainage Contractor certification.','Review where water collects and how it moves across the property.','A site-specific drainage plan can help address problem areas and manage surface water.','Share where water collects, when it appears, and any existing drainage features so we can discuss the next steps.','What should I note before requesting a drainage quote?','Note where and how long water collects, especially after rain, and identify any existing drains or downspouts.','landscaping')]
 groups=[('Lawn care',services[:3]),('Landscape maintenance',services[3:7]),('Landscaping and outdoor spaces',services[7:])]
 by={x[0]:x for x in services}
 def sl(k): return link('services/'+k,escape(by[k][1]))
@@ -124,12 +126,13 @@ page('','Lawn care & landscaping in Lynchburg, VA','Review the Lynchburg lawn ca
     sec(eye('Services')+heading(draft('Make the most of your outdoors.'))+grid([card(k,t,draft(p),link(dst,draft(a)+' →')) for k,t,p,dst,a in categories]))+
     sec('<div class="split">'+beforeafter()+'<div>'+eye('Featured project')+heading(draft('Local work. Lasting care.'))+para(draft('Project location, original condition and completed work.'))+link('gallery','Our Work →','outline')+'</div></div>','soft')+area()+
     sec(eye('Why choose Edwards')+heading(draft('The people behind the work.'))+grid([card('01','Communication',draft('Quote, scheduling and follow-up details.')),card('02','Local experience',draft('Verified company background.')),card('03','Customer review',draft('Approved review and attribution.'))]),'soft')+quote())
-page('services','Lawn care & landscaping services in Lynchburg','Browse ten lawn care, landscape maintenance and outdoor design service wireframes for Lynchburg.',
+page('services','Lawn care, landscaping & drainage services in Lynchburg','Browse lawn care, landscape maintenance, drainage and outdoor design services in Lynchburg.',
     hero('Services', 'Lawn care &amp; landscaping services',draft('Choose a service to see what to discuss when requesting a quote in Lynchburg.'),'Service overview')+''.join(sec(eye(f'0{i} / Services')+heading(g)+grid([card('Service',escape(x[1]),draft(x[2]),sl(x[0])) for x in group]),'soft' if i==2 else '',f'group-{i}') for i,(g,group) in enumerate(groups,1))+quote())
 for k,name,intro,scope,benefit,process,q,a,related in services:
     name=escape(name)
     page('services/'+k,by[k][1]+' in Lynchburg, VA',intro+' Lynchburg service-page wireframe.',
         hero('Service guide',draft(name+' in Lynchburg, VA.'),draft(intro),name+' image',actions(action('contact','Request a Quote'),tel()),crumbs([link('','Home'),link('services','Services'),name]))+
+        (sec(eye('Professional certification')+heading('NDS Professional Drainage Contractor')+para('Edwards Landscape Group has earned the NDS Professional Drainage Contractor certification, issued December 16, 2026. The certificate is valid for two years from the date of issuance.'),'soft') if k=='drainage' else '')+
         sec(eye('Service details')+heading('What’s included')+grid([card('01','Scope',draft(scope)),card('02','Benefit',draft(benefit)),card('03','Process',draft(process))]))+
         sec(eye('Our work')+heading('Project examples')+beforeafter()+link('gallery','Explore Our Work →'),'soft')+
         sec(eye('Good to know')+heading('Common questions')+'<details class="faq"><summary>'+draft(q)+'</summary>'+para(draft(a))+'</details>')+
