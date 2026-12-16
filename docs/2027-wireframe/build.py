@@ -103,7 +103,7 @@ def page(path,title,desc,body):
             fragment=('#'+fragment) if fragment else ''
         return m[1]+'="'+os.path.relpath(target,dest.parent)+fragment+'"'
     html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>'+escape(title)+' | Edwards Landscape Group</title><meta name="description" content="'+escape(desc,quote=True)+'"><link rel="icon" href="@assets/edwards-mark.webp"><link rel="stylesheet" href="@assets/site.css"><script defer src="@assets/site.js"></script></head><body>'+header(path)+'<main id="main" tabindex="-1">'+body+'</main>'+footer(path)+'</body></html>'
-    dest.write_text(re.sub(r'(href|src)="@([^"]*)"',local,html).replace('assets/site.css"','assets/site.css?v=9"'))
+    dest.write_text(re.sub(r'(href|src)="@([^"]*)"',local,html).replace('assets/site.css"','assets/site.css?v=10"'))
 
 # Each entry supplies its own scope, benefit, process, FAQ, and related service.
 services=[
@@ -180,7 +180,7 @@ for k,name,intro,scope,benefit,process,q,a,related in services:
     name=escape(name)
     page('services/'+k,by[k][1]+' in Lynchburg, VA',intro+' Lynchburg service-page wireframe.',
         hero('Service guide',draft(name+' in Lynchburg, VA.'),draft(intro),name+' image',actions(action('contact','Request a Quote'),tel()),crumbs([link('','Home'),link('services','Services'),name]))+
-        (sec(eye('Professional certification')+heading('NDS Professional Drainage Contractor')+para('Edwards Landscape Group has earned the NDS Professional Drainage Contractor certification, issued December 16, 2026. The certificate is valid for two years from the date of issuance.'),'soft') if k=='drainage' else '')+
+        (sec('<div class="certification"><img src="@assets/nds-certified-badge.png" width="384" height="368" alt="NDS Professional Drainage Certified Contractor badge" loading="lazy"><div>'+eye('Professional certification')+heading('NDS Professional Drainage Contractor')+para('Edwards Landscape Group has earned the NDS Professional Drainage Contractor certification.')+'</div></div>') if k=='drainage' else '')+
         sec(eye('Service details')+heading('What’s included')+grid([card('01','Scope',draft(scope)),card('02','Benefit',draft(benefit)),card('03','Process',draft(process))]))+
         sec(eye('Our work')+heading('Project examples')+beforeafter()+link('gallery','Explore Our Work →'),'soft')+
         sec(eye('Good to know')+heading('Common questions')+''.join('<details class="faq"><summary>'+escape(question)+'</summary>'+para(escape(answer))+'</details>' for question,answer in [(q,a)]+extra_faqs[k]))+
