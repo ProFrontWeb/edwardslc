@@ -61,7 +61,7 @@ images={
 }
 def photo(key,alt,eager=False):
     if key=='crew-home':
-        return '<figure class="photo"><img src="@assets/photos/crew-home.jpg" width="360" height="540" alt="'+escape(alt,quote=True)+'" style="object-position:center 30%" fetchpriority="high"></figure>'
+        return '<figure class="photo"><img src="@assets/photos/crew-home-highres.jpg" width="800" height="1200" alt="'+escape(alt,quote=True)+'" style="object-position:center 30%" fetchpriority="high"></figure>'
     if key in ('crew-planting','crew-landscaping','crew-pavers-full'):
         dimensions={'crew-planting':(800,1200),'crew-landscaping':(800,1200),'crew-pavers-full':(1440,805)}
         width,height=dimensions[key]
