@@ -231,11 +231,21 @@ def patio_project():
 def terraced_wall_project():
     photos=[('terraced-wall-project-1.jpg',1400,933,'Tiered retaining walls on a wooded hillside'),('terraced-wall-project-2.jpg',933,1400,'Terraced stone beds with shrubs'),('terraced-wall-project-3.jpg',933,1400,'Shrubs in a decorative stone bed'),('terraced-wall-project-4.jpg',933,1400,'Close view of a retaining wall and stone plantings')]
     return '<div class="project-gallery">'+''.join('<figure><img src="@assets/photos/'+file+'" width="'+str(width)+'" height="'+str(height)+'" alt="'+alt+'" loading="lazy"></figure>' for file,width,height,alt in photos)+'</div>'
+def project_cover(filename,width,height,alt):
+    return '<figure class="photo"><img src="@assets/photos/'+filename+'" width="'+str(width)+'" height="'+str(height)+'" alt="'+escape(alt,quote=True)+'" loading="lazy"></figure>'
+projects=[
+    ('gallery/paver-patio','Paver patio &amp; retaining walls','A paver patio framed by retaining walls and string lights.','patio-highres-1.jpg',1600,900,'Paver patio framed by retaining walls',patio_project),
+    ('gallery/terraced-retaining-walls','Terraced retaining walls &amp; plantings','Retaining walls and stone planting beds on a wooded slope.','terraced-wall-project-1.jpg',1400,933,'Tiered retaining walls on a wooded hillside',terraced_wall_project),
+]
+for path,title,description,filename,width,height,alt,photos in projects:
+    cover=project_cover(filename,width,height,alt)
+    page(path,title+' | Edwards Landscape Group',description,
+        hero('Our work',title,description,'Approved project photo',crumb=crumbs([link('','Home'),link('gallery','Our Work'),title])).replace(plate('Approved project photo'),cover)+
+        sec(eye('Project details')+heading('A closer look')+para(description)+photos()+actions(link('gallery','← Back to Our Work','outline'),link('services/hardscaping','Explore hardscaping →')))+quote())
+project_cards=[card('Hardscaping',title,description,link(path,'View project →'),project_cover(filename,width,height,alt)).replace('<article ', '<article data-topic="Hardscaping" ') for path,title,description,filename,width,height,alt,_ in projects]
 page('gallery','Lynchburg landscape projects | Our Work','Gallery wireframe for approved Lynchburg lawn care, landscaping and hardscaping project photography.',
     hero('Our work',draft('Real projects. Landscapes to enjoy.'),draft('Explore the conditions, choices and finished work behind each project.'),'Gallery cover')+
-    sec(eye('Hardscaping project')+heading('Paver patio &amp; retaining walls')+para('A finished patio with retaining walls and outdoor lighting.')+patio_project()+link('services/hardscaping','Explore hardscaping →'))+
-    sec(eye('Hardscaping &amp; landscaping project')+heading('Terraced retaining walls &amp; plantings')+para('Retaining walls and stone planting beds on a wooded slope.')+terraced_wall_project()+link('services/hardscaping','Explore hardscaping →'),'soft')+
-    sec(eye('Project gallery')+heading('Browse projects')+filters([x[0] for x in gallery])+grid([card(c,draft(t),draft('Town · Project description pending owner approval.'),'<span class="unavailable">'+draft('View project — story pending')+'</span>'+sl(k),plate(t+' image')).replace('<article ',f'<article data-topic="{c}" ') for c,t,k in gallery],'gallery'))+
+    sec(eye('Project gallery')+heading('Browse projects')+filters([x[0] for x in gallery])+grid(project_cards+[card(c,draft(t),draft('Town · Project description pending owner approval.'),'<span class="unavailable">'+draft('View project — story pending')+'</span>'+sl(k),plate(t+' image')).replace('<article ',f'<article data-topic="{c}" ') for c,t,k in gallery],'gallery'))+
     sec('<div class="split">'+plate('Featured project')+'<div>'+eye('Featured project')+heading(draft('From first idea to finished landscape.'))+para(draft('Initial challenge, selected services and approved result.'))+link('services','Browse services →')+'</div></div>','soft')+quote())
 page('about','About Edwards Landscape Group in Lynchburg, VA','Meet the people behind the Lynchburg landscaping company in this About page wireframe.',
     hero('About Edwards Landscape Group',draft('Local people. Thoughtful landscape care.'),draft('An introduction to Will and the team in Lynchburg, Virginia.'),'Owner portrait')+
