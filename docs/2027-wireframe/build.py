@@ -177,7 +177,7 @@ def hardscape_projects():
     photos=[('hardscape-work.jpg',414,360,'Crew member working with pavers'),('hardscape-path.jpg',360,480,'Stepping-stone path beside a home'),('hardscape-wall.jpg',360,480,'Retaining wall and stepping-stone path')]
     return '<div class="project-gallery">'+''.join('<figure><img src="@assets/photos/'+file+'" width="'+str(width)+'" height="'+str(height)+'" alt="'+alt+'" loading="lazy"></figure>' for file,width,height,alt in photos)+'</div>'
 def mulching_projects():
-    photos=[('mulch-front.jpg',256,342,'Fresh mulch around shrubs in front of a house'),('mulch-walkway.jpg',256,342,'Freshly mulched beds beside a curved walkway'),('mulch-aerial.jpg',478,360,'Aerial view of a house with mulched landscape beds')]
+    photos=[('mulch-front-highres.jpg',900,1200,'Fresh mulch around shrubs in front of a house'),('mulch-walkway-highres.jpg',900,1200,'Freshly mulched beds beside a curved walkway'),('mulch-aerial.jpg',478,360,'Aerial view of a house with mulched landscape beds')]
     return '<div class="project-gallery">'+''.join('<figure><img src="@assets/photos/'+file+'" width="'+str(width)+'" height="'+str(height)+'" alt="'+alt+'" loading="lazy"></figure>' for file,width,height,alt in photos)+'</div>'
 def mowing_projects():
     photos=[('lawn-front.jpg','Aerial view of a striped lawn beside a home'),('lawn-brick.jpg','Mowed lawn and planting beds outside a brick home'),('lawn-pond.jpg','Striped lawn beside a pond')]
