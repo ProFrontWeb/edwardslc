@@ -54,7 +54,7 @@ images={
  'Bed Maintenance image':('bed-maintenance','Landscape bed maintenance'),
  'Tree &amp; Shrub Care image':('shrub-hero','Trees and shrubs in a mulched landscape bed'),
  'Fall &amp; Winter Cleanup image':('fall-winter-cleanup','Seasonal landscape cleanup'),
- 'Hardscaping image':('hardscape-patio','Paver patio installation'),
+ 'Hardscaping image':('hardscape-banner-highres','Edwards crew member working with pavers'),
  'Landscaping image':('crew-landscaping','Edwards crew working in a garden bed'),
  'Landscape Design image':('landscape-design','Landscape design project'),
  'Drainage image':('landscaping','Landscape and lawn'),
@@ -74,6 +74,8 @@ def photo(key,alt,eager=False):
         return '<figure class="photo"><img src="@assets/photos/lawn-hero.jpg" width="1200" height="900" alt="'+escape(alt,quote=True)+'" fetchpriority="high"></figure>'
     if key=='hardscape-patio':
         return '<figure class="photo"><img src="@assets/photos/hardscape-patio.jpg" width="1360" height="1440" alt="'+escape(alt,quote=True)+'" fetchpriority="high"></figure>'
+    if key=='hardscape-banner-highres':
+        return '<figure class="photo"><img src="@assets/photos/hardscape-banner-highres.jpg" width="1600" height="1364" alt="'+escape(alt,quote=True)+'" fetchpriority="high"></figure>'
     if key=='owner':
         return '<figure class="photo owner-photo"><img src="@assets/photos/will-headshot-updated.jpg" width="776" height="858" alt="'+escape(alt,quote=True)+'" loading="lazy"></figure>'
     if key=='team-group':
@@ -174,7 +176,7 @@ def sl(k): return link('services/'+k,escape(by[k][1]))
 def crumbs(items): return '<nav class="crumb" aria-label="Breadcrumb">'+ ' / '.join(items)+'</nav>'
 def beforeafter(): return grid([photo('mowing','Mowed lawn'),photo('landscaping','Landscaped yard')],'two')
 def hardscape_projects():
-    photos=[('hardscape-work.jpg',414,360,'Crew member working with pavers'),('hardscape-path.jpg',360,480,'Stepping-stone path beside a home'),('hardscape-wall.jpg',360,480,'Retaining wall and stepping-stone path')]
+    photos=[('hardscape-walkway-highres.jpg',900,1200,'Paver walkway leading to a home'),('hardscape-patio-highres.jpg',900,1200,'Paver patio with outdoor seating'),('hardscape-retaining-highres.jpg',1200,800,'Tiered retaining walls in a wooded landscape')]
     return '<div class="project-gallery">'+''.join('<figure><img src="@assets/photos/'+file+'" width="'+str(width)+'" height="'+str(height)+'" alt="'+alt+'" loading="lazy"></figure>' for file,width,height,alt in photos)+'</div>'
 def mulching_projects():
     photos=[('mulch-front-highres.jpg',900,1200,'Fresh mulch around shrubs in front of a house'),('mulch-walkway-highres.jpg',900,1200,'Freshly mulched beds beside a curved walkway'),('mulch-aerial.jpg',478,360,'Aerial view of a house with mulched landscape beds')]
