@@ -34,7 +34,7 @@ def card(k,title,body='',action='',media=''):
     action=action.replace('</a>', ' <span aria-hidden="true">→</span></a>')
     return '<article class="card">'+media+eye(k)+'<h3>'+title+'</h3>'+para(body)+action+'</article>'
 images={
- 'Homepage still image':('crew-planting','Edwards crew working together in a landscape bed'),
+ 'Homepage still image':('crew-home','Edwards crew member working in a landscape bed'),
  'Service overview':('crew-pavers-full','Edwards crew working on a paver walkway'),
  'Gallery cover':('hardscaping','Stone hardscaping project'),
  'Owner portrait':('owner','William Edwards, owner'),
@@ -60,6 +60,8 @@ images={
  'Drainage image':('landscaping','Landscape and lawn'),
 }
 def photo(key,alt,eager=False):
+    if key=='crew-home':
+        return '<figure class="photo"><img src="@assets/photos/crew-home.jpg" width="360" height="540" alt="'+escape(alt,quote=True)+'" style="object-position:center 30%" fetchpriority="high"></figure>'
     if key in ('crew-planting','crew-landscaping','crew-pavers-full'):
         dimensions={'crew-planting':(800,1200),'crew-landscaping':(800,1200),'crew-pavers-full':(1440,805)}
         width,height=dimensions[key]
@@ -229,7 +231,7 @@ articles=[
 ('blog/spring-to-summer-lawn-care','Spring to Summer Lawn Care: A Healthy Transition','2026-05-05','Lawn care','mowing','Preparing the lawn for summer heat'),
 ('blog/winter-to-spring-lawn-care','From Winter to Spring: Smart Lawn Care for a Strong Start','2026-02-15','Seasonal care','fertilization-weed-control','Assessing turf as growth resumes'),
 ('blogs/Winter-Lawn-Prep-Blog','Winter Lawn Prep: Fertilization & Overseeding','2025-11-28','Seasonal care','aeration-seeding','Preparing turf for colder conditions')]
-topics=['Lawn care','Seasonal care','Landscape care','Projects and planning']
+topics=['Lawn care','Seasonal care']
 articlecards=[]
 article_photos=['summer-fall','spring-summer','winter-spring','winter-prep']
 for (path,title,date,topic,related,focus),image in zip(articles,article_photos):
@@ -238,8 +240,6 @@ for (path,title,date,topic,related,focus),image in zip(articles,article_photos):
     page(path,title,'Article layout for '+title+' from Edwards Landscape Group in Lynchburg.',
          hero(topic,escape(title),f'<time datetime="{date}">{date}</time>','Article header image',crumb=crumbs([link('','Home'),link('blog','Resources')])).replace(plate('Article header image'),photo(image,'Image for '+title))+
          sec(content+heading('Related service')+sl(related)+para(link('blog','Back to all resources →')))+quote())
-for topic,title,related in [('Landscape care','When to refresh mulch around established plants','mulching'),('Projects and planning','Planning the route of a garden path','hardscaping')]:
-    articlecards.append(card(topic,draft(title),draft('Proposed article for editorial review.'),sl(related),photo('mulching' if related=='mulching' else 'hardscaping','Landscape service example')).replace('<article ',f'<article data-topic="{topic}" '))
 page('blog','Lawn Care Tips & Resources for Lynchburg','Browse seasonal lawn care and landscape planning resources for Lynchburg and Central Virginia.',
      hero('Resources','Lawn Care Tips &amp; Resources',draft('Seasonal reading for the lawn, planting beds and outdoor projects ahead.'),'Resources header image')+
      sec(eye('Browse by topic')+heading(draft('Advice for every season.'))+filters(topics)+grid(articlecards))+quote())
