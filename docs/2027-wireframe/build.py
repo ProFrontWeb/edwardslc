@@ -35,7 +35,7 @@ def card(k,title,body='',action='',media=''):
     return '<article class="card">'+media+eye(k)+'<h3>'+title+'</h3>'+para(body)+action+'</article>'
 images={
  'Homepage still image':('crew-planting','Edwards crew working together in a landscape bed'),
- 'Service overview':('crew-pavers','Edwards crew working on a paver walkway'),
+ 'Service overview':('crew-pavers-full','Edwards crew working on a paver walkway'),
  'Gallery cover':('hardscaping','Stone hardscaping project'),
  'Owner portrait':('owner','William Edwards, owner'),
  'Owner photo':('owner','William Edwards, owner'),
@@ -60,10 +60,10 @@ images={
  'Drainage image':('landscaping','Landscape and lawn'),
 }
 def photo(key,alt,eager=False):
-    if key in ('crew-planting','crew-landscaping','crew-pavers'):
-        dimensions={'crew-planting':(800,1200),'crew-landscaping':(800,1200),'crew-pavers':(644,360)}
+    if key in ('crew-planting','crew-landscaping','crew-pavers-full'):
+        dimensions={'crew-planting':(800,1200),'crew-landscaping':(800,1200),'crew-pavers-full':(1440,805)}
         width,height=dimensions[key]
-        position=' style="object-position:center 58%"' if key!='crew-pavers' else ''
+        position=' style="object-position:center 58%"' if key!='crew-pavers-full' else ''
         loading=' fetchpriority="high"' if eager else ' loading="lazy"'
         return '<figure class="photo"><img src="@assets/photos/'+key+'.jpg" width="'+str(width)+'" height="'+str(height)+'" alt="'+escape(alt,quote=True)+'"'+position+loading+'></figure>'
     if key=='shrub-hero':
