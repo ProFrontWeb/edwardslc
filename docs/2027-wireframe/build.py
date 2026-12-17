@@ -226,7 +226,7 @@ gallery=[('Lawn care','Turf project','mowing'),('Landscaping','Planting project'
 def filters(names):
     return '<div class="filters" role="group" aria-label="Filter by topic" hidden>'+''.join(f'<button type="button" aria-pressed="{str(x=="All").lower()}" data-filter="{x}">{x}</button>' for x in ['All']+names)+'</div>'
 def patio_project():
-    photos=[('patio-project-1.jpg',640,360,'Paver patio framed by retaining walls'),('patio-project-2.jpg',360,540,'Patio and retaining wall beneath string lights'),('patio-project-3.jpg',360,540,'Overhead view of the paver patio'),('patio-project-4.jpg',360,540,'Patio viewed from the surrounding landscape'),('patio-project-5.jpg',360,540,'Entrance to the finished paver patio')]
+    photos=[('patio-highres-1.jpg',1600,900,'Paver patio framed by retaining walls'),('patio-highres-2.jpg',1067,1600,'Patio and retaining wall beneath string lights'),('patio-highres-3.jpg',1067,1600,'Overhead view of the paver patio'),('patio-highres-4.jpg',1067,1600,'Patio viewed from the surrounding landscape'),('patio-highres-5.jpg',1067,1600,'Entrance to the finished paver patio')]
     return '<div class="project-gallery">'+''.join('<figure><img src="@assets/photos/'+file+'" width="'+str(width)+'" height="'+str(height)+'" alt="'+alt+'" loading="lazy"></figure>' for file,width,height,alt in photos)+'</div>'
 def terraced_wall_project():
     photos=[('terraced-wall-project-1.jpg',1400,933,'Tiered retaining walls on a wooded hillside'),('terraced-wall-project-2.jpg',933,1400,'Terraced stone beds with shrubs'),('terraced-wall-project-3.jpg',933,1400,'Shrubs in a decorative stone bed'),('terraced-wall-project-4.jpg',933,1400,'Close view of a retaining wall and stone plantings')]
