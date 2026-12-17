@@ -225,8 +225,12 @@ for k,name,intro,scope,benefit,process,q,a,related in services:
 gallery=[('Lawn care','Turf project','mowing'),('Landscaping','Planting project','landscaping'),('Hardscaping','Outdoor surface project','hardscaping'),('Maintenance','Garden bed project','bed-maintenance')]
 def filters(names):
     return '<div class="filters" role="group" aria-label="Filter by topic" hidden>'+''.join(f'<button type="button" aria-pressed="{str(x=="All").lower()}" data-filter="{x}">{x}</button>' for x in ['All']+names)+'</div>'
+def patio_project():
+    photos=[('patio-project-1.jpg',640,360,'Paver patio framed by retaining walls'),('patio-project-2.jpg',360,540,'Patio and retaining wall beneath string lights'),('patio-project-3.jpg',360,540,'Overhead view of the paver patio'),('patio-project-4.jpg',360,540,'Patio viewed from the surrounding landscape'),('patio-project-5.jpg',360,540,'Entrance to the finished paver patio')]
+    return '<div class="project-gallery">'+''.join('<figure><img src="@assets/photos/'+file+'" width="'+str(width)+'" height="'+str(height)+'" alt="'+alt+'" loading="lazy"></figure>' for file,width,height,alt in photos)+'</div>'
 page('gallery','Lynchburg landscape projects | Our Work','Gallery wireframe for approved Lynchburg lawn care, landscaping and hardscaping project photography.',
     hero('Our work',draft('Real projects. Landscapes to enjoy.'),draft('Explore the conditions, choices and finished work behind each project.'),'Gallery cover')+
+    sec(eye('Hardscaping project')+heading('Paver patio &amp; retaining walls')+para('A finished patio with retaining walls and outdoor lighting.')+patio_project()+link('services/hardscaping','Explore hardscaping →'))+
     sec(eye('Project gallery')+heading('Browse projects')+filters([x[0] for x in gallery])+grid([card(c,draft(t),draft('Town · Project description pending owner approval.'),'<span class="unavailable">'+draft('View project — story pending')+'</span>'+sl(k),plate(t+' image')).replace('<article ',f'<article data-topic="{c}" ') for c,t,k in gallery],'gallery'))+
     sec('<div class="split">'+plate('Featured project')+'<div>'+eye('Featured project')+heading(draft('From first idea to finished landscape.'))+para(draft('Initial challenge, selected services and approved result.'))+link('services','Browse services →')+'</div></div>','soft')+quote())
 page('about','About Edwards Landscape Group in Lynchburg, VA','Meet the people behind the Lynchburg landscaping company in this About page wireframe.',
