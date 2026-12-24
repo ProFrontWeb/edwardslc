@@ -12,6 +12,10 @@ To reproduce the branch build locally, run `CF_PAGES_BRANCH=codex/2027-responsiv
 
 The main navigation uses `services/`, `our-work/`, `service-areas/`, `about/`, and `resources/`. Project details are nested under `our-work/`; resource articles are nested under `resources/`. Links include `index.html` so the preview also works directly from local files.
 
+## Canonical URLs
+
+Each generated page has a canonical link pointing to its intended `https://edwardscapes.com/` production URL (clean directory paths with trailing slashes). The preview still uses `noindex,nofollow` and retains offline-compatible `index.html` navigation links. Align production routing and redirects with these canonical URLs before launch.
+
 ## Editing
 
 Edit shared templates and content in `build.py`, styles and interactions in `assets/`, then run `python3 build.py` to regenerate the static pages. No dependencies are required for a normal rebuild. An optional path to the original reference HTML re-extracts its artwork and requires Pillow with WebP support.
