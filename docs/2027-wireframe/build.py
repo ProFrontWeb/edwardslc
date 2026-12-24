@@ -177,6 +177,16 @@ def structured_data(path, title, body):
         primary=ref_node(image_nodes[0]['@id'])
         webpage['primaryImageOfPage']=primary
         webpage['image']=primary if page_type!='ImageGallery' else [ref_node(img['@id']) for img in image_nodes]
+    if path=='about':
+        owner_id=url+'#william-edwards'
+        owner={'@type':'Person','@id':owner_id,'url':owner_id,'name':'William Edwards',
+               'alternateName':'Will Edwards','jobTitle':'Founder and owner','worksFor':ref_node(BUSINESS_ID)}
+        portrait_id=SITE_URL+'assets/photos/will-headshot-updated.jpg#image'
+        if any(img['@id']==portrait_id for img in image_nodes):
+            owner['image']=ref_node(portrait_id)
+        graph.append(owner)
+        business['founder']=ref_node(owner_id)
+        webpage['about']=[ref_node(BUSINESS_ID),ref_node(owner_id)]
     if not path or path in ('about','contact','service-areas'):
         webpage['mainEntity']=ref_node(BUSINESS_ID)
     if path in ('services','our-work','resources'):
@@ -307,7 +317,7 @@ SEO_METADATA = {
   ],
   "about": [
     "About Our Team & Reviews",
-    "Meet the Edwards Landscape Group team in Lynchburg, learn about its approach to landscape care and read customer feedback."
+    "Meet Will Edwards, the Lynchburg founder of Edwards Landscape Group, learn how he has grown the business and meet the team behind the work."
   ],
   "resources": [
     "Seasonal Lawn Care Guides",
@@ -578,10 +588,10 @@ page('our-work',
 page('service-areas',
     area(True)+quote())
 page('about',
-    hero('About Edwards Landscape Group',draft('Local people. Thoughtful landscape care.'),draft('An introduction to Will and the team in Lynchburg, Virginia.'),'Owner portrait')+
-    sec(eye('Our story')+heading(draft('Built around care and communication.'))+para(draft('Verified company history, in the owner’s words.'))) +
-    sec(eye('The people behind the work')+heading('Meet Will and the team')+grid([card('Owner',draft('Will’s profile'),draft('Approved biography and role.'),media=plate('Owner photo')),card('Team',draft('Meet the crew'),draft('Approved names, roles and team introduction.'),media=plate('Team photo'))],'two'),'soft')+
-    sec(eye('What to expect')+heading(draft('From first conversation to follow-up.'))+grid([card('01','Quote',draft('How the team reviews your request.')),card('02','Scheduling &amp; work',draft('How scope, dates and site access are agreed.')),card('03','Follow-up',draft('What happens after the work is complete.'))]))+
+    hero('About Edwards Landscape Group',draft('Local people. Thoughtful landscape care.'),draft("A Lynchburg-grown landscape company led by founder Will Edwards and the team behind the work."),'Owner portrait')+
+    sec('<div class="split"><div>'+eye('Founder &amp; owner')+heading('Meet Will Edwards')+'</div><div>'+para(draft("Will Edwards is a young business owner from Lynchburg, Virginia, and the founder of Edwards Landscape Group. Over the years, he has grown Edwards into a local team that helps homeowners with everything from routine lawn care and landscape maintenance to planting and hardscaping projects."))+para(draft("Will's approach is simple: show up prepared, communicate clearly and pay attention to the details. As the company has grown, he has kept that local, personal approach at the center of the work."))+'</div></div>','','william-edwards')+
+    sec('<div class="split">'+plate('Team photo')+'<div>'+eye('The people behind the work')+heading('Meet the crew')+para(draft("The Edwards crew brings that approach to the properties it cares for, from regular lawn maintenance to larger landscape projects. Meet the people behind the work and see the finished outdoor spaces they help create."))+link('our-work','See our projects →')+'</div></div>','soft')+
+    sec(eye('What to expect')+heading(draft('From first conversation to follow-up.'))+grid([card('01','Quote',draft('Tell us about your property and the work you have in mind. We discuss your goals, timing and service options.')),card('02','Scheduling &amp; work',draft('Once the scope is agreed, we coordinate scheduling and property access so the crew can arrive prepared.')),card('03','Follow-up',draft('After the work, we discuss next steps and any ongoing care your landscape may need.'))]))+
     sec(eye('Local work, real feedback')+heading('Customer reviews')+para('A few words from customers who shared their experiences on Google.')+grid([review_card(name,excerpt) for name,excerpt in reviews])+'<div class="actions"><a class="outline" href="'+google_reviews_url+'">See our Google profile ↗</a></div>','soft','reviews')+area()+quote())
 
 articles=[
