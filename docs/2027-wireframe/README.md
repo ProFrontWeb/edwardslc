@@ -8,6 +8,10 @@ The root of the `codex/2027-responsive-wireframe` Pages deployment serves this w
 
 To reproduce the branch build locally, run `CF_PAGES_BRANCH=codex/2027-responsive-wireframe npm run build` at the repository root and serve `dist/`.
 
+## Navigation routes
+
+The main navigation uses `services/`, `our-work/`, `service-areas/`, `about/`, and `resources/`. Project details are nested under `our-work/`; resource articles are nested under `resources/`. Links include `index.html` so the preview also works directly from local files.
+
 ## Editing
 
 Edit shared templates and content in `build.py`, styles and interactions in `assets/`, then run `python3 build.py` to regenerate the static pages. No dependencies are required for a normal rebuild. An optional path to the original reference HTML re-extracts its artwork and requires Pillow with WebP support.
@@ -15,6 +19,8 @@ Edit shared templates and content in `build.py`, styles and interactions in `ass
 Photos are optimized copies of existing repository images. Hours and social URLs come from the existing website. The BBB badge links to the supplied business profile. The form checks inputs locally; it neither submits nor stores them. All pages request no indexing. Draft text remains subject to review, including project descriptions, reviews, availability, privacy language and any form integration before launch.
 
 ## Verification
+
+Route migration: verified both desktop and mobile navigation on 25 generated pages (250 navigation links), along with 876 internal file and fragment references. The original visual and accessibility review below predates the route migration.
 
 - Rendered all 21 pages at 320, 375, 390, 768 and 1440 CSS pixels: 105 checks, no page overflow or clipped header quote buttons, fields, headings, figures or footer artwork. Visually inspected homepage renders on mobile and desktop.
 - Tested the mobile menu’s Escape/focus behavior and the mobile form’s empty, invalid-email and completed states. Verified six required-field errors and focus on the first invalid field.

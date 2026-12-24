@@ -94,7 +94,7 @@ def hero(k,title,body,media,buttons='',crumb=''):
 def quote(): return sec(eye('Request a quote')+heading(draft('Tell us about your property.'))+action('contact', 'Request a Quote'),'quote')
 areas=['Lynchburg','Forest','Bedford','Amherst','Madison Heights','Smith Mountain Lake']
 def area(): return sec(eye('Service areas')+heading(draft('Lynchburg &amp; Central Virginia.'))+para(draft('Confirm service availability at your address.'))+'<ul class="pills">'+''.join('<li>'+x+'</li>' for x in areas)+'</ul>','', 'service-areas')
-nav=[('services','Services'),('gallery','Our Work'),('#service-areas','Service Areas'),('about','About'),('blog','Resources')]
+nav=[('services','Services'),('our-work','Our Work'),('service-areas','Service Areas'),('about','About'),('resources','Resources')]
 def navlinks(items,current):
     return ''.join(link(k,s).replace(' href=', ' aria-current="page" href=') if k==current else link(k,s) for k,s in items)
 def header(current):
@@ -204,7 +204,7 @@ page('','Lawn care & landscaping in Lynchburg, VA','Review the Lynchburg lawn ca
     hero('Central Virginia',draft('Lawn care &amp; landscaping in Lynchburg, VA.'),draft('From the first spring cut to a new garden path, start with the care your property needs.'),'Homepage still image',actions(action('contact','Request a Quote'),link('services','Explore services','outline'))) +
     '<div class="trust"><div class="wrap"><span class="trust-item">Lynchburg, Virginia</span><span class="trust-item">Lawn care</span><span class="trust-item">Mowing</span><span class="trust-item">Aeration &amp; seeding</span><span class="trust-item">Landscaping</span><span class="trust-item">Hardscaping</span></div></div><aside class="award wrap">'+art('award-image','Lynchburg Living: The Best of Lynchburg 2027',False)+'<div>'+eye('Local recognition')+'<strong>Lynchburg Living<br>Best of Lynchburg 2027</strong></div></aside>'+
     sec(eye('Services')+heading(draft('Make the most of your outdoors.'))+grid([card(k,t,draft(p),link(dst,draft(a)+' →')) for k,t,p,dst,a in categories]))+
-    sec('<div class="split">'+beforeafter()+'<div>'+eye('Featured project')+heading(draft('Local work. Lasting care.'))+para(draft('Project location, original condition and completed work.'))+link('gallery','Our Work →','outline')+'</div></div>','soft')+area()+
+    sec('<div class="split">'+beforeafter()+'<div>'+eye('Featured project')+heading(draft('Local work. Lasting care.'))+para(draft('Project location, original condition and completed work.'))+link('our-work','Our Work →','outline')+'</div></div>','soft')+area()+
     sec(eye('Why choose Edwards')+heading(draft('The people behind the work.'))+grid([card('01','Communication',draft('Quote, scheduling and follow-up details.')),card('02','Local experience',draft('Verified company background.')),card('03','Customer review','“'+reviews[0][1]+'” — '+reviews[0][0]+', Google',link('about#reviews','Read customer reviews'))]),'soft')+quote())
 page('services','Lawn care, landscaping & drainage services in Lynchburg','Browse lawn care, landscape maintenance, drainage and outdoor design services in Lynchburg.',
     hero('Services', 'Lawn care &amp; landscaping services',draft('Choose a service to see what to discuss when requesting a quote in Lynchburg.'),'Service overview')+''.join(sec(eye(f'0{i} / Services')+heading(g)+grid([card('Service',escape(x[1]),draft(x[2]),sl(x[0])) for x in group]),'soft' if i==2 else '',f'group-{i}') for i,(g,group) in enumerate(groups,1))+quote())
@@ -214,9 +214,9 @@ for k,name,intro,scope,benefit,process,q,a,related in services:
         hero('Service guide',draft(name+' in Lynchburg, VA.'),draft(intro),name+' image',actions(action('contact','Request a Quote'),tel()),crumbs([link('','Home'),link('services','Services'),name]))+
         (sec('<div class="certification"><img src="@assets/nds-certified-badge.png" width="384" height="368" alt="NDS Professional Drainage Certified Contractor badge" loading="lazy"><div>'+eye('Professional certification')+heading('NDS Professional Drainage Contractor')+para('Edwards Landscape Group has earned the NDS Professional Drainage Contractor certification.')+'</div></div>') if k=='drainage' else '')+
         sec(eye('Service details')+heading('What’s included')+grid([card('01','Scope',draft(scope)),card('02','Benefit',draft(benefit)),card('03','Process',draft(process))]))+
-        sec(eye('Our work')+heading('Project examples')+(hardscape_projects() if k=='hardscaping' else mulching_projects() if k=='mulching' else mowing_projects() if k=='mowing' else shrub_projects() if k=='tree-shrub-care' else landscaping_projects() if k=='landscaping' else drainage_projects() if k=='drainage' else beforeafter())+link('gallery','Explore Our Work →'),'soft')+
+        sec(eye('Our work')+heading('Project examples')+(hardscape_projects() if k=='hardscaping' else mulching_projects() if k=='mulching' else mowing_projects() if k=='mowing' else shrub_projects() if k=='tree-shrub-care' else landscaping_projects() if k=='landscaping' else drainage_projects() if k=='drainage' else beforeafter())+link('our-work','Explore Our Work →'),'soft')+
         sec(eye('Good to know')+heading('Common questions')+''.join('<details class="faq"><summary>'+escape(question)+'</summary>'+para(escape(answer))+'</details>' for question,answer in [(q,a)]+extra_faqs[k]))+
-        area()+sec(heading('Related services &amp; resources')+actions(sl(related),link('blog','Lawn Care Tips &amp; Resources')),'soft')+quote())
+        area()+sec(heading('Related services &amp; resources')+actions(sl(related),link('resources','Lawn Care Tips &amp; Resources')),'soft')+quote())
 
 def filters(names):
     return '<div class="filters" role="group" aria-label="Filter by topic" hidden>'+''.join(f'<button type="button" aria-pressed="{str(x=="All").lower()}" data-filter="{x}">{x}</button>' for x in ['All']+names)+'</div>'
@@ -229,19 +229,21 @@ def terraced_wall_project():
 def project_cover(filename,width,height,alt):
     return '<figure class="photo"><img src="@assets/photos/'+filename+'" width="'+str(width)+'" height="'+str(height)+'" alt="'+escape(alt,quote=True)+'" loading="lazy"></figure>'
 projects=[
-    ('gallery/paver-patio','Paver patio &amp; retaining walls','A paver patio framed by retaining walls and string lights.','patio-highres-1.jpg',1600,900,'Paver patio framed by retaining walls',patio_project),
-    ('gallery/terraced-retaining-walls','Terraced retaining walls &amp; plantings','Retaining walls and stone planting beds on a wooded slope.','terraced-wall-project-1.jpg',1400,933,'Tiered retaining walls on a wooded hillside',terraced_wall_project),
+    ('our-work/paver-patio','Paver patio &amp; retaining walls','A paver patio framed by retaining walls and string lights.','patio-highres-1.jpg',1600,900,'Paver patio framed by retaining walls',patio_project),
+    ('our-work/terraced-retaining-walls','Terraced retaining walls &amp; plantings','Retaining walls and stone planting beds on a wooded slope.','terraced-wall-project-1.jpg',1400,933,'Tiered retaining walls on a wooded hillside',terraced_wall_project),
 ]
 for path,title,description,filename,width,height,alt,photos in projects:
     cover=project_cover(filename,width,height,alt)
     page(path,title+' | Edwards Landscape Group',description,
-        hero('Our work',title,description,'Approved project photo',crumb=crumbs([link('','Home'),link('gallery','Our Work'),title])).replace(plate('Approved project photo'),cover)+
-        sec(eye('Project details')+heading('A closer look')+para(description)+photos()+actions(link('gallery','← Back to Our Work','outline'),link('services/hardscaping','Explore hardscaping →')))+quote())
+        hero('Our work',title,description,'Approved project photo',crumb=crumbs([link('','Home'),link('our-work','Our Work'),title])).replace(plate('Approved project photo'),cover)+
+        sec(eye('Project details')+heading('A closer look')+para(description)+photos()+actions(link('our-work','← Back to Our Work','outline'),link('services/hardscaping','Explore hardscaping →')))+quote())
 project_cards=[card('Hardscaping',title,description,link(path,'View project →'),project_cover(filename,width,height,alt)).replace('<article ', '<article data-topic="Hardscaping" ') for path,title,description,filename,width,height,alt,_ in projects]
-page('gallery','Lynchburg landscape projects | Our Work','Gallery wireframe for approved Lynchburg lawn care, landscaping and hardscaping project photography.',
+page('our-work','Lynchburg landscape projects | Our Work','Gallery wireframe for approved Lynchburg lawn care, landscaping and hardscaping project photography.',
     hero('Our work',draft('Real projects. Landscapes to enjoy.'),draft('Explore the conditions, choices and finished work behind each project.'),'Gallery cover')+
     sec(eye('Project gallery')+heading('Browse projects')+grid(project_cards,'gallery'))+
     sec('<div class="split">'+plate('Featured project')+'<div>'+eye('Featured project')+heading(draft('From first idea to finished landscape.'))+para(draft('Initial challenge, selected services and approved result.'))+link('services','Browse services →')+'</div></div>','soft')+quote())
+page('service-areas','Service areas in Central Virginia','Review the Edwards Landscape Group service areas in Central Virginia.',
+    area().replace('<h2>','<h1>',1).replace('</h2>','</h1>',1)+quote())
 page('about','About Edwards Landscape Group in Lynchburg, VA','Meet the people behind the Lynchburg landscaping company in this About page wireframe.',
     hero('About Edwards Landscape Group',draft('Local people. Thoughtful landscape care.'),draft('An introduction to Will and the team in Lynchburg, Virginia.'),'Owner portrait')+
     sec(eye('Our story')+heading(draft('Built around care and communication.'))+para(draft('Verified company history, in the owner’s words.'))) +
@@ -250,10 +252,10 @@ page('about','About Edwards Landscape Group in Lynchburg, VA','Meet the people b
     sec(eye('Local work, real feedback')+heading('Customer reviews')+para('A few words from customers who shared their experiences on Google.')+grid([review_card(name,excerpt) for name,excerpt in reviews])+'<div class="actions"><a class="outline" href="'+google_reviews_url+'">See our Google profile ↗</a></div>','soft','reviews')+area()+quote())
 
 articles=[
-('blog/summer-to-fall-lawn-care','Summer to Fall Lawn Care: Help Your Lawn Recover','2026-10-05','Seasonal care','aeration-seeding','Turf recovery after summer stress'),
-('blog/spring-to-summer-lawn-care','Spring to Summer Lawn Care: A Healthy Transition','2026-05-05','Lawn care','mowing','Preparing the lawn for summer heat'),
-('blog/winter-to-spring-lawn-care','From Winter to Spring: Smart Lawn Care for a Strong Start','2026-02-15','Seasonal care','fertilization-weed-control','Assessing turf as growth resumes'),
-('blogs/Winter-Lawn-Prep-Blog','Winter Lawn Prep: Fertilization & Overseeding','2025-11-28','Seasonal care','aeration-seeding','Preparing turf for colder conditions')]
+('resources/summer-to-fall-lawn-care','Summer to Fall Lawn Care: Help Your Lawn Recover','2026-10-05','Seasonal care','aeration-seeding','Turf recovery after summer stress'),
+('resources/spring-to-summer-lawn-care','Spring to Summer Lawn Care: A Healthy Transition','2026-05-05','Lawn care','mowing','Preparing the lawn for summer heat'),
+('resources/winter-to-spring-lawn-care','From Winter to Spring: Smart Lawn Care for a Strong Start','2026-02-15','Seasonal care','fertilization-weed-control','Assessing turf as growth resumes'),
+('resources/winter-lawn-prep','Winter Lawn Prep: Fertilization & Overseeding','2025-11-28','Seasonal care','aeration-seeding','Preparing turf for colder conditions')]
 topics=['Lawn care','Seasonal care']
 articlecards=[]
 article_photos=['summer-fall','spring-summer','winter-spring','winter-prep']
@@ -261,9 +263,9 @@ for (path,title,date,topic,related,focus),image in zip(articles,article_photos):
     articlecards.append(card(topic,escape(title),f'<time datetime="{date}">{date}</time>',link(path,'Read article: '+escape(title)),photo(image,'Image for '+title)).replace('<article ',f'<article data-topic="{topic}" '))
     content=(ROOT/'content'/(path.split('/')[-1]+'.html')).read_text()
     page(path,title,'Article layout for '+title+' from Edwards Landscape Group in Lynchburg.',
-         hero(topic,escape(title),f'<time datetime="{date}">{date}</time>','Article header image',crumb=crumbs([link('','Home'),link('blog','Resources')])).replace(plate('Article header image'),photo(image,'Image for '+title))+
-         sec(content+heading('Related service')+sl(related)+para(link('blog','Back to all resources →')))+quote())
-page('blog','Lawn Care Tips & Resources for Lynchburg','Browse seasonal lawn care and landscape planning resources for Lynchburg and Central Virginia.',
+         hero(topic,escape(title),f'<time datetime="{date}">{date}</time>','Article header image',crumb=crumbs([link('','Home'),link('resources','Resources')])).replace(plate('Article header image'),photo(image,'Image for '+title))+
+         sec(content+heading('Related service')+sl(related)+para(link('resources','Back to all resources →')))+quote())
+page('resources','Lawn Care Tips & Resources for Lynchburg','Browse seasonal lawn care and landscape planning resources for Lynchburg and Central Virginia.',
      hero('Resources','Lawn Care Tips &amp; Resources',draft('Seasonal reading for the lawn, planting beds and outdoor projects ahead.'),'Resources header image')+
      sec(eye('Browse by topic')+heading(draft('Advice for every season.'))+filters(topics)+grid(articlecards))+quote())
 def field(id,label,kind='text',auto='',options=None):
