@@ -289,7 +289,7 @@ SEO_METADATA = {
     "Discuss regular lawn mowing, cutting height, edging and property access to arrange a mowing routine that suits your grass and season."
   ],
   "services/aeration-seeding": [
-    "Aeration & Overseeding in Lynchburg",
+    "Lynchburg Aeration & Overseeding",
     "Discuss core aeration, seed selection, thin turf, compacted soil and aftercare for your lawn with Edwards Landscape Group."
   ],
   "services/fertilization-weed-control": [
@@ -297,11 +297,11 @@ SEO_METADATA = {
     "Ask about lawn fertilization, soil conditions, weed identification and treatment timing for established turf or recently seeded areas."
   ],
   "services/mulching": [
-    "Mulch Installation in Lynchburg, VA",
+    "Lynchburg Mulch Installation",
     "Refresh landscape beds with the right mulch material, depth and edge preparation. Discuss your planting beds with Edwards Landscape Group."
   ],
   "services/bed-maintenance": [
-    "Garden Bed Maintenance in Lynchburg, VA",
+    "Lynchburg Garden Bed Maintenance",
     "Discuss weeding, bed edging, plant care priorities and routine tidying for established garden and landscape beds."
   ],
   "services/tree-shrub-care": [
@@ -309,11 +309,11 @@ SEO_METADATA = {
     "Discuss pruning goals, plant-specific care, sight lines and the condition of established trees and shrubs on your property."
   ],
   "services/fall-winter-cleanup": [
-    "Fall & Winter Yard Cleanup in Lynchburg",
+    "Fall & Winter Cleanup in Lynchburg",
     "Request seasonal yard cleanup for leaf collection and debris removal. Discuss priority lawn, landscape bed and walkway areas with Edwards."
   ],
   "services/landscaping": [
-    "Landscape Installation in Lynchburg, VA",
+    "Lynchburg Landscape Installation",
     "Plan new plantings and landscape bed changes around sunlight, existing plants, access and yard conditions with Edwards Landscape Group."
   ],
   "services/landscape-design": [
@@ -325,7 +325,7 @@ SEO_METADATA = {
     "Discuss patio, walkway and retaining wall projects, including material choices, slopes, drainage and site access."
   ],
   "services/drainage": [
-    "Landscape Drainage in Lynchburg, VA",
+    "Landscape Drainage in Lynchburg",
     "Discuss standing water and landscape runoff with Edwards Landscape Group, an NDS Professional Drainage Certified Contractor."
   ],
   "our-work": [
@@ -333,11 +333,11 @@ SEO_METADATA = {
     "Browse Edwards Landscape Group's completed paver patio and retaining wall projects, including photos of a terraced hillside planting project."
   ],
   "our-work/paver-patio": [
-    "Paver Patio & Retaining Walls Project",
+    "Paver Patio & Retaining Walls",
     "View project photos of a paver patio framed by retaining walls and string lights, including the finished surface and surrounding landscape."
   ],
   "our-work/terraced-retaining-walls": [
-    "Terraced Retaining Walls & Plantings Project",
+    "Terraced Retaining Walls & Plantings",
     "View a terraced hillside project featuring tiered retaining walls, planting beds and decorative stone."
   ],
   "service-areas": [
@@ -373,7 +373,7 @@ SEO_METADATA = {
     "Request a lawn care or landscaping quote from Edwards Landscape Group, or call the Lynchburg office to discuss your property."
   ],
   "privacy": [
-    "Privacy Policy",
+    "Privacy Policy & Data Practices",
     "Learn how Edwards Landscape Group collects, uses and handles personal information, website data, communications and privacy requests."
   ]
 }
@@ -477,6 +477,8 @@ def intent_links(key):
 
 def page(path,body):
     title,desc=SEO_METADATA[path]
+    # Keep the full brand by default; use the short form for longer keyword-rich titles.
+    title_brand='Edwards Landscape' if path in ('services/fertilization-weed-control','our-work/terraced-retaining-walls') else 'Edwards Landscape Group'
     canonical=canonical_url(path)
     extra_style='<link rel="stylesheet" href="@assets/founder-profile.css">' if path.startswith('resources/') else ''
     dest=ROOT/path/'index.html'
@@ -489,7 +491,7 @@ def page(path,body):
             target=ROOT/slug/'index.html'
             fragment=('#'+fragment) if fragment else ''
         return m[1]+'="'+os.path.relpath(target,dest.parent)+fragment+'"'
-    html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>'+escape(title)+' | Edwards Landscape Group</title><meta name="description" content="'+escape(desc,quote=True)+'"><link rel="canonical" href="'+escape(canonical,quote=True)+'">'+structured_data(path,title,body)+'<link rel="icon" href="@assets/edwards-mark.webp"><link rel="stylesheet" href="@assets/site.css">'+extra_style+'<script defer src="@assets/site.js"></script></head><body>'+header(path)+'<main id="main" tabindex="-1">'+body+'</main>'+footer(path)+'</body></html>'
+    html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>'+escape(title+' | '+title_brand)+'</title><meta name="description" content="'+escape(desc,quote=True)+'"><link rel="canonical" href="'+escape(canonical,quote=True)+'">'+structured_data(path,title,body)+'<link rel="icon" href="@assets/edwards-mark.webp"><link rel="stylesheet" href="@assets/site.css">'+extra_style+'<script defer src="@assets/site.js"></script></head><body>'+header(path)+'<main id="main" tabindex="-1">'+body+'</main>'+footer(path)+'</body></html>'
     dest.write_text(re.sub(r'(href|src)="@([^"]*)"',local,html).replace('assets/site.css"','assets/site.css?v=12"'))
 
 # Each entry supplies its own scope, benefit, process, FAQ, and related service.
