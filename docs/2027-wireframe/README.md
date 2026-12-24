@@ -16,6 +16,10 @@ The main navigation uses `services/`, `our-work/`, `service-areas/`, `about/`, a
 
 Each generated page has a canonical link pointing to its intended `https://edwardscapes.com/` production URL (clean directory paths with trailing slashes). The preview still uses `noindex,nofollow` and retains offline-compatible `index.html` navigation links. Align production routing and redirects with these canonical URLs before launch.
 
+## Structured data
+
+`build.py` generates one connected Schema.org JSON-LD graph per page using the same canonical URLs and content as the templates. It includes stable LocalBusiness and WebSite IDs, page-specific Service and BlogPosting entities, collection item lists, breadcrumb trails, and real project/photo metadata. It uses the published city/region, telephone, business hours, social links and coverage areas; no street address, coordinates, author byline, pricing or rating is invented. The AI-generated drainage illustration is not included as structured photo data. Before launch, confirm any publicly appropriate business address and author details, align canonical routes, and use Google's Rich Results Test and the Schema Markup Validator. The wireframe remains `noindex,nofollow`; preview schema does not imply rich-result eligibility.
+
 ## Editing
 
 Edit shared templates and content in `build.py`, styles and interactions in `assets/`, then run `python3 build.py` to regenerate the static pages. No dependencies are required for a normal rebuild. An optional path to the original reference HTML re-extracts its artwork and requires Pillow with WebP support.
@@ -23,6 +27,8 @@ Edit shared templates and content in `build.py`, styles and interactions in `ass
 Photos are optimized copies of existing repository images. Hours and social URLs come from the existing website. The BBB badge links to the supplied business profile. The form checks inputs locally; it neither submits nor stores them. All pages request no indexing. Draft text remains subject to review, including project descriptions, reviews, availability, privacy language and any form integration before launch.
 
 ## Verification
+
+Structured-data audit: parsed all 25 JSON-LD scripts, checked unique IDs within each graph, verified canonical alignment, article dates, breadcrumb and collection URLs, and image references against the repository. The audit does not replace production rich-result testing.
 
 Route migration: verified both desktop and mobile navigation on 25 generated pages (250 navigation links), along with 876 internal file and fragment references. The original visual and accessibility review below predates the route migration.
 

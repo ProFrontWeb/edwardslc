@@ -1,7 +1,7 @@
 """Generate the offline-friendly review pages from shared templates. Not a production deploy."""
-import base64, io, os, re, sys
+import base64, io, json, os, re, sys
 from pathlib import Path
-from html import escape
+from html import escape, unescape
 
 ROOT = Path(__file__).resolve().parent
 if not (ROOT/'assets/site.css').exists():
@@ -105,8 +105,135 @@ def footer(current):
     instagram='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>'
     facebook='<svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.2v2.2H7.7V13h2.7v8h3.1z"/></svg>'
     return '<footer><div class="wrap foot"><div>'+art('edwards-logo','Edwards Landscape Group, Inc.')+para(draft('Lawn and landscape care for Central Virginia.'))+para('Lynchburg, Virginia<br>'+tel('(434) 942-2455'))+'<div class="social"><a href="https://www.instagram.com/edwardslandscapegroup/" aria-label="Instagram">'+instagram+'</a><a href="https://www.facebook.com/profile.php?id=61571902403468" aria-label="Facebook">'+facebook+'</a></div></div><div>'+eye('Explore')+'<nav aria-label="Footer">'+navlinks([nav[0],nav[1],nav[3],nav[4],('contact','Contact'),('privacy','Privacy policy')],current)+'</nav>'+eye('Accreditation')+'<a class="seal" href="https://www.bbb.org/us/va/lynchburg/profile/lawn-care/edwards-landscape-group-inc-0613-90039688/#sealclick"><img src="@assets/bbb.png" width="200" height="65" loading="lazy" alt="Edwards Landscape Group BBB business profile"></a>'+para('Hours: Monday–Saturday, 8 am–5 pm')+'</div></div></footer>'
+SITE_URL = 'https://edwardscapes.com/'
+BUSINESS_ID = SITE_URL+'#business'
+WEBSITE_ID = SITE_URL+'#website'
+
+def canonical_url(path):
+    return SITE_URL+(path.strip('/')+'/' if path.strip('/') else '')
+
+def plain(value):
+    return unescape(re.sub(r'<[^>]+>', '', value)).strip()
+
+def ref_node(identifier):
+    return {'@id':identifier}
+
+def structured_data(path, title, body):
+    """Create one connected JSON-LD graph from the same content as the rendered page."""
+    url=canonical_url(path)
+    page_id=url+'#webpage'
+    labels=dict(nav+[('contact','Contact'),('privacy','Privacy policy')])
+    parent,_,slug=path.partition('/')
+    match=re.search(r'<h1[^>]*>(.*?)</h1>',body,re.S)
+    name=plain(match[1]) if match else plain(title)
+    business={
+        '@type':'LocalBusiness','@id':BUSINESS_ID,
+        'name':'Edwards Landscape Group','url':SITE_URL,
+        'telephone':'+14349422455',
+        'logo':SITE_URL+'assets/edwards-logo.webp',
+        'address':{'@type':'PostalAddress','addressLocality':'Lynchburg','addressRegion':'VA','addressCountry':'US'},
+        'openingHoursSpecification':{'@type':'OpeningHoursSpecification',
+            'dayOfWeek':['https://schema.org/'+day for day in ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']],
+            'opens':'08:00:00','closes':'17:00:00'},
+        'sameAs':['https://www.instagram.com/edwardslandscapegroup/',
+                  'https://www.facebook.com/profile.php?id=61571902403468',
+                  'https://www.bbb.org/us/va/lynchburg/profile/lawn-care/edwards-landscape-group-inc-0613-90039688/'],
+        'areaServed':[
+            {'@type':'Place','name':area+', Virginia'} for area in areas
+        ] if 'id="service-areas"' in body else [{'@type':'Place','name':'Central Virginia'}],
+    }
+    site={'@type':'WebSite','@id':WEBSITE_ID,'url':SITE_URL,
+          'name':'Edwards Landscape Group','publisher':ref_node(BUSINESS_ID),'inLanguage':'en-US'}
+    page_type={'about':'AboutPage','contact':'ContactPage','services':'CollectionPage',
+               'our-work':'CollectionPage','resources':'CollectionPage'}.get(path,'WebPage')
+    if parent=='our-work' and slug:
+        page_type='ImageGallery'
+    webpage={'@type':page_type,'@id':page_id,'url':url,'name':name,'inLanguage':'en-US',
+             'isPartOf':ref_node(WEBSITE_ID),'publisher':ref_node(BUSINESS_ID),'about':ref_node(BUSINESS_ID)}
+    graph=[business,site,webpage]
+    # Use real photos included in this page, not placeholder or AI-generated illustrations.
+    image_nodes=[]
+    seen=set()
+    for tag in re.findall(r'<img\b[^>]*>',body):
+        attrs=dict(re.findall(r'([\w-]+)="([^"]*)"',tag))
+        src=attrs.get('src','')
+        caption=plain(attrs.get('alt',''))
+        if not src.startswith('@assets/photos/') or 'ai-generated' in caption.lower() or src in seen:
+            continue
+        seen.add(src)
+        image_url=SITE_URL+src[1:]
+        img={'@type':'ImageObject','@id':image_url+'#image','url':image_url,'contentUrl':image_url,'caption':caption}
+        for key in ('width','height'):
+            if attrs.get(key,'').isdigit():
+                img[key]={'@type':'QuantitativeValue','value':int(attrs[key]),'unitText':'px'}
+        image_nodes.append(img)
+        if page_type!='ImageGallery':
+            break
+    if image_nodes:
+        graph.extend(image_nodes)
+        primary=ref_node(image_nodes[0]['@id'])
+        webpage['primaryImageOfPage']=primary
+        webpage['image']=primary if page_type!='ImageGallery' else [ref_node(img['@id']) for img in image_nodes]
+    if not path or path in ('about','contact','service-areas'):
+        webpage['mainEntity']=ref_node(BUSINESS_ID)
+    if path in ('services','our-work','resources'):
+        entries=(
+            [('services/'+s[0],s[1]) for s in services] if path=='services' else
+            [(p[0],p[1]) for p in projects] if path=='our-work' else
+            [(a[0],a[1]) for a in articles]
+        )
+        list_id=url+'#items'
+        graph.append({'@type':'ItemList','@id':list_id,'name':labels[path],
+                      'itemListElement':[{'@type':'ListItem','position':i,
+                        'item':{'@type':'WebPage','@id':canonical_url(item_path)+'#webpage',
+                                'url':canonical_url(item_path),'name':plain(item_name)}}
+                         for i,(item_path,item_name) in enumerate(entries,1)]})
+        webpage['mainEntity']=ref_node(list_id)
+    crumb_name=labels.get(path,name)
+    if parent=='services' and slug:
+        service=next(s for s in services if s[0]==slug)
+        crumb_name=plain(service[1])
+        service_id=url+'#service'
+        node={'@type':'Service','@id':service_id,'url':url,'name':crumb_name,'serviceType':crumb_name,
+              'description':plain(service[2]),'provider':ref_node(BUSINESS_ID),
+              'areaServed':business['areaServed'],'mainEntityOfPage':ref_node(page_id)}
+        if image_nodes:
+            node['image']=primary
+        graph.append(node)
+        webpage['mainEntity']=ref_node(service_id)
+        webpage['description']=node['description']
+    elif parent=='resources' and slug:
+        article=next(a for a in articles if a[0]==path)
+        article_id=url+'#article'
+        node={'@type':'BlogPosting','@id':article_id,'url':url,'headline':plain(article[1]),
+              'datePublished':article[2],'articleSection':article[3],'publisher':ref_node(BUSINESS_ID),
+              'mainEntityOfPage':ref_node(page_id),'inLanguage':'en-US'}
+        if image_nodes:
+            node['image']=primary
+        graph.append(node)
+        webpage['mainEntity']=ref_node(article_id)
+    elif parent=='our-work' and slug:
+        project=next(p for p in projects if p[0]==path)
+        webpage['description']=plain(project[2])
+        webpage['about']=ref_node(canonical_url('services/hardscaping')+'#service')
+        if image_nodes:
+            webpage['associatedMedia']=[ref_node(img['@id']) for img in image_nodes]
+    if path:
+        trail=[('Home','')]
+        if slug:
+            trail.append((labels[parent],parent))
+        trail.append((crumb_name,path))
+        breadcrumb_id=url+'#breadcrumb'
+        graph.append({'@type':'BreadcrumbList','@id':breadcrumb_id,
+                      'itemListElement':[{'@type':'ListItem','position':i,'name':label,'item':canonical_url(route)}
+                                         for i,(label,route) in enumerate(trail,1)]})
+        webpage['breadcrumb']=ref_node(breadcrumb_id)
+    return '<script type="application/ld+json">'+json.dumps(
+        {'@context':'https://schema.org','@graph':graph},ensure_ascii=False,separators=(',',':')
+    ).replace('<','\\u003c')+'</script>'
+
 def page(path,title,desc,body):
-    canonical='https://edwardscapes.com/'+(path.strip('/')+'/' if path.strip('/') else '')
+    canonical=canonical_url(path)
     dest=ROOT/path/'index.html'
     dest.parent.mkdir(parents=True,exist_ok=True)
     def local(m):
@@ -117,7 +244,7 @@ def page(path,title,desc,body):
             target=ROOT/slug/'index.html'
             fragment=('#'+fragment) if fragment else ''
         return m[1]+'="'+os.path.relpath(target,dest.parent)+fragment+'"'
-    html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>'+escape(title)+' | Edwards Landscape Group</title><meta name="description" content="'+escape(desc,quote=True)+'"><link rel="canonical" href="'+escape(canonical,quote=True)+'"><link rel="icon" href="@assets/edwards-mark.webp"><link rel="stylesheet" href="@assets/site.css"><script defer src="@assets/site.js"></script></head><body>'+header(path)+'<main id="main" tabindex="-1">'+body+'</main>'+footer(path)+'</body></html>'
+    html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>'+escape(title)+' | Edwards Landscape Group</title><meta name="description" content="'+escape(desc,quote=True)+'"><link rel="canonical" href="'+escape(canonical,quote=True)+'">'+structured_data(path,title,body)+'<link rel="icon" href="@assets/edwards-mark.webp"><link rel="stylesheet" href="@assets/site.css"><script defer src="@assets/site.js"></script></head><body>'+header(path)+'<main id="main" tabindex="-1">'+body+'</main>'+footer(path)+'</body></html>'
     dest.write_text(re.sub(r'(href|src)="@([^"]*)"',local,html).replace('assets/site.css"','assets/site.css?v=12"'))
 
 # Each entry supplies its own scope, benefit, process, FAQ, and related service.
