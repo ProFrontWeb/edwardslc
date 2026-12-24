@@ -42,10 +42,6 @@ images={
  'Team photo':('team-group','Edwards Landscape Group team outdoors'),
  'Approved project photo':('landscaping','Landscaped yard'),
  'Featured project':('hardscaping','Stone hardscaping project'),
- 'Turf project image':('mowing','Freshly mowed lawn'),
- 'Planting project image':('landscaping','Landscaped yard'),
- 'Outdoor surface project image':('hardscaping','Stone patio'),
- 'Garden bed project image':('bed-maintenance','Landscape bed maintenance'),
  'Resources header image':('mowing','Freshly mowed lawn'),
  'Lawn Mowing image':('lawn-hero','Mowed lawn with curved stripes and mountain views'),
  'Aeration &amp; Seeding image':('aeration-seeding','Lawn aeration and seeding'),
@@ -222,7 +218,6 @@ for k,name,intro,scope,benefit,process,q,a,related in services:
         sec(eye('Good to know')+heading('Common questions')+''.join('<details class="faq"><summary>'+escape(question)+'</summary>'+para(escape(answer))+'</details>' for question,answer in [(q,a)]+extra_faqs[k]))+
         area()+sec(heading('Related services &amp; resources')+actions(sl(related),link('blog','Lawn Care Tips &amp; Resources')),'soft')+quote())
 
-gallery=[('Lawn care','Turf project','mowing'),('Landscaping','Planting project','landscaping'),('Hardscaping','Outdoor surface project','hardscaping'),('Maintenance','Garden bed project','bed-maintenance')]
 def filters(names):
     return '<div class="filters" role="group" aria-label="Filter by topic" hidden>'+''.join(f'<button type="button" aria-pressed="{str(x=="All").lower()}" data-filter="{x}">{x}</button>' for x in ['All']+names)+'</div>'
 def patio_project():
@@ -245,7 +240,7 @@ for path,title,description,filename,width,height,alt,photos in projects:
 project_cards=[card('Hardscaping',title,description,link(path,'View project →'),project_cover(filename,width,height,alt)).replace('<article ', '<article data-topic="Hardscaping" ') for path,title,description,filename,width,height,alt,_ in projects]
 page('gallery','Lynchburg landscape projects | Our Work','Gallery wireframe for approved Lynchburg lawn care, landscaping and hardscaping project photography.',
     hero('Our work',draft('Real projects. Landscapes to enjoy.'),draft('Explore the conditions, choices and finished work behind each project.'),'Gallery cover')+
-    sec(eye('Project gallery')+heading('Browse projects')+filters([x[0] for x in gallery])+grid(project_cards+[card(c,draft(t),draft('Town · Project description pending owner approval.'),'<span class="unavailable">'+draft('View project — story pending')+'</span>'+sl(k),plate(t+' image')).replace('<article ',f'<article data-topic="{c}" ') for c,t,k in gallery],'gallery'))+
+    sec(eye('Project gallery')+heading('Browse projects')+grid(project_cards,'gallery'))+
     sec('<div class="split">'+plate('Featured project')+'<div>'+eye('Featured project')+heading(draft('From first idea to finished landscape.'))+para(draft('Initial challenge, selected services and approved result.'))+link('services','Browse services →')+'</div></div>','soft')+quote())
 page('about','About Edwards Landscape Group in Lynchburg, VA','Meet the people behind the Lynchburg landscaping company in this About page wireframe.',
     hero('About Edwards Landscape Group',draft('Local people. Thoughtful landscape care.'),draft('An introduction to Will and the team in Lynchburg, Virginia.'),'Owner portrait')+
