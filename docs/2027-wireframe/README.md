@@ -20,6 +20,10 @@ Each generated page has a canonical link pointing to its intended `https://edwar
 
 `build.py` generates one connected Schema.org JSON-LD graph per page using the same canonical URLs and content as the templates. It includes stable LocalBusiness and WebSite IDs, page-specific Service and BlogPosting entities, collection item lists, breadcrumb trails, and real project/photo metadata. It uses the published city/region, telephone, business hours, social links and coverage areas; no street address, coordinates, author byline, pricing or rating is invented. The AI-generated drainage illustration is not included as structured photo data. Before launch, confirm any publicly appropriate business address and author details, align canonical routes, and use Google's Rich Results Test and the Schema Markup Validator. The wireframe remains `noindex,nofollow`; preview schema does not imply rich-result eligibility.
 
+## Search intent
+
+See [SEO-KEYWORD-MAP.md](SEO-KEYWORD-MAP.md) for the pre-launch content-overlap audit, the primary search intent of each of the 25 pages, and the internal-linking strategy. This is not a Search Console rankings audit. The metadata now lives in `SEO_METADATA` in `build.py`.
+
 ## Editing
 
 Edit shared templates and content in `build.py`, styles and interactions in `assets/`, then run `python3 build.py` to regenerate the static pages. No dependencies are required for a normal rebuild. An optional path to the original reference HTML re-extracts its artwork and requires Pillow with WebP support.
@@ -27,6 +31,8 @@ Edit shared templates and content in `build.py`, styles and interactions in `ass
 Photos are optimized copies of existing repository images. Hours and social URLs come from the existing website. The BBB badge links to the supplied business profile. The form checks inputs locally; it neither submits nor stores them. All pages request no indexing. Draft text remains subject to review, including project descriptions, reviews, availability, privacy language and any form integration before launch.
 
 ## Verification
+
+Search-intent audit: 25 unique titles, descriptions, main headings and primary topics; checked 908 internal references and 25 JSON-LD graphs. All pages remain accessible in at most two clicks from the home page; no orphan or single-inbound pages were found.
 
 Structured-data audit: parsed all 25 JSON-LD scripts, checked unique IDs within each graph, verified canonical alignment, article dates, breadcrumb and collection URLs, and image references against the repository. The audit does not replace production rich-result testing.
 

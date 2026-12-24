@@ -1,0 +1,57 @@
+# Search intent and keyword-to-page map
+
+## Scope
+
+This is a pre-launch, content-based audit of the 25 non-indexable wireframe pages, not a measured ranking or Search Console cannibalization report. The targets below are suggested primary topics and intents, not verified search-volume estimates or phrases that must be repeated verbatim. Related pages can share natural vocabulary and geographic terms where useful.
+
+The audit identified these main overlaps and separated their roles:
+- Home is the broad local business landing page; Services is a service-discovery hub; Landscaping focuses on planting and installation; Landscape Design focuses on planning. Hardscaping and landscape drainage retain their distinct construction and water-management intents.
+- Mulch installation, garden bed upkeep, and seasonal yard cleanup are separate service intents.
+- Our Work is a portfolio, with individual project case studies rather than competing contractor landing pages.
+- Resources is an informational library; the four articles cover early spring startup, preparation for summer heat, early fall recovery, and late-fall readiness before winter dormancy. The late-fall article refers readers to the earlier recovery guide for seeding and renovation timing instead of repeating its plan.
+- Service Areas focuses on geographic coverage and quote/contact focuses on contacting the business.
+- Related-service, project, and seasonal-guide links now lead readers to the page that owns each topic.
+
+## Primary page intents
+
+| URL | Suggested primary topic/query | Intent |
+| --- | --- | --- |
+| `/` | lawn care and landscaping company Lynchburg VA | Commercial / broad local business |
+| `/services/` | lawn and landscape service list | Commercial navigation / service discovery |
+| `/services/mowing/` | weekly lawn mowing Lynchburg VA | Commercial / recurring mowing service |
+| `/services/aeration-seeding/` | core aeration and overseeding Lynchburg VA | Commercial / turf renovation |
+| `/services/fertilization-weed-control/` | lawn fertilization and weed control Lynchburg VA | Commercial / lawn treatment |
+| `/services/mulching/` | mulch installation Lynchburg VA | Commercial / mulch application |
+| `/services/bed-maintenance/` | garden bed maintenance Lynchburg VA | Commercial / established bed upkeep |
+| `/services/tree-shrub-care/` | tree and shrub care Lynchburg VA | Commercial / woody plant upkeep |
+| `/services/fall-winter-cleanup/` | fall and winter yard cleanup Lynchburg VA | Commercial / leaf and debris removal |
+| `/services/landscaping/` | landscape planting and installation Lynchburg VA | Commercial / planting and installation |
+| `/services/landscape-design/` | landscape design and planning Lynchburg VA | Commercial / planning and design |
+| `/services/hardscaping/` | hardscaping contractor Lynchburg VA | Commercial / hard surface construction |
+| `/services/drainage/` | landscape drainage contractor Lynchburg VA | Commercial / drainage solution |
+| `/our-work/` | landscape and hardscape project gallery | Portfolio / project examples |
+| `/our-work/paver-patio/` | paver patio retaining wall project photos | Portfolio / specific case study |
+| `/our-work/terraced-retaining-walls/` | terraced retaining wall planting project photos | Portfolio / specific case study |
+| `/service-areas/` | Edwards Landscape Group service areas | Local navigation / service availability |
+| `/about/` | Edwards Landscape Group company and reviews | Branded / company identity |
+| `/resources/` | seasonal lawn care guides Virginia | Informational navigation / guides |
+| `/resources/spring-to-summer-lawn-care/` | spring to summer lawn care heat preparation | Informational / transition into heat |
+| `/resources/summer-to-fall-lawn-care/` | early fall lawn recovery after summer heat | Informational / early-fall renovation |
+| `/resources/winter-lawn-prep/` | late fall lawn preparation before winter dormancy | Informational / post-renovation winter readiness |
+| `/resources/winter-to-spring-lawn-care/` | early spring lawn care checklist after winter | Informational / post-winter start |
+| `/contact/` | Edwards Landscape Group quote contact | Transactional / quote request |
+| `/privacy/` | Edwards Landscape Group privacy policy | Legal / policy (not a commercial keyword target) |
+
+Privacy is an administrative page, not a commercial search target.
+
+## Maintain the separation
+
+- Keep titles, descriptions, main headings, descriptions in structured data, and internal anchor labels aligned with the page's actual content. The `SEO_METADATA` and `SERVICE_HEADINGS` mappings in `build.py` centralize the page-specific metadata and selected headings.
+- Do not create location/service combinations or new pages targeting the same purpose without a distinct, useful offering or user need. Do not use a canonical tag to collapse legitimately different pages.
+- After launch, inspect Google Search Console query/page pairs and compare impressions, ranking and click patterns for the same query and location. Investigate multiple ranking URLs only if the search intent is the same and performance suggests competition.
+
+## Verification
+
+Validated 25 unique titles, meta descriptions, H1 headings and suggested primary topics; 25 JSON-LD graphs match the generated pages and canonical URLs. Checked 908 internal file/fragment references, with no broken links, orphan pages, or pages deeper than 2 clicks from home. All non-home pages receive links from multiple other pages. No production indexing or ranking change was made.
+
+References: [Google Search Central's title-link guidance](https://developers.google.com/search/docs/appearance/title-link), [SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide), and [Virginia Cooperative Extension fall lawn care guidance](https://www.pubs.ext.vt.edu/430/430-520/430-520.html) for the distinction between early fall turf establishment and late-fall preparation.
