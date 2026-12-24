@@ -36,23 +36,23 @@ def card(k,title,body='',action='',media=''):
 images={
  'Homepage still image':('crew-home','Edwards crew member working in a landscape bed'),
  'Service overview':('crew-pavers-full','Edwards crew working on a paver walkway'),
- 'Gallery cover':('hardscaping','Stone hardscaping project'),
+ 'Gallery cover':('hardscaping','Gray paver patio beside deck stairs and a brick house'),
  'Owner portrait':('owner','William Edwards, owner'),
  'Owner photo':('owner','William Edwards, owner'),
  'Team photo':('team-group','Edwards Landscape Group team outdoors'),
- 'Approved project photo':('landscaping','Landscaped yard'),
- 'Featured project':('hardscaping','Stone hardscaping project'),
- 'Resources header image':('mowing','Freshly mowed lawn'),
+ 'Approved project photo':('landscaping','Aerial view of an excavator and drainage pipes beside a house'),
+ 'Featured project':('hardscaping','Gray paver patio beside deck stairs and a brick house'),
+ 'Resources header image':('mowing','Aerial view of striped, freshly mowed lawns in a residential neighborhood'),
  'Lawn Mowing image':('lawn-hero','Mowed lawn with curved stripes and mountain views'),
- 'Aeration &amp; Seeding image':('aeration-seeding','Lawn aeration and seeding'),
- 'Fertilization &amp; Weed Control image':('fertilization-weed-control','Lawn fertilization and weed control'),
- 'Mulching image':('mulching','Mulched landscape beds'),
- 'Bed Maintenance image':('bed-maintenance','Landscape bed maintenance'),
+ 'Aeration &amp; Seeding image':('aeration-seeding','Core aerator with soil-plug tines on a residential lawn'),
+ 'Fertilization &amp; Weed Control image':('fertilization-weed-control','Lawn care worker spraying grass with a handheld sprayer'),
+ 'Mulching image':('mulching','Aerial view of mulched shrub beds along the driveway of a brick home'),
+ 'Bed Maintenance image':('bed-maintenance','Aerial view of curved, edged planting beds with neatly trimmed shrubs'),
  'Tree &amp; Shrub Care image':('shrub-hero','Trees and shrubs in a mulched landscape bed'),
- 'Fall &amp; Winter Cleanup image':('fall-winter-cleanup','Seasonal landscape cleanup'),
+ 'Fall &amp; Winter Cleanup image':('fall-winter-cleanup','Landscaper using a leaf blower to clear fallen leaves from a lawn'),
  'Hardscaping image':('hardscape-banner-highres','Edwards crew member working with pavers'),
  'Landscaping image':('crew-landscaping','Edwards crew working in a garden bed'),
- 'Landscape Design image':('landscape-design','Landscape design project'),
+ 'Landscape Design image':('landscape-design','Landscape design drawing showing stone driveway columns and construction details'),
  'Drainage image':('drainage-banner-generated','AI-generated illustration of a residential drainage installation'),
 }
 def photo(key,alt,eager=False):
@@ -547,7 +547,7 @@ assert set(extra_faqs)=={service[0] for service in services}
 by={x[0]:x for x in services}
 def sl(k): return link('services/'+k,escape(by[k][1]))
 def crumbs(items): return '<nav class="crumb" aria-label="Breadcrumb">'+ ' / '.join(items)+'</nav>'
-def beforeafter(): return grid([photo('mowing','Mowed lawn'),photo('landscaping','Landscaped yard')],'two')
+def beforeafter(): return grid([photo('mowing','Aerial view of striped, freshly mowed lawns in a residential neighborhood'),photo('landscaping','Aerial view of an excavator and drainage pipes beside a house')],'two')
 def hardscape_projects():
     photos=[('hardscape-walkway-highres.jpg',900,1200,'Paver walkway leading to a home'),('hardscape-patio-highres.jpg',900,1200,'Paver patio with outdoor seating'),('hardscape-retaining-highres.jpg',1200,800,'Tiered retaining walls in a wooded landscape')]
     return '<div class="project-gallery">'+''.join('<figure><img src="@assets/photos/'+file+'" width="'+str(width)+'" height="'+str(height)+'" alt="'+alt+'" loading="lazy"></figure>' for file,width,height,alt in photos)+'</div>'
@@ -633,13 +633,18 @@ articles=[
 ('resources/winter-lawn-prep','Late-Fall Lawn Prep: Getting Ready for Winter','2025-11-28','Seasonal care','fertilization-weed-control','Preparing turf for colder conditions')]
 topics=['Lawn care','Seasonal care']
 articlecards=[]
-article_photos=['summer-fall','spring-summer','winter-spring','winter-prep']
-for (path,title,date,topic,related,focus),image in zip(articles,article_photos):
-    articlecards.append(card(topic,escape(title),f'<time datetime="{date}">{date}</time>',link(path,'Read article: '+escape(title)),photo(image,'Image for '+title)).replace('<article ',f'<article data-topic="{topic}" '))
+article_photos=[
+    ('summer-fall','Green lawn bordered by shrubs and trees with early autumn foliage'),
+    ('spring-summer','Sunlit green lawn beneath shade trees next to a planting bed'),
+    ('winter-spring','Aerial view of a residential lawn with crosshatched mowing stripes'),
+    ('winter-prep','Person using a broadcast spreader on a lawn with fallen autumn leaves'),
+]
+for (path,title,date,topic,related,focus),(image,image_alt) in zip(articles,article_photos):
+    articlecards.append(card(topic,escape(title),f'<time datetime="{date}">{date}</time>',link(path,'Read article: '+escape(title)),photo(image,image_alt)).replace('<article ',f'<article data-topic="{topic}" '))
     content=(ROOT/'content'/(path.split('/')[-1]+'.html')).read_text(encoding='utf-8')
     content=content.replace('</article></div>',founder_profile(path)+'</article></div>',1)
     page(path,
-         hero(topic,escape(title),f'<time datetime="{date}">{date}</time>'+article_byline(path),'Article header image',crumb=crumbs([link('','Home'),link('resources','Resources')])).replace(plate('Article header image'),photo(image,'Image for '+title))+
+         hero(topic,escape(title),f'<time datetime="{date}">{date}</time>'+article_byline(path),'Article header image',crumb=crumbs([link('','Home'),link('resources','Resources')])).replace(plate('Article header image'),photo(image,image_alt))+
          sec(content+heading('Related service')+sl(related)+intent_links(path)+para(link('resources','Back to all resources →')))+quote())
 page('resources',
      hero('Resources','Seasonal lawn care guides',draft('Choose a guide for early spring, summer heat, early fall lawn recovery or late-fall winter preparation.'),'Resources header image')+
