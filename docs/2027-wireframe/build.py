@@ -345,7 +345,7 @@ SEO_METADATA = {
   ],
   "privacy": [
     "Privacy Policy",
-    "Privacy policy placeholder for Edwards Landscape Group; final policy text is subject to review before launch."
+    "Learn how Edwards Landscape Group collects, uses and handles personal information, website data, communications and privacy requests."
   ]
 }
 SERVICE_HEADINGS = {
@@ -619,8 +619,12 @@ def field(id,label,kind='text',auto='',options=None):
 def check(s): return '<label class="check"><input type="checkbox"><span>'+s+'</span></label>'
 fields=[field('first','First Name',auto='given-name'),field('last','Last Name',auto='family-name'),field('email','Email Address','email','email'),field('phone','Phone Number','tel','tel'),field('address','Address',auto='street-address'),field('budget','Estimated Budget',options=['Select a budget range','$0 - $5k','$5k - $10k','$10k - $25k','$25k - $50k','$50k - $75k','$75k - $100k','$100k+']),field('referral','How did you hear about us?',options=['Select an option','Referral','Google','Word of Mouth','Social Media','Mail'])]
 checks=['Aeration and Seeding','Bed Maintenance','Seasonal Cleanup','Fertilization and Weed Control','Drainage','Landscape Design','Hardscaping','Mulching','Tree and Shrub Care','Weekly Mowing','Grading and Land Clearing','New Landscape Installs']
-form='<form id="quote-form"><p>Fields marked * are required. This preview does not send or save your information.</p>'+grid(fields,'two')+'<fieldset><legend>Which service(s) are you interested in?</legend>'+grid([check(x) for x in checks],'two')+'</fieldset><div class="field"><label for="message">Message</label><textarea id="message" rows="5"></textarea></div>'+check('I have a hard deadline for this project.')+check('By providing your phone number, you agree to receive text messages from Edwards Landscape Group.')+'<button class="btn" id="review" type="button" hidden>Check quote request</button><noscript>Enable JavaScript to check the form locally. Nothing will be sent.</noscript><p role="status" id="status"></p></form>'
+form='<form id="quote-form"><p>Fields marked * are required. This preview does not send or save your information.</p>'+grid(fields,'two')+'<fieldset><legend>Which service(s) are you interested in?</legend>'+grid([check(x) for x in checks],'two')+'</fieldset><div class="field"><label for="message">Message</label><textarea id="message" rows="5"></textarea></div>'+check('I have a hard deadline for this project.')+check("I agree to receive service-related text messages from Edwards Landscape Group (optional).")+para("Message frequency varies. Message and data rates may apply. Reply STOP or contact us to opt out. Consent is not required to request a quote or purchase services. See our "+link('privacy','privacy policy')+'.')+'<button class="btn" id="review" type="button" hidden>Check quote request</button><noscript>Enable JavaScript to check the form locally. Nothing will be sent.</noscript><p role="status" id="status"></p></form>'
 page('contact',
      sec(eye('Contact Edwards')+'<h1>Request a Quote</h1>'+para(draft('Tell us what you need and where your property is.'))+ '<div class="contact-grid">'+form+'<aside class="note">'+eye('Prefer to call?')+heading('Lynchburg, Virginia')+tel()+para('Monday–Saturday, 8 am–5 pm')+'</aside></div>','soft'))
+privacy_content=(ROOT/'content/privacy-policy.html').read_text(encoding='utf-8')
 page('privacy',
-     sec(eye('Edwards Landscape Group')+'<h1>Privacy policy</h1>'+para(draft('Approved policy text to be inserted before launch.'))+link('contact','Contact Edwards')))
+     sec(eye('Edwards Landscape Group')+'<h1>Privacy policy</h1>'+
+         '<div class="article-intro">'+para("This policy explains how Edwards Landscape Group, Inc. handles the information you share when browsing the operational website, contacting us or requesting services.")+
+         para('<strong>Last revised:</strong> <time datetime="2026-12-24">December 24, 2026</time>')+
+         para("Review preview: the quote form checks entries locally and does not transmit or save them. This redesign does not load the operational website's advertising tags or quote-submit integration. The hosting provider may still receive technical request information when you visit the hosted preview.")+'</div>'+privacy_content))

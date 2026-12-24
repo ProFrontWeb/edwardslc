@@ -24,6 +24,20 @@ Each generated page has a canonical link pointing to its intended `https://edwar
 
 See [SEO-KEYWORD-MAP.md](SEO-KEYWORD-MAP.md) for the pre-launch content-overlap audit, the primary search intent of each of the 25 pages, and the internal-linking strategy. This is not a Search Console rankings audit. The metadata now lives in `SEO_METADATA` in `build.py`.
 
+## Privacy and launch review
+
+The complete redesign privacy notice is generated from `content/privacy-policy.html` and is linked from the quote form as well as the footer. The form's optional SMS checkbox distinguishes service-related text consent from the required phone field. The policy reflects the existing operational site's privacy contact details, Web3Forms quote submission, Google Ads conversion measurement and Cloudflare hosting; the preview itself has no form delivery or site-added advertising scripts.
+
+Before publication, the business owner and legal reviewer should confirm:
+
+- Current privacy contact email, mailing address, data categories, and any customer management, payment, messaging, hosting or other provider arrangements.
+- Actual cookie and ad configurations, whether any activity qualifies as targeted advertising, sale or sharing under applicable privacy laws, and any required consent and opt-out controls. A policy alone does not implement those controls.
+- Actual business and provider retention/deletion settings, security measures, rights-request authentication, appeal handling, jurisdictional obligations and applicable procedures.
+- Optional SMS opt-in and opt-out handling (including STOP), messaging purpose, consent records, carrier requirements, and the policy's proposed restriction on sharing mobile opt-in or consent data for unrelated marketing.
+- Actual launch/effective date and removal or replacement of the copy that explicitly describes the review preview once the operational site is deployed. Keep the policy aligned with the final working form, analytics and service providers.
+
+Reference materials: [Virginia Consumer Data Protection Act scope](https://law.lis.virginia.gov/vacode/title59.1/chapter53/section59.1-576/), [Virginia consumer rights](https://law.lis.virginia.gov/vacode/title59.1/chapter53/section59.1-577/), [Virginia privacy notice requirements](https://law.lis.virginia.gov/vacode/title59.1/chapter53/section59.1-578/), [Google partner sites privacy information](https://policies.google.com/technologies/partner-sites), [Web3Forms Privacy Policy](https://web3forms.com/privacy), [Cloudflare Privacy Policy](https://www.cloudflare.com/privacypolicy/) and [FCC consent revocation order](https://docs.fcc.gov/public/attachments/FCC-24-24A1.pdf). These are drafting references, not a legal compliance determination.
+
 ## Editing
 
 Edit shared templates and content in `build.py`, styles and interactions in `assets/`, then run `python3 build.py` to regenerate the static pages. No dependencies are required for a normal rebuild. An optional path to the original reference HTML re-extracts its artwork and requires Pillow with WebP support.
