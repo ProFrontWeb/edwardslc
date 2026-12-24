@@ -121,6 +121,18 @@ def plain(value):
 def ref_node(identifier):
     return {'@id':identifier}
 
+# Credit an article only after the author's, reviewer's, or contributor's role is confirmed.
+ARTICLE_CREDITS = {}
+ARTICLE_CREDIT_LABELS = {'author':'Written by','reviewer':'Reviewed by','contributor':'With insights from'}
+
+def article_byline(path):
+    credit=ARTICLE_CREDIT_LABELS.get(ARTICLE_CREDITS.get(path))
+    return ' · '+link('about#william-edwards',credit+' Will Edwards') if credit else ''
+
+def founder_profile(path):
+    credit=ARTICLE_CREDIT_LABELS.get(ARTICLE_CREDITS.get(path),'About the founder')
+    return '<aside class="founder-profile" aria-labelledby="founder-profile-title"><img src="@assets/photos/will-headshot-updated.jpg" width="776" height="858" alt="William Edwards, owner" loading="lazy"><div>'+eye(credit)+'<h2 id="founder-profile-title">Will Edwards</h2><p class="founder-role">Founder &amp; Owner, Edwards Landscape Group</p>'+para("Will is a Lynchburg business owner who has grown Edwards Landscape Group into a local team providing lawn care, landscape maintenance, planting and hardscaping in Central Virginia.")+link('about#william-edwards','Learn more about Will →')+'</div></aside>'
+
 def structured_data(path, title, body):
     """Create one connected JSON-LD graph from the same content as the rendered page."""
     url=canonical_url(path)
@@ -223,6 +235,23 @@ def structured_data(path, title, body):
               'mainEntityOfPage':ref_node(page_id),'inLanguage':'en-US'}
         if image_nodes:
             node['image']=primary
+        owner_id=canonical_url('about')+'#william-edwards'
+        portrait_url=SITE_URL+'assets/photos/will-headshot-updated.jpg'
+        portrait_id=portrait_url+'#image'
+        graph.append({'@type':'ImageObject','@id':portrait_id,'url':portrait_url,'contentUrl':portrait_url,
+                      'caption':'William Edwards, owner','width':{'@type':'QuantitativeValue','value':776,'unitText':'px'},
+                      'height':{'@type':'QuantitativeValue','value':858,'unitText':'px'}})
+        graph.append({'@type':'Person','@id':owner_id,'url':owner_id,'name':'William Edwards',
+                      'alternateName':'Will Edwards','jobTitle':'Founder and owner',
+                      'worksFor':ref_node(BUSINESS_ID),'image':ref_node(portrait_id)})
+        webpage['mentions']=ref_node(owner_id)
+        credit=ARTICLE_CREDITS.get(path)
+        if credit=='author':
+            node['author']=ref_node(owner_id)
+        elif credit=='reviewer':
+            webpage['reviewedBy']=ref_node(owner_id)
+        elif credit=='contributor':
+            node['contributor']=ref_node(owner_id)
         graph.append(node)
         webpage['mainEntity']=ref_node(article_id)
     elif parent=='our-work' and slug:
@@ -449,6 +478,7 @@ def intent_links(key):
 def page(path,body):
     title,desc=SEO_METADATA[path]
     canonical=canonical_url(path)
+    extra_style='<link rel="stylesheet" href="@assets/founder-profile.css">' if path.startswith('resources/') else ''
     dest=ROOT/path/'index.html'
     dest.parent.mkdir(parents=True,exist_ok=True)
     def local(m):
@@ -459,7 +489,7 @@ def page(path,body):
             target=ROOT/slug/'index.html'
             fragment=('#'+fragment) if fragment else ''
         return m[1]+'="'+os.path.relpath(target,dest.parent)+fragment+'"'
-    html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>'+escape(title)+' | Edwards Landscape Group</title><meta name="description" content="'+escape(desc,quote=True)+'"><link rel="canonical" href="'+escape(canonical,quote=True)+'">'+structured_data(path,title,body)+'<link rel="icon" href="@assets/edwards-mark.webp"><link rel="stylesheet" href="@assets/site.css"><script defer src="@assets/site.js"></script></head><body>'+header(path)+'<main id="main" tabindex="-1">'+body+'</main>'+footer(path)+'</body></html>'
+    html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>'+escape(title)+' | Edwards Landscape Group</title><meta name="description" content="'+escape(desc,quote=True)+'"><link rel="canonical" href="'+escape(canonical,quote=True)+'">'+structured_data(path,title,body)+'<link rel="icon" href="@assets/edwards-mark.webp"><link rel="stylesheet" href="@assets/site.css">'+extra_style+'<script defer src="@assets/site.js"></script></head><body>'+header(path)+'<main id="main" tabindex="-1">'+body+'</main>'+footer(path)+'</body></html>'
     dest.write_text(re.sub(r'(href|src)="@([^"]*)"',local,html).replace('assets/site.css"','assets/site.css?v=12"'))
 
 # Each entry supplies its own scope, benefit, process, FAQ, and related service.
@@ -604,9 +634,10 @@ articlecards=[]
 article_photos=['summer-fall','spring-summer','winter-spring','winter-prep']
 for (path,title,date,topic,related,focus),image in zip(articles,article_photos):
     articlecards.append(card(topic,escape(title),f'<time datetime="{date}">{date}</time>',link(path,'Read article: '+escape(title)),photo(image,'Image for '+title)).replace('<article ',f'<article data-topic="{topic}" '))
-    content=(ROOT/'content'/(path.split('/')[-1]+'.html')).read_text()
+    content=(ROOT/'content'/(path.split('/')[-1]+'.html')).read_text(encoding='utf-8')
+    content=content.replace('</article></div>',founder_profile(path)+'</article></div>',1)
     page(path,
-         hero(topic,escape(title),f'<time datetime="{date}">{date}</time>','Article header image',crumb=crumbs([link('','Home'),link('resources','Resources')])).replace(plate('Article header image'),photo(image,'Image for '+title))+
+         hero(topic,escape(title),f'<time datetime="{date}">{date}</time>'+article_byline(path),'Article header image',crumb=crumbs([link('','Home'),link('resources','Resources')])).replace(plate('Article header image'),photo(image,'Image for '+title))+
          sec(content+heading('Related service')+sl(related)+intent_links(path)+para(link('resources','Back to all resources →')))+quote())
 page('resources',
      hero('Resources','Seasonal lawn care guides',draft('Choose a guide for early spring, summer heat, early fall lawn recovery or late-fall winter preparation.'),'Resources header image')+

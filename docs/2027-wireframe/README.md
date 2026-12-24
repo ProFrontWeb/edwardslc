@@ -38,6 +38,10 @@ Before publication, the business owner and legal reviewer should confirm:
 
 Reference materials: [Virginia Consumer Data Protection Act scope](https://law.lis.virginia.gov/vacode/title59.1/chapter53/section59.1-576/), [Virginia consumer rights](https://law.lis.virginia.gov/vacode/title59.1/chapter53/section59.1-577/), [Virginia privacy notice requirements](https://law.lis.virginia.gov/vacode/title59.1/chapter53/section59.1-578/), [Google partner sites privacy information](https://policies.google.com/technologies/partner-sites), [Web3Forms Privacy Policy](https://web3forms.com/privacy), [Cloudflare Privacy Policy](https://www.cloudflare.com/privacypolicy/) and [FCC consent revocation order](https://docs.fcc.gov/public/attachments/FCC-24-24A1.pdf). These are drafting references, not a legal compliance determination.
 
+## Article founder profile and credits
+
+Each resource article includes Will Edwards' founder profile, existing headshot and a direct link to his About biography. The profile uses the same Person identifier as the About page. Do not label him as an article author, reviewer or contributor unless that role is confirmed. The per-article `ARTICLE_CREDITS` mapping in `build.py` controls the corresponding visible credit and structured data; leaving a route unassigned shows only the founder profile.
+
 ## Editing
 
 Edit shared templates and content in `build.py`, styles and interactions in `assets/`, then run `python3 build.py` to regenerate the static pages. No dependencies are required for a normal rebuild. An optional path to the original reference HTML re-extracts its artwork and requires Pillow with WebP support.

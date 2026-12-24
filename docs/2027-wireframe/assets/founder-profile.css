@@ -1,0 +1,10 @@
+/* Author/founder profile at the end of resource articles. */
+.founder-profile{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:1rem;margin:2rem 0 1.5rem;padding:clamp(1rem,2.2vw,1.5rem);border:1px solid var(--line);background:var(--paper)}
+.founder-profile>img{width:88px;height:88px;object-fit:cover;object-position:center 20%;border-radius:50%}
+.founder-profile>div{min-width:0}
+.article-content .founder-profile h2{font-size:1.55rem;line-height:1.15;margin:0 0 .2rem}
+.founder-profile .eye{margin:0 0 .4rem}
+.article-content .founder-profile .founder-role{font-size:.88rem;font-weight:700;line-height:1.4;margin:0 0 .65rem;color:var(--forest)}
+.article-content .founder-profile p:not(.eye):not(.founder-role){margin:.4rem 0 .65rem}
+.founder-profile a{display:inline-flex;min-height:44px;align-items:center;font-weight:650;text-underline-offset:.22em}
+@media(min-width:32rem){.founder-profile{grid-template-columns:88px minmax(0,1fr);gap:1.25rem}}
