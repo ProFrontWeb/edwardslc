@@ -2,14 +2,14 @@
 
 ## Scope
 
-This is a pre-launch, content-based audit of the 25 non-indexable wireframe pages, not a measured ranking or Search Console cannibalization report. The targets below are suggested primary topics and intents, not verified search-volume estimates or phrases that must be repeated verbatim. Related pages can share natural vocabulary and geographic terms where useful.
+This is a pre-launch, content-based review of the 31 non-indexable wireframe pages, not a measured ranking or Search Console cannibalization report. The targets below are suggested primary topics and intents, not verified search-volume estimates or phrases that must be repeated verbatim. Related pages can share natural vocabulary and geographic terms where useful.
 
 The audit identified these main overlaps and separated their roles:
 - Home is the broad local business landing page; Services is a service-discovery hub; Landscaping focuses on planting and installation; Landscape Design focuses on planning. Hardscaping and landscape drainage retain their distinct construction and water-management intents.
 - Mulch installation, garden bed upkeep, and seasonal yard cleanup are separate service intents.
 - Our Work is a portfolio, with individual project case studies rather than competing contractor landing pages.
 - Resources is an informational library; the four articles cover early spring startup, preparation for summer heat, early fall recovery, and late-fall readiness before winter dormancy. The late-fall article refers readers to the earlier recovery guide for seeding and renovation timing instead of repeating its plan.
-- Service Areas focuses on geographic coverage and quote/contact focuses on contacting the business.
+- Service Areas is the geographic coverage hub; individual community pages focus on address-level availability and property planning. The homepage retains the broad provider intent and individual service pages own the detailed service-specific topics; quote/contact focuses on contacting the business.
 - Related-service, project, and seasonal-guide links now lead readers to the page that owns each topic.
 
 ## Primary page intents
@@ -33,6 +33,12 @@ The audit identified these main overlaps and separated their roles:
 | `/our-work/paver-patio/` | paver patio retaining wall project photos | Portfolio / specific case study |
 | `/our-work/terraced-retaining-walls/` | terraced retaining wall planting project photos | Portfolio / specific case study |
 | `/service-areas/` | Edwards Landscape Group service areas | Local navigation / service availability |
+| `/service-areas/lynchburg/` | Edwards service availability in Lynchburg | Local coverage / property planning |
+| `/service-areas/forest/` | lawn and landscape services Forest VA | Local coverage / property planning |
+| `/service-areas/bedford/` | lawn care and landscape services Bedford VA | Local coverage / property planning |
+| `/service-areas/amherst/` | seasonal lawn and landscape care Amherst VA | Local coverage / property planning |
+| `/service-areas/madison-heights/` | landscape maintenance Madison Heights VA | Local coverage / property planning |
+| `/service-areas/smith-mountain-lake/` | lawn and landscape services Smith Mountain Lake | Local coverage / property planning |
 | `/about/` | Edwards Landscape Group company and reviews | Branded / company identity |
 | `/resources/` | seasonal lawn care guides Virginia | Informational navigation / guides |
 | `/resources/spring-to-summer-lawn-care/` | spring to summer lawn care heat preparation | Informational / transition into heat |
@@ -52,6 +58,6 @@ Privacy is an administrative page, not a commercial search target.
 
 ## Verification
 
-Validated 25 unique titles, meta descriptions, H1 headings and suggested primary topics; 25 JSON-LD graphs match the generated pages and canonical URLs. Checked 908 internal file/fragment references, with no broken links, orphan pages, or pages deeper than 2 clicks from home. All non-home pages receive links from multiple other pages. No production indexing or ranking change was made.
+Validated all 31 pages for unique titles, descriptions and H1 headings, matching canonical URLs, valid JSON-LD and noindex directives. Checked 1,243 internal file and fragment references. Every page is reachable within two clicks from home; the coverage hub links to all six community pages, which link back to it, to the eleven service pages, quote form and other communities. No production indexing or ranking change was made.
 
 References: [Google Search Central's title-link guidance](https://developers.google.com/search/docs/appearance/title-link), [SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide), and [Virginia Cooperative Extension fall lawn care guidance](https://www.pubs.ext.vt.edu/430/430-520/430-520.html) for the distinction between early fall turf establishment and late-fall preparation.

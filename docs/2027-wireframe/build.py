@@ -92,7 +92,195 @@ def actions(*xs): return '<div class="actions">'+''.join(xs)+'</div>'
 def hero(k,title,body,media,buttons='',crumb=''):
     return '<section class="hero"><div class="hero-copy">'+crumb+eye(k)+'<h1>'+title+'</h1>'+para(body)+buttons+'</div>'+plate(media)+'</section>'
 def quote(): return sec(eye('Request a quote')+heading(draft('Tell us about your property.'))+action('contact', 'Request a Quote'),'quote')
-areas=['Lynchburg','Forest','Bedford','Amherst','Madison Heights','Smith Mountain Lake']
+AREA_PAGES = {
+  "lynchburg": {
+    "name": "Lynchburg",
+    "h1": "Lawn & landscape care in Lynchburg",
+    "seo": "Lynchburg, VA Service Area",
+    "description": "Explore lawn and bed maintenance, landscape planning and quote availability for properties in Lynchburg, Virginia.",
+    "summary": "Routine lawn care, bed upkeep and landscape improvements.",
+    "image": "mowing",
+    "image_alt": "Aerial view of striped, freshly mowed lawns in a residential neighborhood",
+    "hero": "From a compact city yard to a larger property on the edge of town, a well-planned routine makes outdoor space easier to enjoy.",
+    "planning_title": "Care that follows your property through the year",
+    "planning_text": "Shady lawns, sunny slopes and busy walkways can call for different approaches even within the same yard. Tell us what is working and where maintenance is falling behind; we will discuss a practical scope for your Lynchburg property.",
+    "priority_title": "Make an entrance worth coming home to",
+    "priority_text": "A tidy lawn is only one part of the picture. Edging, shrubs, mulch and the transition from drive to front door all contribute to a property that feels cared for.",
+    "priorities": [
+      "Keep lawn edges and walkways neat with mowing and routine bed work.",
+      "Plan aeration, seeding and feeding around turf conditions.",
+      "Refresh planting areas or discuss a larger landscape improvement."
+    ],
+    "faqs": [
+      [
+        "What should I include when asking for a Lynchburg estimate?",
+        "Send your address, the parts of the yard you want cared for and your priorities. We can discuss the work and availability."
+      ],
+      [
+        "Can lawn and landscape work be discussed together?",
+        "Yes. Tell us which turf, bed or project needs you want covered so we can consider them together."
+      ]
+    ],
+    "cta_title": "Let’s map out your Lynchburg landscape",
+    "cta_body": "Tell us which parts of your yard need attention and request an estimate."
+  },
+  "forest": {
+    "name": "Forest",
+    "h1": "Lawn & landscape services in Forest, VA",
+    "seo": "Forest, VA Lawn & Landscape Care",
+    "description": "Discuss lawn maintenance, tree and shrub care, shaded planting beds and landscape improvements for your Forest, Virginia property.",
+    "summary": "Care for lawns, mature trees and planting beds.",
+    "image": "bed-maintenance",
+    "image_alt": "Aerial view of curved, edged planting beds with neatly trimmed shrubs",
+    "hero": "A welcoming yard begins with care that respects the trees, planting beds and open lawn already on your property.",
+    "planning_title": "Work with the shade as well as the sun",
+    "planning_text": "On a property with mature trees, lawn and planting areas may need different attention from one side of the house to the other. We can discuss mowing, seasonal turf work and bed maintenance as a coordinated plan rather than a collection of disconnected jobs.",
+    "priority_title": "A quieter approach to outdoor upkeep",
+    "priority_text": "Whether your priority is a neat front yard or a more inviting space behind the house, start with the places you use and see most often. We can help identify a scope that fits.",
+    "priorities": [
+      "Review lawn conditions under tree cover and in open areas.",
+      "Keep mulch and bed edges looking intentional.",
+      "Consider shrub care and landscape updates alongside routine mowing."
+    ],
+    "faqs": [
+      [
+        "How can I arrange an estimate in Forest?",
+        "Describe your property, its access and the work you have in mind when you contact us. We will confirm availability and discuss the scope."
+      ],
+      [
+        "Can you consider shaded and sunny areas separately?",
+        "Let us know where conditions differ across your yard; the service plan can take those areas into account."
+      ]
+    ],
+    "cta_title": "Start a Forest yard care conversation",
+    "cta_body": "Share your priorities and address so we can discuss the right scope for your property."
+  },
+  "bedford": {
+    "name": "Bedford",
+    "h1": "Bedford lawn care & outdoor improvements",
+    "seo": "Bedford, VA Lawn & Landscape Care",
+    "description": "Explore mowing, turf care, planting and outdoor improvements for Bedford properties, including access and site conditions when requesting a quote.",
+    "summary": "Lawn maintenance, planting and outdoor projects.",
+    "image": "hardscaping",
+    "image_alt": "Gray paver patio beside deck stairs and a brick house",
+    "hero": "For Bedford properties, connect routine lawn care with the bigger picture: healthy turf, usable outdoor areas and landscape details that fit the site.",
+    "planning_title": "Start with the ground beneath the view",
+    "planning_text": "Open turf, changes in grade and the edges around a home each affect how a property is maintained. A conversation about access, drainage and your priorities helps determine which services are appropriate and when to schedule them.",
+    "priority_title": "From regular visits to a fresh project",
+    "priority_text": "Some properties need a steady mowing rhythm; others are ready for new plantings or a patio plan. Share the size and condition of the space so we can discuss the right next step.",
+    "priorities": [
+      "Discuss mowing needs for the full lawn, including slopes and access.",
+      "Pair aeration and seeding with a realistic aftercare plan.",
+      "Bring planting beds and hardscape edges into the maintenance conversation."
+    ],
+    "faqs": [
+      [
+        "What information helps with a Bedford quote?",
+        "Share your address, property size, access considerations and the jobs you are considering. We will discuss the work with you."
+      ],
+      [
+        "Can a project be planned alongside maintenance?",
+        "Ask us about both recurring care and landscape improvements when you request your estimate."
+      ]
+    ],
+    "cta_title": "Ready to improve your Bedford property?",
+    "cta_body": "Describe the landscape and your goals; we will confirm availability and discuss a quote."
+  },
+  "amherst": {
+    "name": "Amherst",
+    "h1": "Seasonal lawn & landscape care in Amherst",
+    "seo": "Amherst, VA Lawn & Landscape Care",
+    "description": "Plan seasonal lawn care, turf recovery, bed maintenance and cleanup for your Amherst property. Confirm scheduling and service availability with Edwards.",
+    "summary": "Seasonal turf care, leaf cleanup and garden upkeep.",
+    "image": "fall-winter-cleanup",
+    "image_alt": "Landscaper using a leaf blower to clear fallen leaves from a lawn",
+    "hero": "Landscapes change with the seasons. A plan for mowing, turf recovery and planting areas helps you stay ahead of the work.",
+    "planning_title": "Match the work to the season",
+    "planning_text": "Begin with an honest look at your property: where grass is thinning, where leaves collect, and which beds need attention. From there, Edwards Landscape Group can discuss services and timing that suit your Amherst yard.",
+    "priority_title": "A landscape you can plan around",
+    "priority_text": "Tell us whether you are looking for recurring visits, seasonal cleanup or a longer-term design. We will review the scope and confirm availability for your address.",
+    "priorities": [
+      "Spring and summer: establish a mowing and bed-care rhythm.",
+      "Late summer and fall: discuss turf repair and overseeding timing.",
+      "Cooler months: plan cleanup and next season's improvements."
+    ],
+    "faqs": [
+      [
+        "How do I discuss seasonal care in Amherst?",
+        "Contact us with your address and the tasks you would like help with. We will review timing and confirm availability."
+      ],
+      [
+        "When should I ask about fall turf work?",
+        "Reach out before the fall season so there is time to discuss lawn conditions, scheduling and seed aftercare."
+      ]
+    ],
+    "cta_title": "Build your Amherst maintenance plan",
+    "cta_body": "Contact us about timing, service availability and the work you have in mind."
+  },
+  "madison-heights": {
+    "name": "Madison Heights",
+    "h1": "Lawn & landscape maintenance in Madison Heights",
+    "seo": "Madison Heights Landscape Care",
+    "description": "Discuss recurring mowing, mulch and bed maintenance, and landscape improvements for properties in Madison Heights, Virginia.",
+    "summary": "Recurring mowing, landscape bed care and property improvements.",
+    "image": "mulching",
+    "image_alt": "Aerial view of mulched shrub beds along the driveway of a brick home",
+    "hero": "Keep everyday lawn maintenance manageable and make space for the outdoor projects that matter to you.",
+    "planning_title": "What would make your yard easier to enjoy?",
+    "planning_text": "Maybe it is a consistent cut, cleaner bed edges or a plan for thin grass. Share the areas that need work and any access concerns, and we can help define the right service visit for your Madison Heights property.",
+    "priority_title": "Small details, noticeable difference",
+    "priority_text": "A clean border around a walkway or a refreshed bed can change how the whole entrance feels. Combine those details with a realistic maintenance schedule for an easier-to-manage property.",
+    "priorities": [
+      "For the lawn: mowing, aeration, seeding and weed-control options.",
+      "For the beds: mulching, maintenance and tree or shrub care.",
+      "For the bigger picture: landscaping, design and hardscaping."
+    ],
+    "faqs": [
+      [
+        "What is the first step for Madison Heights service?",
+        "Send us your address and a short description of the lawn or landscape work you need. We can then discuss an estimate."
+      ],
+      [
+        "Can I request attention to beds as well as grass?",
+        "Yes. Mention both when you reach out so the requested scope reflects the whole property."
+      ]
+    ],
+    "cta_title": "Give us the details of your Madison Heights yard",
+    "cta_body": "Tell us what you would like done and we will discuss the available options."
+  },
+  "smith-mountain-lake": {
+    "name": "Smith Mountain Lake",
+    "h1": "Landscape care around Smith Mountain Lake",
+    "seo": "Smith Mountain Lake Landscape Care",
+    "description": "Discuss lawn maintenance, planting, hardscaping and drainage priorities for a Smith Mountain Lake property. Confirm availability for your address.",
+    "summary": "Property care and outdoor planning for lake-area sites.",
+    "image": "crew-landscaping",
+    "image_alt": "Edwards crew working in a garden bed",
+    "hero": "A lake-area property deserves a plan that considers how you use the space, the shape of the site and the care it needs between visits.",
+    "planning_title": "A property-first approach near Smith Mountain Lake",
+    "planning_text": "Lake-area lots can vary in slope, access and distance from the water. Tell us about your site and goals before work begins. Where shoreline or drainage questions arise, check the applicable local requirements and discuss the right approach for your property.",
+    "priority_title": "Enjoy the view; make a plan for the yard",
+    "priority_text": "Whether you are improving a gathering space or arranging routine upkeep, let us know how often the property is used and what you would like addressed. Availability and scope can be confirmed with a quote.",
+    "priorities": [
+      "Set mowing and maintenance priorities for accessible lawn areas.",
+      "Discuss plantings, mulch and outdoor features suited to the site.",
+      "Coordinate any turf treatment with property conditions and product directions."
+    ],
+    "faqs": [
+      [
+        "Do you serve my part of Smith Mountain Lake?",
+        "Send your property address and a description of the work. We will confirm whether the location and requested services are available."
+      ],
+      [
+        "What should I mention about a lake-area property?",
+        "Tell us about access, slopes, drainage and proximity to the water, along with any applicable site requirements."
+      ]
+    ],
+    "cta_title": "Discuss your lake-area landscape",
+    "cta_body": "Send your address and site priorities so we can review the proposed work and confirm availability."
+  }
+}
+areas=[area['name'] for area in AREA_PAGES.values()]
 def area(dedicated=False):
     title='<h1>Service areas in Central Virginia</h1>' if dedicated else heading('Where we work in Central Virginia')
     more='' if dedicated else link('service-areas','See all service areas →')
@@ -167,12 +355,12 @@ def structured_data(path, title, body):
                   'https://www.bbb.org/us/va/lynchburg/profile/lawn-care/edwards-landscape-group-inc-0613-90039688/'],
         'areaServed':[
             {'@type':'Place','name':area+', Virginia'} for area in areas
-        ] if 'id="service-areas"' in body else [{'@type':'Place','name':'Central Virginia'}],
+        ] if 'id="service-areas"' in body or parent=='service-areas' else [{'@type':'Place','name':'Central Virginia'}],
     }
     site={'@type':'WebSite','@id':WEBSITE_ID,'url':SITE_URL,
           'name':'Edwards Landscape Group','publisher':ref_node(BUSINESS_ID),'inLanguage':'en-US'}
     page_type={'about':'AboutPage','contact':'ContactPage','services':'CollectionPage',
-               'our-work':'CollectionPage','resources':'CollectionPage'}.get(path,'WebPage')
+               'our-work':'CollectionPage','resources':'CollectionPage','service-areas':'CollectionPage'}.get(path,'WebPage')
     if parent=='our-work' and slug:
         page_type='ImageGallery'
     webpage={'@type':page_type,'@id':page_id,'url':url,'name':name,'inLanguage':'en-US',
@@ -214,10 +402,11 @@ def structured_data(path, title, body):
         webpage['about']=[ref_node(BUSINESS_ID),ref_node(owner_id)]
     if not path or path in ('about','contact','service-areas'):
         webpage['mainEntity']=ref_node(BUSINESS_ID)
-    if path in ('services','our-work','resources'):
+    if path in ('services','our-work','resources','service-areas'):
         entries=(
             [('services/'+s[0],s[1]) for s in services] if path=='services' else
             [(p[0],p[1]) for p in projects] if path=='our-work' else
+            [('service-areas/'+key,area['name']) for key,area in AREA_PAGES.items()] if path=='service-areas' else
             [(a[0],a[1]) for a in articles]
         )
         list_id=url+'#items'
@@ -240,6 +429,15 @@ def structured_data(path, title, body):
         graph.append(node)
         webpage['mainEntity']=ref_node(service_id)
         webpage['description']=node['description']
+    elif parent=='service-areas' and slug:
+        area=AREA_PAGES[slug]
+        crumb_name=area['name']
+        place_id=url+'#area'
+        graph.append({'@type':'Place','@id':place_id,'name':area['name']+', Virginia'})
+        webpage['about']=[ref_node(BUSINESS_ID),ref_node(place_id)]
+        webpage['spatialCoverage']=ref_node(place_id)
+        webpage['mainEntity']=ref_node(BUSINESS_ID)
+        webpage['description']=area['description']
     elif parent=='resources' and slug:
         article=next(a for a in articles if a[0]==path)
         article_id=url+'#article'
@@ -355,7 +553,7 @@ SEO_METADATA = {
   ],
   "service-areas": [
     "Service Areas in Central Virginia",
-    "See Edwards Landscape Group's service areas, including Lynchburg, Forest, Bedford, Amherst, Madison Heights and Smith Mountain Lake."
+    "Browse the communities Edwards Landscape Group serves in Central Virginia, explore lawn and landscape services, and confirm availability for your address."
   ],
   "about": [
     "About Our Team & Reviews",
@@ -390,6 +588,7 @@ SEO_METADATA = {
     "Learn how Edwards Landscape Group collects, uses and handles personal information, website data, communications and privacy requests."
   ]
 }
+SEO_METADATA.update({'service-areas/'+key:[area['seo'],area['description']] for key,area in AREA_PAGES.items()})
 SERVICE_HEADINGS = {
   "mulching": "Mulch installation in Lynchburg, VA.",
   "bed-maintenance": "Garden bed maintenance in Lynchburg, VA.",
@@ -505,7 +704,7 @@ def page(path,body):
             fragment=('#'+fragment) if fragment else ''
         return m[1]+'="'+os.path.relpath(target,dest.parent)+fragment+'"'
     html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>'+escape(title+' | '+title_brand)+'</title><meta name="description" content="'+escape(desc,quote=True)+'"><link rel="canonical" href="'+escape(canonical,quote=True)+'">'+structured_data(path,title,body)+'<link rel="icon" href="@assets/edwards-mark.webp"><link rel="stylesheet" href="@assets/site.css">'+extra_style+'<script defer src="@assets/site.js"></script></head><body>'+header(path)+'<main id="main" tabindex="-1">'+body+'</main>'+footer(path)+'</body></html>'
-    css_version='14' if path=='services' else '12'
+    css_version='15' if path=='service-areas' or path.startswith('service-areas/') else '14' if path=='services' else '12'
     dest.write_text(re.sub(r'(href|src)="@([^"]*)"',local,html).replace('assets/site.css"','assets/site.css?v='+css_version+'"'))
 
 # Each entry supplies its own scope, benefit, process, FAQ, and related service.
@@ -658,8 +857,49 @@ page('our-work',
     hero('Our work',draft('Our landscape project gallery'),draft('Explore completed paver patios, retaining walls and terraced plantings through real project photos.'),'Gallery cover')+
     sec(eye('Project gallery')+heading('Browse projects')+grid(project_cards,'gallery'))+
     sec('<div class="split">'+plate('Featured project')+'<div>'+eye('Featured project')+heading(draft('From first idea to finished landscape.'))+para(draft('Initial challenge, selected services and approved result.'))+link('services','Browse services →')+'</div></div>','soft')+quote())
+def area_card(slug,location):
+    name=escape(location['name'])
+    return '<article class="card area-card"><h3>'+name+'</h3>'+para(escape(location['summary']))+link('service-areas/'+slug,'Explore '+name+' services')+'</article>'
+
+def area_service_groups():
+    return grid([info_card(escape(title),'<ul class="area-service-links">'+''.join('<li>'+sl(s[0])+'</li>' for s in group)+'</ul>') for title,group in groups],'area-service-grid')
+
+def area_faqs(items):
+    return ''.join('<details class="faq"><summary>'+escape(question)+'</summary>'+para(escape(answer))+'</details>' for question,answer in items)
+
+area_hub_faqs=[
+    ('Do you serve properties outside these communities?','If your property is near one of our listed service areas, contact us with your address and the work you need. We will confirm whether we can serve your location.'),
+    ('How do I confirm service availability?','Request a quote with your property address, the services you are considering and any access or timing requirements. Our team can review the location and scope before scheduling.'),
+    ('Are recurring lawn maintenance services available in my area?','Edwards offers recurring lawn mowing and landscape maintenance. Availability and scheduling depend on your address and the work requested; discuss your needs when requesting a quote.'),
+]
 page('service-areas',
-    area(True)+quote())
+    sec(crumbs([link('','Home'),'Service Areas'])+'<h1>Proudly serving Central Virginia</h1>'+
+        para('Edwards Landscape Group provides lawn care, landscape maintenance, design, hardscaping and drainage in Lynchburg and surrounding communities. Confirm availability for your property.')+
+        actions(action('contact','Request a Quote'),tel())+
+        '<div class="area-communities">'+heading('Communities we serve')+
+        grid([area_card(slug,location) for slug,location in AREA_PAGES.items()],'area-card-grid')+'</div>','soft area-hub','service-areas')+
+    sec(heading('Services available in our area')+para('Explore our services, then contact us to confirm which options are available at your address.')+area_service_groups()+actions(link('services','Browse all services','outline')),'','area-services')+
+    sec(heading('Frequently asked questions')+area_faqs(area_hub_faqs),'soft','area-faqs')+quote())
+
+def area_other_links(current):
+    return '<ul class="pills area-other-links">'+''.join('<li>'+link('service-areas/'+key,escape(location['name']))+'</li>' for key,location in AREA_PAGES.items() if key!=current)+'</ul>'
+
+for slug,location in AREA_PAGES.items():
+    name=escape(location['name'])
+    # Existing company photography illustrates service types; do not claim that it was taken in this location.
+    visual=photo(location['image'],location['image_alt'],True).replace('<figure class="photo">','<figure class="photo area-hero-photo">').replace('</figure>','<figcaption>Representative landscape service photo</figcaption></figure>')
+    local_hero=hero('Service area · Virginia',escape(location['h1']),escape(location['hero']),'Area photo',
+        actions(action('contact','Request a Quote'),tel()),crumbs([link('','Home'),link('service-areas','Service Areas'),name])).replace('<section class="hero">','<section class="hero area-location-hero">',1).replace(plate('Area photo'),visual)
+    page('service-areas/'+slug,
+        local_hero+
+        sec('<div class="area-location-note">'+para('Service availability is confirmed by address and scope.')+'</div>'+
+            '<div class="area-planning-layout"><div>'+heading(escape(location['planning_title']))+para(escape(location['planning_text']))+'</div>'+
+            '<div>'+heading(escape(location['priority_title']))+para(escape(location['priority_text']))+
+            '<ul class="area-priorities">'+''.join('<li>'+escape(priority)+'</li>' for priority in location['priorities'])+'</ul></div></div>','','property-care')+
+        sec(heading('Explore services for your '+name+' property')+para('Choose the services you would like to discuss. Availability depends on your address, site and requested work.')+area_service_groups(),'soft','area-services')+
+        sec(heading('Questions about service in '+name)+area_faqs(location['faqs']),'','area-faqs')+
+        sec(heading('Explore other service areas')+area_other_links(slug)+para(link('service-areas','See all service areas →')),'soft','other-service-areas')+
+        sec(heading(escape(location['cta_title']))+para(escape(location['cta_body']))+actions(action('contact','Request a Quote'),tel()),'quote'))
 page('about',
     hero('About Edwards Landscape Group',draft('Local people. Thoughtful landscape care.'),draft("A Lynchburg-grown landscape company led by founder Will Edwards and the team behind the work."),'Owner portrait')+
     sec('<div class="split"><div>'+eye('Founder &amp; owner')+heading('Meet Will Edwards')+para(draft("Will Edwards is a young business owner from Lynchburg, Virginia, and the founder of Edwards Landscape Group. Over the years, he has grown Edwards Landscape Group into a local team that helps homeowners with everything from routine lawn care and landscape maintenance to planting and hardscaping projects."))+para(draft("Will's approach is simple: show up prepared, communicate clearly and pay attention to the details. As the company has grown, he has kept that local, personal approach at the center of the work."))+'</div><figure class="photo owner-photo"><img src="@assets/photos/will-headshot.jpg" width="1000" height="1500" alt="Will Edwards, founder and owner of Edwards Landscape Group" loading="lazy"></figure></div>','','william-edwards')+
