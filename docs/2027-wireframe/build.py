@@ -133,6 +133,18 @@ def founder_profile(path):
     credit=ARTICLE_CREDIT_LABELS.get(ARTICLE_CREDITS.get(path),'About the founder')
     return '<aside class="founder-profile" aria-labelledby="founder-profile-title"><img src="@assets/photos/will-headshot-updated.jpg" width="776" height="858" alt="William Edwards, owner" loading="lazy"><div>'+eye(credit)+'<h2 id="founder-profile-title">Will Edwards</h2><p class="founder-role">Founder &amp; Owner, Edwards Landscape Group</p>'+para("Will is a Lynchburg business owner who has grown Edwards Landscape Group into a local team providing lawn care, landscape maintenance, planting and hardscaping in Central Virginia.")+link('about#william-edwards','Learn more about Will →')+'</div></aside>'
 
+RLD_DEQ_URL = 'https://www.deq.virginia.gov/news-info/shortcuts/training-certification/responsible-land-disturber'
+def rld_details():
+    return para('Will Edwards holds a Responsible Land Disturber (RLD) certification issued by the Virginia Department of Environmental Quality.')+para('<strong>Certificate number:</strong> RLD38760<br><strong>Expires:</strong> <time datetime="2029-12-23">December 23, 2029</time>')+para('<a href="'+RLD_DEQ_URL+'">Virginia DEQ certification information ↗</a>')
+
+def rld_credential():
+    return {'@type':'EducationalOccupationalCredential','name':'Responsible Land Disturber (RLD)',
+            'credentialCategory':'Professional certification','identifier':'RLD38760',
+            'recognizedBy':{'@type':'Organization','name':'Virginia Department of Environmental Quality','url':RLD_DEQ_URL}}
+
+def info_card(title,body):
+    return '<article class="card"><h3>'+title+'</h3>'+body+'</article>'
+
 def structured_data(path, title, body):
     """Create one connected JSON-LD graph from the same content as the rendered page."""
     url=canonical_url(path)
@@ -196,6 +208,7 @@ def structured_data(path, title, body):
         portrait_id=SITE_URL+'assets/photos/will-headshot-updated.jpg#image'
         if any(img['@id']==portrait_id for img in image_nodes):
             owner['image']=ref_node(portrait_id)
+        owner['hasCredential']=rld_credential()
         graph.append(owner)
         business['founder']=ref_node(owner_id)
         webpage['about']=[ref_node(BUSINESS_ID),ref_node(owner_id)]
@@ -581,13 +594,11 @@ page('',
     sec(eye('Services')+heading(draft('Make the most of your outdoors.'))+grid([card(k,t,draft(p),link(dst,draft(a)+' →')) for k,t,p,dst,a in categories]))+
     sec('<div class="split">'+beforeafter()+'<div>'+eye('Featured project')+heading(draft('Local work. Lasting care.'))+para(draft('Project location, original condition and completed work.'))+link('our-work','Our Work →','outline')+'</div></div>','soft')+area()+
     sec(eye('Why choose Edwards')+heading(draft('The people behind the work.'))+grid([card('01','Communication',draft('Quote, scheduling and follow-up details.')),card('02','Local experience',draft('Verified company background.')),card('03','Customer review','“'+reviews[0][1]+'” — '+reviews[0][0]+', Google',link('about#reviews','Read customer reviews'))]),'soft')+quote())
-page('services',
-    hero('Services', 'Explore our lawn &amp; landscape services',draft('Find the service that fits your property, from lawn care and bed maintenance to planting, design, hardscaping and drainage.'),'Service overview')+''.join(sec(eye(f'0{i} / Services')+heading(g)+grid([card('Service',escape(x[1]),draft(x[2]),sl(x[0])) for x in group]),'soft' if i==2 else '',f'group-{i}') for i,(g,group) in enumerate(groups,1))+quote())
 for k,name,intro,scope,benefit,process,q,a,related in services:
     name=escape(name)
     page('services/'+k,
         hero('Service guide',draft(SERVICE_HEADINGS.get(k,name+' in Lynchburg, VA.')),draft(intro),name+' image',actions(action('contact','Request a Quote'),tel()),crumbs([link('','Home'),link('services','Services'),name]))+
-        (sec('<div class="certification"><img src="@assets/nds-certified-badge.png" width="384" height="368" alt="NDS Professional Drainage Certified Contractor badge" loading="lazy"><div>'+eye('Professional certification')+heading('NDS Professional Drainage Contractor')+para('Edwards Landscape Group has earned the NDS Professional Drainage Contractor certification.')+'</div></div>') if k=='drainage' else '')+
+        (sec('<div class="certification"><img src="@assets/nds-certified-badge.png" width="384" height="368" alt="NDS Professional Drainage Certified Contractor badge" loading="lazy"><div>'+eye('Professional certification')+heading('NDS Professional Drainage Contractor')+para('Edwards Landscape Group has earned the NDS Professional Drainage Contractor certification.')+'</div></div>') +sec(heading('Responsible Land Disturber (RLD)')+rld_details(),'soft','rld-certification') if k=='drainage' else '')+
         sec(eye('Service details')+heading('What’s included')+grid([card('01','Scope',draft(scope)),card('02','Benefit',draft(benefit)),card('03','Process',draft(process))]))+
         sec(eye('Our work')+heading('Project examples')+(hardscape_projects() if k=='hardscaping' else mulching_projects() if k=='mulching' else mowing_projects() if k=='mowing' else shrub_projects() if k=='tree-shrub-care' else landscaping_projects() if k=='landscaping' else drainage_projects() if k=='drainage' else beforeafter())+link('our-work','Explore Our Work →'),'soft')+
         sec(eye('Good to know')+heading('Common questions')+''.join('<details class="faq"><summary>'+escape(question)+'</summary>'+para(escape(answer))+'</details>' for question,answer in [(q,a)]+extra_faqs[k]))+
@@ -613,6 +624,33 @@ for path,title,description,filename,width,height,alt,photos in projects:
         hero('Our work',title,description,'Approved project photo',crumb=crumbs([link('','Home'),link('our-work','Our Work'),title])).replace(plate('Approved project photo'),cover)+
         sec(eye('Project details')+heading('A closer look')+para(description)+photos()+actions(link('our-work','← Back to Our Work','outline'),link('services/hardscaping','Explore hardscaping →')))+quote())
 project_cards=[card('Hardscaping',title,description,link(path,'View project →'),project_cover(filename,width,height,alt)).replace('<article ', '<article data-topic="Hardscaping" ') for path,title,description,filename,width,height,alt,_ in projects]
+service_overview_faqs=[
+    ('Do you offer recurring lawn maintenance?','Yes. Edwards provides ongoing lawn mowing and landscape maintenance. Contact us to discuss a schedule that fits your property.'),
+    ('Can I combine multiple landscaping services?','Yes. Discuss the services and priorities for your property when requesting a quote so the scope can be planned together.'),
+    ('How do I request a quote?','Use the request a quote form or call (434) 942-2455. Share your property address, the services you need and your timing requirements. If you have photos, ask how to share them.'),
+    ('Are you licensed and insured?','Yes. Edwards Landscape Group is licensed and insured.'),
+    ('What areas do you serve?','We serve Lynchburg and surrounding Central Virginia communities, including Forest, Bedford, Amherst, Madison Heights and Smith Mountain Lake. Contact us to confirm availability at your address.'),
+    ('What information helps prepare for a landscape project?','Provide your goals, budget range, approximate dimensions, site conditions and any access concerns. Photos or sketches can also help us understand the project.'),
+]
+page('services',
+    hero('Services','Explore our lawn &amp; landscape services',draft('Find the service that fits your property, from lawn care and bed maintenance to planting, design, hardscaping and drainage.'),'Service overview',actions(action('contact','Request a Quote'),tel()))+
+    ''.join(sec(eye(f'0{i} / Services')+heading(g)+grid([card('Service',escape(x[1]),draft(x[2]),sl(x[0])) for x in group]),'soft' if i==2 else '',f'group-{i}') for i,(g,group) in enumerate(groups,1))+
+    sec(heading('Why choose Edwards')+grid([
+        info_card('Licensed &amp; insured',para('Edwards Landscape Group is licensed and insured for your peace of mind.')),
+        info_card('Professional certifications',para('Edwards Landscape Group holds NDS Professional Drainage Contractor certification.')+rld_details()),
+        info_card('Locally owned',para('A Lynchburg-grown business led by Will Edwards, serving Central Virginia.')+para(link('about','Meet our team →'))),
+        info_card('Care tailored to your property',para('We discuss the landscape, your priorities and service options to find an approach that fits your property.'))
+    ],'two'),'soft','why-choose-edwards')+
+    sec(heading('Our process')+grid([
+        card('01','Request a quote','Tell us about your property, the services you are interested in and your goals.'),
+        card('02','Review your property','Discuss site conditions, access, priorities and the work you have in mind.'),
+        card('03','Agree on a plan','Review the proposed service scope, quote and schedule before work begins.'),
+        card('04','Work and follow-up','The crew completes the agreed work and communicates any follow-up or care needs.'),
+    ],'two'),'','our-process')+
+    sec(heading('Featured projects')+para('Explore two completed hardscaping projects from our portfolio.')+grid(project_cards,'gallery')+para(link('our-work','See all projects →')),'soft','featured-projects')+
+    sec(heading('Customer reviews')+para('A few words from customers who shared their experiences on Google.')+grid([review_card(name,excerpt) for name,excerpt in reviews])+'<div class="actions"><a class="outline" href="'+google_reviews_url+'">See our Google profile ↗</a></div>','','reviews')+
+    area()+
+    sec(heading('Frequently asked questions')+''.join('<details class="faq"><summary>'+escape(question)+'</summary>'+para(escape(answer))+'</details>' for question,answer in service_overview_faqs),'soft','service-faqs')+quote())
 page('our-work',
     hero('Our work',draft('Our landscape project gallery'),draft('Explore completed paver patios, retaining walls and terraced plantings through real project photos.'),'Gallery cover')+
     sec(eye('Project gallery')+heading('Browse projects')+grid(project_cards,'gallery'))+
@@ -623,6 +661,7 @@ page('about',
     hero('About Edwards Landscape Group',draft('Local people. Thoughtful landscape care.'),draft("A Lynchburg-grown landscape company led by founder Will Edwards and the team behind the work."),'Owner portrait')+
     sec('<div class="split"><div>'+eye('Founder &amp; owner')+heading('Meet Will Edwards')+para(draft("Will Edwards is a young business owner from Lynchburg, Virginia, and the founder of Edwards Landscape Group. Over the years, he has grown Edwards Landscape Group into a local team that helps homeowners with everything from routine lawn care and landscape maintenance to planting and hardscaping projects."))+para(draft("Will's approach is simple: show up prepared, communicate clearly and pay attention to the details. As the company has grown, he has kept that local, personal approach at the center of the work."))+'</div><figure class="photo owner-photo"><img src="@assets/photos/will-headshot.jpg" width="1000" height="1500" alt="Will Edwards, founder and owner of Edwards Landscape Group" loading="lazy"></figure></div>','','william-edwards')+
     sec('<div class="split">'+plate('Team photo')+'<div>'+eye('The people behind the work')+heading('Meet the crew')+para(draft("The Edwards crew brings that approach to the properties it cares for, from regular lawn maintenance to larger landscape projects. Meet the people behind the work and see the finished outdoor spaces they help create."))+link('our-work','See our projects →')+'</div></div>','soft')+
+    sec(heading('Responsible Land Disturber (RLD)')+rld_details(),'soft','rld-certification')+
     sec(eye('What to expect')+heading(draft('From first conversation to follow-up.'))+grid([card('01','Quote',draft('Tell us about your property and the work you have in mind. We discuss your goals, timing and service options.')),card('02','Scheduling &amp; work',draft('Once the scope is agreed, we coordinate scheduling and property access so the crew can arrive prepared.')),card('03','Follow-up',draft('After the work, we discuss next steps and any ongoing care your landscape may need.'))]))+
     sec(eye('Local work, real feedback')+heading('Customer reviews')+para('A few words from customers who shared their experiences on Google.')+grid([review_card(name,excerpt) for name,excerpt in reviews])+'<div class="actions"><a class="outline" href="'+google_reviews_url+'">See our Google profile ↗</a></div>','soft','reviews')+area()+quote())
 
