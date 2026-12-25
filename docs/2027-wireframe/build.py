@@ -134,16 +134,22 @@ def founder_profile(path):
     return '<aside class="founder-profile" aria-labelledby="founder-profile-title"><img src="@assets/photos/will-headshot-updated.jpg" width="776" height="858" alt="William Edwards, owner" loading="lazy"><div>'+eye(credit)+'<h2 id="founder-profile-title">Will Edwards</h2><p class="founder-role">Founder &amp; Owner, Edwards Landscape Group</p>'+para("Will is a Lynchburg business owner who has grown Edwards Landscape Group into a local team providing lawn care, landscape maintenance, planting and hardscaping in Central Virginia.")+link('about#william-edwards','Learn more about Will →')+'</div></aside>'
 
 RLD_DEQ_URL = 'https://www.deq.virginia.gov/news-info/shortcuts/training-certification/responsible-land-disturber'
+def rld_description():
+    return para('Will Edwards holds a Responsible Land Disturber (RLD) certification issued by the Virginia Department of Environmental Quality.')
+
+def rld_metadata():
+    return para('<strong>Certificate number:</strong> RLD38760<br><strong>Expires:</strong> <time datetime="2029-12-23">December 23, 2029</time>')+para('<a href="'+RLD_DEQ_URL+'">Virginia DEQ certification information ↗</a>')
+
 def rld_details():
-    return para('Will Edwards holds a Responsible Land Disturber (RLD) certification issued by the Virginia Department of Environmental Quality.')+para('<strong>Certificate number:</strong> RLD38760<br><strong>Expires:</strong> <time datetime="2029-12-23">December 23, 2029</time>')+para('<a href="'+RLD_DEQ_URL+'">Virginia DEQ certification information ↗</a>')
+    return rld_description()+rld_metadata()
 
 def rld_credential():
     return {'@type':'EducationalOccupationalCredential','name':'Responsible Land Disturber (RLD)',
             'credentialCategory':'Professional certification','identifier':'RLD38760',
             'recognizedBy':{'@type':'Organization','name':'Virginia Department of Environmental Quality','url':RLD_DEQ_URL}}
 
-def info_card(title,body):
-    return '<article class="card"><h3>'+title+'</h3>'+body+'</article>'
+def info_card(title,body,cls=''):
+    return '<article class="card'+(' '+cls if cls else '')+'"><h3>'+title+'</h3>'+body+'</article>'
 
 def structured_data(path, title, body):
     """Create one connected JSON-LD graph from the same content as the rendered page."""
@@ -505,7 +511,8 @@ def page(path,body):
             fragment=('#'+fragment) if fragment else ''
         return m[1]+'="'+os.path.relpath(target,dest.parent)+fragment+'"'
     html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>'+escape(title+' | '+title_brand)+'</title><meta name="description" content="'+escape(desc,quote=True)+'"><link rel="canonical" href="'+escape(canonical,quote=True)+'">'+structured_data(path,title,body)+'<link rel="icon" href="@assets/edwards-mark.webp"><link rel="stylesheet" href="@assets/site.css">'+extra_style+'<script defer src="@assets/site.js"></script></head><body>'+header(path)+'<main id="main" tabindex="-1">'+body+'</main>'+footer(path)+'</body></html>'
-    dest.write_text(re.sub(r'(href|src)="@([^"]*)"',local,html).replace('assets/site.css"','assets/site.css?v=12"'))
+    css_version='13' if path=='services' else '12'
+    dest.write_text(re.sub(r'(href|src)="@([^"]*)"',local,html).replace('assets/site.css"','assets/site.css?v='+css_version+'"'))
 
 # Each entry supplies its own scope, benefit, process, FAQ, and related service.
 services=[
@@ -518,7 +525,7 @@ services=[
 ('fall-winter-cleanup','Fall & Winter Cleanup','Prioritize leaf collection and seasonal cleanup around the property.','Separate paths and turf from beds where leaf cover is wanted.','Clearing heavy leaf mats can keep light and air reaching the lawn.','Agree on collection areas, timing and how debris will be handled.','Can leaves stay in selected beds?','Mark those beds and discuss the amount of cover suitable for the planting.','mowing'),
 ('landscaping','Landscaping','Discuss new plantings and landscape bed installation around the sunlight, soil, access and existing plants at your property.','Review sunlight, drainage, access and the plants already in place.','Matching plants to the site can reduce future maintenance.','Identify what stays, set priorities and discuss establishment care.','Which existing plants can stay?','Flag valued plants on a site walk and discuss how work could affect their roots.','landscape-design'),
 ('landscape-design','Landscape Design','Start with a plan for planting, circulation and how you want to use the outdoor space before choosing installation details.','Discuss site measurements, design priorities and preferred materials.','A shared plan helps coordinate planting and hardscape decisions.','Gather a property sketch and references, then confirm design deliverables.','Can the design accommodate work in phases?','Discuss the sequence early so access and grading are considered from the start.','hardscaping'),
-('hardscaping','Hardscaping','Discuss paver patios, walkways and retaining walls around your site's layout, slopes, drainage and installation access.','Discuss slopes, drainage, material choices and installation access.','A planned route can make entrances and outdoor gathering areas easier to use.','Review dimensions, transitions and runoff before selecting finishes.','What should I consider before choosing a patio surface?','Compare traction, maintenance, drainage and the transition to nearby doors.','landscape-design'),
+('hardscaping','Hardscaping','Discuss paver patios, walkways and retaining walls around your site&#x27;s layout, slopes, drainage and installation access.','Discuss slopes, drainage, material choices and installation access.','A planned route can make entrances and outdoor gathering areas easier to use.','Review dimensions, transitions and runoff before selecting finishes.','What should I consider before choosing a patio surface?','Compare traction, maintenance, drainage and the transition to nearby doors.','landscape-design'),
 ('drainage','Drainage','Discuss standing water and drainage concerns around your landscape. Edwards Landscape Group holds an NDS Professional Drainage Contractor certification.','Review where water collects and how it moves across the property.','A site-specific drainage plan can help address problem areas and manage surface water.','Share where water collects, when it appears, and any existing drainage features so we can discuss the next steps.','What should I note before requesting a drainage quote?','Note where and how long water collects, especially after rain, and identify any existing drains or downspouts.','landscaping')]
 groups=[('Lawn care',services[:3]),('Landscape maintenance',services[3:7]),('Landscaping and outdoor spaces',services[7:])]
 extra_faqs={
@@ -637,10 +644,12 @@ page('services',
     ''.join(sec(eye(f'0{i} / Services')+heading(g)+grid([card('Service',escape(x[1]),draft(x[2]),sl(x[0])) for x in group]),'soft' if i==2 else '',f'group-{i}') for i,(g,group) in enumerate(groups,1))+
     sec(heading('Why choose Edwards')+grid([
         info_card('Licensed &amp; insured',para('Edwards Landscape Group is licensed and insured for your peace of mind.')),
-        info_card('Professional certifications',para('Edwards Landscape Group holds NDS Professional Drainage Contractor certification.')+rld_details()),
         info_card('Locally owned',para('A Lynchburg-grown business led by Will Edwards, serving Central Virginia.')+para(link('about','Meet our team →'))),
-        info_card('Care tailored to your property',para('We discuss the landscape, your priorities and service options to find an approach that fits your property.'))
-    ],'two'),'soft','why-choose-edwards')+
+        info_card('Care tailored to your property',para('We discuss the landscape, your priorities and service options to find an approach that fits your property.')),
+        info_card('Professional certifications','<div class="certification-details">'+
+            para('Edwards Landscape Group holds NDS Professional Drainage Contractor certification.')+
+            rld_description()+'<div>'+rld_metadata()+'</div></div>','why-certifications')
+    ],'why-choose-grid'),'soft','why-choose-edwards')+
     sec(heading('Our process')+grid([
         card('01','Request a quote','Tell us about your property, the services you are interested in and your goals.'),
         card('02','Review your property','Discuss site conditions, access, priorities and the work you have in mind.'),
