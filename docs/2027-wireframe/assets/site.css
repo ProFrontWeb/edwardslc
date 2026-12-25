@@ -22,17 +22,13 @@ footer{color:#e4ede0;background:#1c3428;padding-block:2.5rem}.footer-credit{bord
 @media(min-width:60rem){.article-layout{grid-template-columns:minmax(12rem,18rem) minmax(0,1fr);gap:clamp(2rem,5vw,5rem)}}
 @media(max-width:23rem){.call-full{display:none}.call-short{display:inline}}
 
-/* Keep the shorter service benefits together and the detailed credentials below. */
-#why-choose-edwards .why-choose-grid{grid-template-columns:minmax(0,1fr)}
-.why-choose-grid>.why-certifications{grid-column:1/-1}
-.why-choose-grid .card p:last-child{margin-bottom:0}
-.why-choose-grid .card>p:not(:last-child){margin-bottom:.55rem}
-.why-choose-grid .card>p+p{margin-top:0}
-.why-certifications .certification-details{display:grid;gap:1rem;width:100%;align-items:start}
-.why-certifications .certification-details>*{min-width:0}
-.why-certifications .certification-details p{max-width:none;margin:.2rem 0 0}
-.why-certifications .certification-details>div p+p{margin-top:.55rem}
+/* Keep the three service benefits together and the two credential cards below. */
+#why-choose-edwards .why-choose-grid,#why-choose-edwards .why-cert-grid{grid-template-columns:minmax(0,1fr)}
+#why-choose-edwards .why-cert-grid{margin-top:1rem}
+#why-choose-edwards .card p:last-child{margin-bottom:0}
+#why-choose-edwards .card>p:not(:last-child){margin-bottom:.55rem}
+#why-choose-edwards .card>p+p{margin-top:0}
 @media(min-width:54rem){
     #why-choose-edwards .why-choose-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-    .why-certifications .certification-details{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1fr);gap:clamp(1rem,2vw,1.5rem)}
+    #why-choose-edwards .why-cert-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }

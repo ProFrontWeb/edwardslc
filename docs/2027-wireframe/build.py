@@ -134,22 +134,16 @@ def founder_profile(path):
     return '<aside class="founder-profile" aria-labelledby="founder-profile-title"><img src="@assets/photos/will-headshot-updated.jpg" width="776" height="858" alt="William Edwards, owner" loading="lazy"><div>'+eye(credit)+'<h2 id="founder-profile-title">Will Edwards</h2><p class="founder-role">Founder &amp; Owner, Edwards Landscape Group</p>'+para("Will is a Lynchburg business owner who has grown Edwards Landscape Group into a local team providing lawn care, landscape maintenance, planting and hardscaping in Central Virginia.")+link('about#william-edwards','Learn more about Will →')+'</div></aside>'
 
 RLD_DEQ_URL = 'https://www.deq.virginia.gov/news-info/shortcuts/training-certification/responsible-land-disturber'
-def rld_description():
-    return para('Will Edwards holds a Responsible Land Disturber (RLD) certification issued by the Virginia Department of Environmental Quality.')
-
-def rld_metadata():
-    return para('<strong>Certificate number:</strong> RLD38760<br><strong>Expires:</strong> <time datetime="2029-12-23">December 23, 2029</time>')+para('<a href="'+RLD_DEQ_URL+'">Virginia DEQ certification information ↗</a>')
-
 def rld_details():
-    return rld_description()+rld_metadata()
+    return para('Will Edwards holds a Responsible Land Disturber (RLD) certification issued by the Virginia Department of Environmental Quality.')+para('<a href="'+RLD_DEQ_URL+'">Virginia DEQ certification information ↗</a>')
 
 def rld_credential():
     return {'@type':'EducationalOccupationalCredential','name':'Responsible Land Disturber (RLD)',
-            'credentialCategory':'Professional certification','identifier':'RLD38760',
+            'credentialCategory':'Professional certification',
             'recognizedBy':{'@type':'Organization','name':'Virginia Department of Environmental Quality','url':RLD_DEQ_URL}}
 
-def info_card(title,body,cls=''):
-    return '<article class="card'+(' '+cls if cls else '')+'"><h3>'+title+'</h3>'+body+'</article>'
+def info_card(title,body):
+    return '<article class="card"><h3>'+title+'</h3>'+body+'</article>'
 
 def structured_data(path, title, body):
     """Create one connected JSON-LD graph from the same content as the rendered page."""
@@ -511,7 +505,7 @@ def page(path,body):
             fragment=('#'+fragment) if fragment else ''
         return m[1]+'="'+os.path.relpath(target,dest.parent)+fragment+'"'
     html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>'+escape(title+' | '+title_brand)+'</title><meta name="description" content="'+escape(desc,quote=True)+'"><link rel="canonical" href="'+escape(canonical,quote=True)+'">'+structured_data(path,title,body)+'<link rel="icon" href="@assets/edwards-mark.webp"><link rel="stylesheet" href="@assets/site.css">'+extra_style+'<script defer src="@assets/site.js"></script></head><body>'+header(path)+'<main id="main" tabindex="-1">'+body+'</main>'+footer(path)+'</body></html>'
-    css_version='13' if path=='services' else '12'
+    css_version='14' if path=='services' else '12'
     dest.write_text(re.sub(r'(href|src)="@([^"]*)"',local,html).replace('assets/site.css"','assets/site.css?v='+css_version+'"'))
 
 # Each entry supplies its own scope, benefit, process, FAQ, and related service.
@@ -645,11 +639,11 @@ page('services',
     sec(heading('Why choose Edwards')+grid([
         info_card('Licensed &amp; insured',para('Edwards Landscape Group is licensed and insured for your peace of mind.')),
         info_card('Locally owned',para('A Lynchburg-grown business led by Will Edwards, serving Central Virginia.')+para(link('about','Meet our team →'))),
-        info_card('Care tailored to your property',para('We discuss the landscape, your priorities and service options to find an approach that fits your property.')),
-        info_card('Professional certifications','<div class="certification-details">'+
-            para('Edwards Landscape Group holds NDS Professional Drainage Contractor certification.')+
-            rld_description()+'<div>'+rld_metadata()+'</div></div>','why-certifications')
-    ],'why-choose-grid'),'soft','why-choose-edwards')+
+        info_card('Care tailored to your property',para('We discuss the landscape, your priorities and service options to find an approach that fits your property.'))
+    ],'why-choose-grid')+grid([
+        info_card('NDS certification',para('Edwards Landscape Group holds NDS Professional Drainage Contractor certification.')),
+        info_card('RLD certification',rld_details())
+    ],'why-cert-grid'),'soft','why-choose-edwards')+
     sec(heading('Our process')+grid([
         card('01','Request a quote','Tell us about your property, the services you are interested in and your goals.'),
         card('02','Review your property','Discuss site conditions, access, priorities and the work you have in mind.'),
