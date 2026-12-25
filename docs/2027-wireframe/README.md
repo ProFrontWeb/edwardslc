@@ -1,0 +1,65 @@
+# Edwards Landscape Group · 2027 wireframe
+
+Open `index.html` locally, or run `python3 -m http.server 8000` in this directory and visit `http://localhost:8000`. Navigation also works after extracting the ZIP without starting a server. These are review pages, not replacement production routes.
+
+## Cloudflare branch preview
+
+The root of the `codex/2027-responsive-wireframe` Pages deployment serves this wireframe. Use the **Branch Preview URL** in the Cloudflare PR comment; a commit-specific preview URL stays pinned to its original build. Only this exact branch selects the wireframe routes. Production and other branches still build the existing Astro site.
+
+To reproduce the branch build locally, run `CF_PAGES_BRANCH=codex/2027-responsive-wireframe npm run build` at the repository root and serve `dist/`.
+
+## Navigation routes
+
+The main navigation uses `services/`, `our-work/`, `service-areas/`, `about/`, and `resources/`. Project details are nested under `our-work/`; resource articles are nested under `resources/`. Six community coverage pages are nested under `service-areas/` and linked from its hub. Each uses address-confirmation language, distinct property-planning guidance and representative company photography rather than asserting a project location. Links include `index.html` so the preview also works directly from local files.
+
+## Canonical URLs
+
+Each generated page has a canonical link pointing to its intended `https://edwardscapes.com/` production URL (clean directory paths with trailing slashes). The preview still uses `noindex,nofollow` and retains offline-compatible `index.html` navigation links. Align production routing and redirects with these canonical URLs before launch.
+
+## Structured data
+
+`build.py` generates one connected Schema.org JSON-LD graph per page using the same canonical URLs and content as the templates. It includes stable LocalBusiness and WebSite IDs, the founder's Person entity on About, page-specific Service and BlogPosting entities, collection item lists, breadcrumb trails, and real project/photo metadata. It uses the published city/region, telephone, business hours, social links and coverage areas; no street address, coordinates, author byline, pricing or rating is invented. The AI-generated drainage illustration is not included as structured photo data. Before launch, confirm any publicly appropriate business address and author details, align canonical routes, and use Google's Rich Results Test and the Schema Markup Validator. The wireframe remains `noindex,nofollow`; preview schema does not imply rich-result eligibility.
+
+## Search intent
+
+See [SEO-KEYWORD-MAP.md](SEO-KEYWORD-MAP.md) for the pre-launch content-overlap audit, the primary search intent of each of the 31 pages, and the internal-linking strategy. This is not a Search Console rankings audit. The metadata now lives in `SEO_METADATA` in `build.py`.
+
+## Privacy and launch review
+
+The complete redesign privacy notice is generated from `content/privacy-policy.html` and is linked from the quote form as well as the footer. The form's optional SMS checkbox distinguishes service-related text consent from the required phone field. The policy reflects the existing operational site's privacy contact details, Web3Forms quote submission, Google Ads conversion measurement and Cloudflare hosting; the preview itself has no form delivery or site-added advertising scripts.
+
+Before publication, the business owner and legal reviewer should confirm:
+
+- Current privacy contact email, mailing address, data categories, and any customer management, payment, messaging, hosting or other provider arrangements.
+- Actual cookie and ad configurations, whether any activity qualifies as targeted advertising, sale or sharing under applicable privacy laws, and any required consent and opt-out controls. A policy alone does not implement those controls.
+- Actual business and provider retention/deletion settings, security measures, rights-request authentication, appeal handling, jurisdictional obligations and applicable procedures.
+- Optional SMS opt-in and opt-out handling (including STOP), messaging purpose, consent records, carrier requirements, and the policy's proposed restriction on sharing mobile opt-in or consent data for unrelated marketing.
+- Actual launch/effective date and removal or replacement of the copy that explicitly describes the review preview once the operational site is deployed. Keep the policy aligned with the final working form, analytics and service providers.
+
+Reference materials: [Virginia Consumer Data Protection Act scope](https://law.lis.virginia.gov/vacode/title59.1/chapter53/section59.1-576/), [Virginia consumer rights](https://law.lis.virginia.gov/vacode/title59.1/chapter53/section59.1-577/), [Virginia privacy notice requirements](https://law.lis.virginia.gov/vacode/title59.1/chapter53/section59.1-578/), [Google partner sites privacy information](https://policies.google.com/technologies/partner-sites), [Web3Forms Privacy Policy](https://web3forms.com/privacy), [Cloudflare Privacy Policy](https://www.cloudflare.com/privacypolicy/) and [FCC consent revocation order](https://docs.fcc.gov/public/attachments/FCC-24-24A1.pdf). These are drafting references, not a legal compliance determination.
+
+## Article founder profile and credits
+
+Each resource article includes Will Edwards' founder profile, existing headshot and a direct link to his About biography. The profile uses the same Person identifier as the About page. Do not label him as an article author, reviewer or contributor unless that role is confirmed. The per-article `ARTICLE_CREDITS` mapping in `build.py` controls the corresponding visible credit and structured data; leaving a route unassigned shows only the founder profile.
+
+## Editing
+
+Edit shared templates and content in `build.py`, styles and interactions in `assets/`, then run `python3 build.py` to regenerate the static pages. No dependencies are required for a normal rebuild. An optional path to the original reference HTML re-extracts its artwork and requires Pillow with WebP support.
+
+Photos are optimized copies of existing repository images. Hours and social URLs come from the existing website. The BBB badge links to the supplied business profile. The form checks inputs locally; it neither submits nor stores them. All pages request no indexing. Draft text remains subject to review, including project descriptions, reviews, availability, privacy language and any form integration before launch.
+
+## Verification
+
+Service-area expansion: regenerated all 31 pages, checked unique metadata and canonical URLs, parsed 31 JSON-LD graphs and verified 1,243 internal file and fragment references. All pages remain within two clicks from home. Tested the hub and all six community pages at 320, 390, 768, 1024 and 1440 CSS pixels (35 browser layout checks), including headings, card containment, image loading and quote links; no horizontal overflow was found. The remaining checks below describe earlier review passes.
+
+Search-intent audit: 25 unique titles, descriptions, main headings and primary topics; checked 908 internal references and 25 JSON-LD graphs. All pages remain accessible in at most two clicks from the home page; no orphan or single-inbound pages were found.
+
+Structured-data audit: parsed all 25 JSON-LD scripts, checked unique IDs within each graph, verified canonical alignment, article dates, breadcrumb and collection URLs, and image references against the repository. The audit does not replace production rich-result testing.
+
+Route migration: verified both desktop and mobile navigation on 25 generated pages (250 navigation links), along with 876 internal file and fragment references. The original visual and accessibility review below predates the route migration.
+
+- Rendered all 21 pages at 320, 375, 390, 768 and 1440 CSS pixels: 105 checks, no page overflow or clipped header quote buttons, fields, headings, figures or footer artwork. Visually inspected homepage renders on mobile and desktop.
+- Tested the mobile menu’s Escape/focus behavior and the mobile form’s empty, invalid-email and completed states. Verified six required-field errors and focus on the first invalid field.
+- Ran 16 structural axe-core rules against all 21 documents. No violations reported in that subset. Checked 651 internal links, assets and fragment references.
+- The homepage uses a compressed still image from the repository; no video is loaded.
+- A throttled mobile Lighthouse run and real-device screen-reader testing are still needed on staging. No production Core Web Vitals score is claimed. To run Lighthouse locally with Chrome installed, serve the folder and run `npx lighthouse http://localhost:8000 --only-categories=performance,accessibility --view`.
