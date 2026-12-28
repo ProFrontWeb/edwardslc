@@ -46,16 +46,167 @@ images={
  'Lawn Mowing image':('lawn-hero','Mowed lawn with curved stripes and mountain views'),
  'Aeration &amp; Seeding image':('aeration-seeding','Core aerator with soil-plug tines on a residential lawn'),
  'Fertilization &amp; Weed Control image':('fertilization-weed-control','Lawn care worker spraying grass with a handheld sprayer'),
- 'Mulching image':('mulching','Aerial view of mulched shrub beds along the driveway of a brick home'),
+ 'Mulching image':('mulched-front-beds-aerial','Aerial view of dark mulched planting beds around a home’s front walkway'),
  'Bed Maintenance image':('bed-maintenance','Aerial view of curved, edged planting beds with neatly trimmed shrubs'),
  'Tree &amp; Shrub Care image':('shrub-hero','Trees and shrubs in a mulched landscape bed'),
  'Fall &amp; Winter Cleanup image':('fall-winter-cleanup','Landscaper using a leaf blower to clear fallen leaves from a lawn'),
  'Hardscaping image':('hardscape-banner-highres','Edwards crew member working with pavers'),
  'Landscaping image':('crew-landscaping','Edwards crew working in a garden bed'),
  'Landscape Design image':('landscape-design','Landscape design drawing showing stone driveway columns and construction details'),
- 'Drainage image':('drainage-banner-generated','AI-generated illustration of a residential drainage installation'),
+ 'Drainage image':('drainage-aerial-real','Aerial view of a residential drainage installation in progress beside a home'),
+}
+# Curated, anonymized WebP derivatives of Edwards job photos (source blobs in PHOTO-SELECTION.md).
+CURATED_PHOTOS = {
+  "mowed-lawn-residential-aerial": [
+    "edwards-mowed-lawn-residential-aerial.webp",
+    1440,
+    1080,
+    "Aerial view of a neatly striped lawn surrounding a home"
+  ],
+  "striped-lawn-open-landscape": [
+    "edwards-striped-lawn-open-landscape.webp",
+    1440,
+    1080,
+    "Fresh mowing stripes across a wide lawn bordered by mature trees"
+  ],
+  "mowing-hillside-crew": [
+    "edwards-mowing-hillside-crew.webp",
+    826,
+    1100,
+    "Mower operator cutting a striped lawn with wooded hills in the distance"
+  ],
+  "mowing-crew-sunlit-lawn": [
+    "edwards-mowing-crew-sunlit-lawn.webp",
+    826,
+    1100,
+    "Crew member mowing a green lawn beside sunlit trees"
+  ],
+  "striped-lawn-sidewalk": [
+    "edwards-striped-lawn-sidewalk.webp",
+    826,
+    1100,
+    "Even mowing stripes beside a residential sidewalk"
+  ],
+  "mulched-front-beds-aerial": [
+    "edwards-mulched-front-beds-aerial.webp",
+    1440,
+    1084,
+    "Aerial view of dark mulched planting beds around a home's front walkway"
+  ],
+  "landscaped-front-garden": [
+    "edwards-landscaped-front-garden.webp",
+    1006,
+    784,
+    "Front garden with curved mulched beds and a green lawn"
+  ],
+  "mulched-border-walkway": [
+    "edwards-mulched-border-walkway.webp",
+    826,
+    1100,
+    "Mulched garden border beside a lawn and fence"
+  ],
+  "shaped-shrubs-driveway": [
+    "edwards-shaped-shrubs-driveway.webp",
+    826,
+    1100,
+    "Neatly shaped shrubs edging a driveway beneath a mature tree"
+  ],
+  "evergreen-shrubs-lawn": [
+    "edwards-evergreen-shrubs-lawn.webp",
+    826,
+    1100,
+    "Evergreen shrubs and flowering plants in a shaped landscape bed"
+  ],
+  "mulched-tree-bed": [
+    "edwards-mulched-tree-bed.webp",
+    826,
+    1100,
+    "A mature tree surrounded by a dark mulched bed in a lawn"
+  ],
+  "terraced-planted-patio": [
+    "edwards-terraced-planted-patio.webp",
+    998,
+    550,
+    "Terraced garden beds with colorful flowers beside a paved outdoor seating area"
+  ],
+  "brick-walkway-stone-beds": [
+    "edwards-brick-walkway-stone-beds.webp",
+    826,
+    1100,
+    "Brick walkway framed by decorative stone beds and plants"
+  ],
+  "paver-walkway-front-planting": [
+    "edwards-paver-walkway-front-planting.webp",
+    826,
+    1100,
+    "Curved paver walkway around a planted front garden"
+  ],
+  "paver-installation-detail": [
+    "edwards-paver-installation-detail.webp",
+    1100,
+    622,
+    "Pavers being laid along the edge of an unfinished patio"
+  ],
+  "paver-project-aerial-in-progress": [
+    "edwards-paver-project-aerial-in-progress.webp",
+    1100,
+    826,
+    "Overhead view of a square paved surface with construction materials nearby"
+  ],
+  "straw-covered-yard": [
+    "edwards-straw-covered-yard.webp",
+    826,
+    1100,
+    "Straw-covered ground beside a wooded residential yard"
+  ],
+  "fallen-leaves-side-lawn": [
+    "edwards-fallen-leaves-side-lawn.webp",
+    826,
+    1100,
+    "Fallen leaves on grass beside a brick home and shrubs"
+  ],
+  "dormant-season-front-lawn": [
+    "edwards-dormant-season-front-lawn.webp",
+    826,
+    1100,
+    "Dormant-season lawn and front planting beds beside a house"
+  ],
+  "curved-wall-patio-aerial": [
+    "edwards-curved-wall-patio-aerial.webp",
+    1440,
+    1080,
+    "Aerial view of a paved outdoor area, curved retaining wall and lawn beside a pool"
+  ],
+  "curved-gravel-base-wall": [
+    "edwards-curved-gravel-base-wall.webp",
+    826,
+    1100,
+    "Curved gravel base and a low wall under construction"
+  ],
+  "retaining-wall-construction": [
+    "edwards-retaining-wall-construction.webp",
+    826,
+    1100,
+    "Worker constructing a block retaining wall in an excavated area"
+  ],
+  "dormant-season-mulched-beds": [
+    "edwards-dormant-season-mulched-beds.webp",
+    1100,
+    826,
+    "Aerial view of mulched planting areas and bare trees in a dormant-season landscape"
+  ],
+  "drainage-aerial-real": [
+    "drainage-aerial.jpg",
+    1200,
+    900,
+    "Aerial view of a residential drainage installation in progress beside a home"
+  ]
 }
 def photo(key,alt,eager=False):
+    if key in CURATED_PHOTOS:
+        filename,width,height,_ = CURATED_PHOTOS[key]
+        loading=' fetchpriority="high"' if eager else ' loading="lazy"'
+        return '<figure class="photo"><img src="@assets/photos/'+filename+'" width="'+str(width)+'" height="'+str(height)+'" alt="'+escape(alt,quote=True)+'"'+loading+'></figure>'
     if key=='crew-home':
         return '<figure class="photo"><img src="@assets/photos/crew-home-highres.jpg" width="800" height="1200" alt="'+escape(alt,quote=True)+'" style="object-position:center 22%" fetchpriority="high"></figure>'
     if key in ('crew-planting','crew-landscaping','crew-pavers-full'):
@@ -82,7 +233,7 @@ def photo(key,alt,eager=False):
 def plate(label):
     if label in images:
         key,alt=images[label]
-        return photo(key,alt,label=='Homepage still image')
+        return photo(key,alt,label=='Homepage still image' or (label.endswith(' image') and label!='Resources header image'))
     return '<figure><div class="plate" aria-hidden="true"></div><figcaption>'+draft(label)+'</figcaption></figure>'
 def action(path,label): return link(path,draft(label)+' <span aria-hidden="true">↗</span>','btn')
 def tel(label='Call (434) 942-2455'):
@@ -99,8 +250,8 @@ AREA_PAGES = {
     "seo": "Lynchburg, VA Service Area",
     "description": "Explore lawn and bed maintenance, landscape planning and quote availability for properties in Lynchburg, Virginia.",
     "summary": "Routine lawn care, bed upkeep and landscape improvements.",
-    "image": "mowing",
-    "image_alt": "Aerial view of striped, freshly mowed lawns in a residential neighborhood",
+    "image": "mowed-lawn-residential-aerial",
+    "image_alt": "Aerial view of a neatly striped lawn surrounding a home",
     "hero": "From a compact city yard to a larger property on the edge of town, a well-planned routine makes outdoor space easier to enjoy.",
     "planning_title": "Care that follows your property through the year",
     "planning_text": "Shady lawns, sunny slopes and busy walkways can call for different approaches even within the same yard. Tell us what is working and where maintenance is falling behind; we will discuss a practical scope for your Lynchburg property.",
@@ -130,8 +281,8 @@ AREA_PAGES = {
     "seo": "Forest, VA Lawn & Landscape Care",
     "description": "Discuss lawn maintenance, tree and shrub care, shaded planting beds and landscape improvements for your Forest, Virginia property.",
     "summary": "Care for lawns, mature trees and planting beds.",
-    "image": "bed-maintenance",
-    "image_alt": "Aerial view of curved, edged planting beds with neatly trimmed shrubs",
+    "image": "landscaped-front-garden",
+    "image_alt": "Front garden with curved mulched beds and a green lawn",
     "hero": "A welcoming yard begins with care that respects the trees, planting beds and open lawn already on your property.",
     "planning_title": "Work with the shade as well as the sun",
     "planning_text": "On a property with mature trees, lawn and planting areas may need different attention from one side of the house to the other. We can discuss mowing, seasonal turf work and bed maintenance as a coordinated plan rather than a collection of disconnected jobs.",
@@ -161,8 +312,8 @@ AREA_PAGES = {
     "seo": "Bedford, VA Lawn & Landscape Care",
     "description": "Explore mowing, turf care, planting and outdoor improvements for Bedford properties, including access and site conditions when requesting a quote.",
     "summary": "Lawn maintenance, planting and outdoor projects.",
-    "image": "hardscaping",
-    "image_alt": "Gray paver patio beside deck stairs and a brick house",
+    "image": "curved-wall-patio-aerial",
+    "image_alt": "Aerial view of a paved outdoor area, curved retaining wall and lawn beside a pool",
     "hero": "For Bedford properties, connect routine lawn care with the bigger picture: healthy turf, usable outdoor areas and landscape details that fit the site.",
     "planning_title": "Start with the ground beneath the view",
     "planning_text": "Open turf, changes in grade and the edges around a home each affect how a property is maintained. A conversation about access, drainage and your priorities helps determine which services are appropriate and when to schedule them.",
@@ -223,8 +374,8 @@ AREA_PAGES = {
     "seo": "Madison Heights Landscape Care",
     "description": "Discuss recurring mowing, mulch and bed maintenance, and landscape improvements for properties in Madison Heights, Virginia.",
     "summary": "Recurring mowing, landscape bed care and property improvements.",
-    "image": "mulching",
-    "image_alt": "Aerial view of mulched shrub beds along the driveway of a brick home",
+    "image": "mulched-front-beds-aerial",
+    "image_alt": "Aerial view of dark mulched planting beds around a home's front walkway",
     "hero": "Keep everyday lawn maintenance manageable and make space for the outdoor projects that matter to you.",
     "planning_title": "What would make your yard easier to enjoy?",
     "planning_text": "Maybe it is a consistent cut, cleaner bed edges or a plan for thin grass. Share the areas that need work and any access concerns, and we can help define the right service visit for your Madison Heights property.",
@@ -254,8 +405,8 @@ AREA_PAGES = {
     "seo": "Smith Mountain Lake Landscape Care",
     "description": "Discuss lawn maintenance, planting, hardscaping and drainage priorities for a Smith Mountain Lake property. Confirm availability for your address.",
     "summary": "Property care and outdoor planning for lake-area sites.",
-    "image": "crew-landscaping",
-    "image_alt": "Edwards crew working in a garden bed",
+    "image": "terraced-planted-patio",
+    "image_alt": "Terraced garden beds with colorful flowers beside a paved outdoor seating area",
     "hero": "A lake-area property deserves a plan that considers how you use the space, the shape of the site and the care it needs between visits.",
     "planning_title": "A property-first approach near Smith Mountain Lake",
     "planning_text": "Lake-area lots can vary in slope, access and distance from the water. Tell us about your site and goals before work begins. Where shoreline or drainage questions arise, check the applicable local requirements and discuss the right approach for your property.",
@@ -548,7 +699,7 @@ SEO_METADATA = {
   ],
   "our-work": [
     "Landscape Project Gallery",
-    "Browse Edwards Landscape Group's completed paver patio and retaining wall projects, including photos of a terraced hillside planting project."
+    "Browse real Edwards Landscape Group lawn care, planting, paver patio and retaining wall project photos, including completed work and work in progress."
   ],
   "our-work/paver-patio": [
     "Paver Patio & Retaining Walls",
@@ -713,9 +864,9 @@ def page(path,body):
             slug,_,fragment=key.partition('#')
             target=ROOT/slug/'index.html'
             fragment=('#'+fragment) if fragment else ''
-        return m[1]+'="'+os.path.relpath(target,dest.parent)+fragment+'"'
+        return m[1]+'="'+Path(os.path.relpath(target,dest.parent)).as_posix()+fragment+'"'
     html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>'+escape(title+' | '+title_brand)+'</title><meta name="description" content="'+escape(desc,quote=True)+'"><link rel="canonical" href="'+escape(canonical,quote=True)+'">'+structured_data(path,title,body)+'<link rel="icon" href="@assets/edwards-mark.webp"><link rel="stylesheet" href="@assets/site.css">'+extra_style+'<script defer src="@assets/site.js"></script></head><body>'+header(path)+'<main id="main" tabindex="-1">'+body+'</main>'+footer(path)+'</body></html>'
-    css_version='18' if path in ('','about') else '17' if path=='services' or path.startswith('services/') else '15' if path=='service-areas' or path.startswith('service-areas/') else '16' if path=='contact' else '12'
+    css_version='19' if path=='our-work' else '18' if path in ('','about') else '17' if path=='services' or path.startswith('services/') else '15' if path=='service-areas' or path.startswith('service-areas/') else '16' if path=='contact' else '12'
     dest.write_text(re.sub(r'(href|src)="@([^"]*)"',local,html).replace('assets/site.css"','assets/site.css?v='+css_version+'"'))
 
 # Each entry supplies its own scope, benefit, process, FAQ, and related service.
@@ -771,7 +922,20 @@ assert set(extra_faqs)=={service[0] for service in services}
 by={x[0]:x for x in services}
 def sl(k): return link('services/'+k,escape(by[k][1]))
 def crumbs(items): return '<nav class="crumb" aria-label="Breadcrumb">'+ ' / '.join(items)+'</nav>'
-def beforeafter(): return grid([photo('mowing','Aerial view of striped, freshly mowed lawns in a residential neighborhood'),photo('landscaping','Aerial view of an excavator and drainage pipes beside a house')],'two')
+def curated_photo(key):
+    return photo(key,CURATED_PHOTOS[key][3])
+def curated_gallery(keys,portfolio=False):
+    figures=[]
+    for key in keys:
+        figure=curated_photo(key)
+        if portfolio:
+            figure=figure.replace('<figure class="photo">','<figure>').replace('</figure>','<figcaption>'+escape(CURATED_PHOTOS[key][3])+'</figcaption></figure>')
+        figures.append(figure)
+    return '<div class="project-gallery'+(' portfolio-gallery' if portfolio else '')+'">' + ''.join(figures) + '</div>'
+def add_gallery_photos(existing,keys):
+    return existing.removesuffix('</div>')+''.join(curated_photo(k) for k in keys)+'</div>'
+def homepage_work_photos():
+    return grid([curated_photo('striped-lawn-open-landscape'),curated_photo('terraced-planted-patio')],'two')
 def hardscape_projects():
     photos=[('hardscape-walkway-highres.jpg',900,1200,'Paver walkway leading to a home'),('hardscape-patio-highres.jpg',900,1200,'Paver patio with outdoor seating'),('hardscape-retaining-highres.jpg',1200,800,'Tiered retaining walls in a wooded landscape')]
     return '<div class="project-gallery">'+''.join('<figure><img src="@assets/photos/'+file+'" width="'+str(width)+'" height="'+str(height)+'" alt="'+alt+'" loading="lazy"></figure>' for file,width,height,alt in photos)+'</div>'
@@ -788,8 +952,38 @@ def landscaping_projects():
     photos=[('landscape-excavator.jpg','Crew member operating an excavator on a landscape project'),('landscape-bed-work.jpg','Crew working in a landscape bed beside a building'),('landscape-crew-work.jpg','Crew working on an outdoor project near water')]
     return '<div class="project-gallery">'+''.join('<figure><img src="@assets/photos/'+file+'" width="800" height="1200" alt="'+alt+'" loading="lazy"></figure>' for file,alt in photos)+'</div>'
 def drainage_projects():
-    photos=[('drainage-downspout.jpg',900,1200,'Downspout connected to drainage pipe in an open trench'),('drainage-trench.jpg',900,1200,'Drainage pipes laid in trenches beside a house'),('drainage-aerial.jpg',1200,900,'Aerial view of a residential drainage project')]
+    photos=[('drainage-downspout.jpg',900,1200,'Downspout connected to drainage pipe in an open trench'),('drainage-trench.jpg',900,1200,'Drainage pipes laid in trenches beside a house'),('landscaping.webp',1200,800,'Aerial view of an excavator and drainage trenches beside a house')]
     return '<div class="project-gallery">'+''.join('<figure><img src="@assets/photos/'+file+'" width="'+str(width)+'" height="'+str(height)+'" alt="'+alt+'" loading="lazy"></figure>' for file,width,height,alt in photos)+'</div>'
+def service_example_gallery(key):
+    existing = {
+        'hardscaping': (hardscape_projects, ['paver-installation-detail','retaining-wall-construction','paver-project-aerial-in-progress']),
+        'mulching': (mulching_projects, ['mulched-border-walkway','mulched-tree-bed','dormant-season-mulched-beds']),
+        'mowing': (mowing_projects, ['mowing-crew-sunlit-lawn','mowing-hillside-crew','striped-lawn-sidewalk']),
+        'tree-shrub-care': (shrub_projects, ['evergreen-shrubs-lawn','shaped-shrubs-driveway','mulched-tree-bed']),
+        'landscaping': (landscaping_projects, ['terraced-planted-patio','brick-walkway-stone-beds','paver-walkway-front-planting']),
+    }
+    if key in existing:
+        gallery,additions=existing[key]
+        return add_gallery_photos(gallery(),additions)
+    if key=='drainage':
+        return drainage_projects()
+    examples={
+        'aeration-seeding': ['straw-covered-yard','striped-lawn-open-landscape','striped-lawn-sidewalk'],
+        'fertilization-weed-control': ['mowed-lawn-residential-aerial','striped-lawn-open-landscape','striped-lawn-sidewalk'],
+        'bed-maintenance': ['landscaped-front-garden','mulched-border-walkway','shaped-shrubs-driveway'],
+        'fall-winter-cleanup': ['fallen-leaves-side-lawn','dormant-season-front-lawn','dormant-season-mulched-beds'],
+        'landscape-design': ['terraced-planted-patio','brick-walkway-stone-beds','curved-wall-patio-aerial'],
+    }
+    return curated_gallery(examples[key])
+def service_example_heading(key):
+    return {
+        'aeration-seeding':'Lawn establishment and turf examples',
+        'fertilization-weed-control':'Lawn condition examples',
+        'fall-winter-cleanup':'Seasonal landscape examples',
+        'landscape-design':'Outdoor space examples',
+    }.get(key,'Project examples')
+def service_example_note(key):
+    return para('These photos illustrate yard conditions and lawn work, rather than documenting an individual aeration, seeding or fertilizer application.') if key in ('aeration-seeding','fertilization-weed-control') else ''
 categories=[('01 / Ongoing care','Lawn care &amp; mowing','Mowing, turf nutrition and seasonal seeding.','services#group-1','Explore lawn care'),('02 / Landscaping','Planting &amp; landscape care','Planting and installation, bed care and outdoor space planning.','services/landscaping','Explore landscape installation'),('03 / Outdoor spaces','Hardscaping','Paths, patios and the surfaces that connect them.','services/hardscaping','Explore hardscaping')]
 google_reviews_url='https://www.google.com/maps/search/?api=1&amp;query=Edwards+Landscape+Group&amp;query_place_id=ChIJ657FRVRLSaIR9JOl_BJDDQo'
 reviews=[
@@ -803,7 +997,7 @@ page('',
     hero('Central Virginia',draft('Lawn care &amp; landscaping in Lynchburg, VA.'),draft('From the first spring cut to a new garden path, start with the care your property needs.'),'Homepage still image',actions(action('contact','Request a Quote'),link('services','Explore services','outline'))).replace('<section class="hero">','<section class="hero compact-hero">',1) +
     '<div class="trust"><div class="wrap"><span class="trust-item">Lynchburg, Virginia</span><span class="trust-item">Lawn care</span><span class="trust-item">Mowing</span><span class="trust-item">Aeration &amp; seeding</span><span class="trust-item">Landscaping</span><span class="trust-item">Hardscaping</span></div></div><aside class="award wrap">'+art('award-image','Lynchburg Living: The Best of Lynchburg 2027',False)+'<div>'+eye('Local recognition')+'<strong>Lynchburg Living<br>Best of Lynchburg 2027</strong></div></aside>'+
     sec(eye('Services')+heading(draft('Make the most of your outdoors.'))+grid([card(k,t,draft(p),link(dst,draft(a)+' →')) for k,t,p,dst,a in categories]))+
-    sec('<div class="split">'+beforeafter()+'<div>'+eye('Featured project')+heading(draft('Local work. Lasting care.'))+para(draft('Project location, original condition and completed work.'))+link('our-work','Our Work →','outline')+'</div></div>','soft')+area()+
+    sec('<div class="split">'+homepage_work_photos()+'<div>'+eye('Our work')+heading('Local work. Lasting care.')+para('See examples of freshly maintained lawns, planting beds and inviting outdoor spaces from Edwards job photos.')+link('our-work','Our Work →','outline')+'</div></div>','soft')+area()+
     sec(eye('Why choose Edwards')+heading(draft('The people behind the work.'))+grid([card('01','Communication',draft('Quote, scheduling and follow-up details.')),card('02','Local experience',draft('Verified company background.')),card('03','Customer review','“'+reviews[0][1]+'” — '+reviews[0][0]+', Google',link('about#reviews','Read customer reviews'))]),'soft')+quote())
 for k,name,intro,scope,benefit,process,q,a,related in services:
     name=escape(name)
@@ -811,7 +1005,7 @@ for k,name,intro,scope,benefit,process,q,a,related in services:
         hero('Service guide',SERVICE_HEADINGS[k],service_intro(intro),name+' image',actions(action('contact','Request a Quote'),tel()),crumbs([link('','Home'),link('services','Services'),name])).replace('<section class="hero">','<section class="hero service-hero">',1)+
         (sec('<div class="certification"><img src="@assets/nds-certified-badge.png" width="384" height="368" alt="NDS Professional Drainage Certified Contractor badge" loading="lazy"><div>'+eye('Professional certification')+heading('NDS Professional Drainage Contractor')+para('Edwards Landscape Group has earned the NDS Professional Drainage Contractor certification.')+'</div></div>') +sec(heading('Responsible Land Disturber (RLD)')+rld_details(),'soft','rld-certification') if k=='drainage' else '')+
         sec(eye('Service details')+heading('What’s included')+grid([card('01','Scope',draft(scope)),card('02','Benefit',draft(benefit)),card('03','Process',draft(process))]))+
-        sec(eye('Our work')+heading('Project examples')+(hardscape_projects() if k=='hardscaping' else mulching_projects() if k=='mulching' else mowing_projects() if k=='mowing' else shrub_projects() if k=='tree-shrub-care' else landscaping_projects() if k=='landscaping' else drainage_projects() if k=='drainage' else beforeafter())+link('our-work','Explore Our Work →'),'soft')+
+        sec(eye('Our work')+heading(service_example_heading(k))+service_example_note(k)+service_example_gallery(k)+link('our-work','Explore Our Work →'),'soft')+
         sec(eye('Good to know')+heading('Common questions')+''.join('<details class="faq"><summary>'+escape(question)+'</summary>'+para(escape(answer))+'</details>' for question,answer in [(q,a)]+extra_faqs[k]))+
         service_coverage()+sec(heading('Related services &amp; resources')+actions(sl(related),link('resources','Lawn Care Tips &amp; Resources'))+intent_links(k),'soft')+quote())
 
@@ -865,9 +1059,10 @@ page('services',
     service_coverage()+
     sec(heading('Frequently asked questions')+''.join('<details class="faq"><summary>'+escape(question)+'</summary>'+para(escape(answer))+'</details>' for question,answer in service_overview_faqs),'soft','service-faqs')+quote())
 page('our-work',
-    hero('Our work',draft('Our landscape project gallery'),draft('Explore completed paver patios, retaining walls and terraced plantings through real project photos.'),'Gallery cover')+
+    hero('Our work',draft('Our landscape project gallery'),draft('Explore Edwards job photos of lawns, planting beds, patios and retaining walls, from work in progress to finished landscapes.'),'Gallery cover')+
     sec(eye('Project gallery')+heading('Browse projects')+grid(project_cards,'gallery'))+
-    sec('<div class="split">'+plate('Featured project')+'<div>'+eye('Featured project')+heading(draft('From first idea to finished landscape.'))+para(draft('Initial challenge, selected services and approved result.'))+link('services','Browse services →')+'</div></div>','soft')+quote())
+    sec(heading('More from our work')+curated_gallery(['mowing-crew-sunlit-lawn','mulched-front-beds-aerial','landscaped-front-garden','terraced-planted-patio','paver-walkway-front-planting','curved-wall-patio-aerial','paver-installation-detail','curved-gravel-base-wall','retaining-wall-construction'],True),'soft','more-work')+
+    sec('<div class="split">'+plate('Featured project')+'<div>'+eye('Featured project')+heading(draft('From first idea to finished landscape.'))+para('Explore our landscape and hardscape services to discuss the outdoor improvements you have in mind.')+link('services','Browse services →')+'</div></div>','soft')+quote())
 def area_card(slug,location):
     name=escape(location['name'])
     return '<article class="card area-card"><h3>'+name+'</h3>'+para(escape(location['summary']))+link('service-areas/'+slug,'Explore '+name+' services')+'</article>'

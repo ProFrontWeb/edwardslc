@@ -59,9 +59,11 @@ See [Web3Forms hCaptcha setup](https://docs.web3forms.com/getting-started/custom
 
 Edit shared templates and content in `build.py`, styles and interactions in `assets/`, then run `python3 build.py` to regenerate the static pages. No dependencies are required for a normal rebuild. An optional path to the original reference HTML re-extracts its artwork and requires Pillow with WebP support.
 
-Photos are optimized copies of existing repository images. Hours and social URLs come from the existing website. The BBB badge links to the supplied business profile. The form checks inputs locally; it neither submits nor stores them. All pages request no indexing. Draft text remains subject to review, including project descriptions, reviews, availability, privacy language and any form integration before launch.
+Photos are optimized copies of existing repository images. The curated job-photo pass and source blob provenance are documented in [PHOTO-SELECTION.md](PHOTO-SELECTION.md). Hours and social URLs come from the existing website. The BBB badge links to the supplied business profile. The form checks inputs locally; it neither submits nor stores them. All pages request no indexing. Draft text remains subject to review, including project descriptions, reviews, availability, privacy language and any form integration before launch.
 
 ## Verification
+
+Curated job-photo pass: visually reviewed 112 representative album photos and selected 23 optimized WebP derivatives (5.6 MB total, EXIF removed). Regenerated all 31 pages; exactly 18 generated pages changed, with 47 uses of the new photos. Verified 1,279 relative file and asset references, 31 JSON-LD graphs, all new image dimensions and nonempty photo alt text, and 72 targeted browser checks (18 pages at 320, 390, 768 and 1440 CSS pixels), with no missing images, horizontal overflow or clipped new images. The actual drainage job photo replaces the generated hero illustration. Existing service URLs and locations are unchanged.
 
 Hybrid service coverage: regenerated all 31 pages and verified 1,315 internal file and fragment references, unique page metadata, canonical URLs and JSON-LD. Validated headings, hero images and all six community links in the Services overview and eleven service pages at 320, 390, 768, 1024 and 1440 CSS pixels (60 targeted layout checks), with no horizontal overflow. All other generated pages are unchanged.
 

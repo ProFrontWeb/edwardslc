@@ -91,3 +91,8 @@ footer{color:#e4ede0;background:#1c3428;padding-block:2.5rem}.footer-credit{bord
     .compact-hero .hero-copy .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
     .compact-hero .hero-copy .actions>a{font-size:.8rem;padding:.5rem .3rem;text-align:center;white-space:normal}
 }
+
+/* Portfolio captions sit below consistently cropped photo boxes. */
+.portfolio-gallery figure{aspect-ratio:auto;overflow:visible;align-self:start}
+.portfolio-gallery figure img{aspect-ratio:3/2;height:auto;object-fit:cover}
+.portfolio-gallery figcaption{padding:.5rem 0 0;line-height:1.4;color:var(--muted)}
