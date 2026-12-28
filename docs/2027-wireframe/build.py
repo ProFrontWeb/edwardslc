@@ -35,6 +35,7 @@ def validate_image_manifest():
         if sha!=entry['asset_sha']:
             raise ValueError(f'Image asset hash differs from manifest: {relative}')
 validate_image_manifest()
+FOUNDER_PORTRAIT=next(entry for entry in PHOTO_ASSIGNMENTS['about'] if entry['slot']=='will-headshot.jpg')
 
 if len(sys.argv)>1:
     from PIL import Image
@@ -67,8 +68,7 @@ images={
  'Homepage still image':('crew-home','Edwards crew member working in a landscape bed'),
  'Service overview':('crew-pavers-full','Edwards crew working on a paver walkway'),
  'Gallery cover':('hardscaping','Gray paver patio beside deck stairs and a brick house'),
- 'Owner portrait':('owner','William Edwards, owner'),
- 'Owner photo':('owner','William Edwards, owner'),
+ 'About crew image':('about-crew-banner','Edwards crew member installing a paver patio'),
  'Team photo':('team-group','Edwards Landscape Group team outdoors'),
  'Approved project photo':('landscaping','Aerial view of an excavator and drainage pipes beside a house'),
  'Featured project':('hardscaping','Gray paver patio beside deck stairs and a brick house'),
@@ -87,6 +87,12 @@ images={
 }
 # Curated, anonymized WebP derivatives of Edwards job photos (source blobs in PHOTO-SELECTION.md).
 CURATED_PHOTOS = {
+  "about-crew-banner": [
+    "about-crew-banner.webp",
+    1440,
+    910,
+    "Edwards crew member installing a paver patio"
+  ],
   "mowed-lawn-residential-aerial": [
     "edwards-mowed-lawn-residential-aerial.webp",
     1440,
@@ -255,8 +261,6 @@ def photo(key,alt,eager=False):
         return '<figure class="photo"><img src="@photo/hardscape-banner-highres.jpg" width="1600" height="1364" alt="'+escape(alt,quote=True)+'" fetchpriority="high"></figure>'
     if key=='drainage-banner-generated':
         return '<figure class="photo"><img src="@photo/drainage-banner-generated.jpg" width="1600" height="900" alt="'+escape(alt,quote=True)+'" fetchpriority="high"></figure>'
-    if key=='owner':
-        return '<figure class="photo owner-photo"><img src="@photo/will-headshot-updated.jpg" width="776" height="858" alt="'+escape(alt,quote=True)+'" loading="lazy"></figure>'
     if key=='team-group':
         return '<figure class="photo"><img src="@photo/edwards-team.jpg" width="1440" height="960" alt="'+escape(alt,quote=True)+'" loading="lazy"></figure>'
     return '<figure class="photo"><img src="@photo/'+key+'.webp" width="1200" height="800" alt="'+escape(alt,quote=True)+'"'+(' fetchpriority="high"' if eager else ' loading="lazy"')+'></figure>'
@@ -521,6 +525,13 @@ def rld_credential():
 def info_card(title,body):
     return '<article class="card"><h3>'+title+'</h3>'+body+'</article>'
 
+def founder_image_node():
+    portrait_url=SITE_URL+FOUNDER_PORTRAIT['asset']
+    return {'@type':'ImageObject','@id':portrait_url+'#image','url':portrait_url,'contentUrl':portrait_url,
+            'caption':FOUNDER_PORTRAIT['alt'],
+            'width':{'@type':'QuantitativeValue','value':FOUNDER_PORTRAIT['width'],'unitText':'px'},
+            'height':{'@type':'QuantitativeValue','value':FOUNDER_PORTRAIT['height'],'unitText':'px'}}
+
 def structured_data(path, title, body):
     """Create one connected JSON-LD graph from the same content as the rendered page."""
     url=canonical_url(path)
@@ -581,9 +592,11 @@ def structured_data(path, title, body):
         owner_id=url+'#william-edwards'
         owner={'@type':'Person','@id':owner_id,'url':owner_id,'name':'William Edwards',
                'alternateName':'Will Edwards','jobTitle':'Founder and owner','worksFor':ref_node(BUSINESS_ID)}
-        portrait_id=SITE_URL+'assets/images/about/will-edwards-founder-portrait.webp#image'
-        if any(img['@id']==portrait_id for img in image_nodes):
-            owner['image']=ref_node(portrait_id)
+        portrait=founder_image_node()
+        portrait_id=portrait['@id']
+        if not any(img['@id']==portrait_id for img in image_nodes):
+            graph.append(portrait)
+        owner['image']=ref_node(portrait_id)
         owner['hasCredential']=rld_credential()
         graph.append(owner)
         business['founder']=ref_node(owner_id)
@@ -635,11 +648,9 @@ def structured_data(path, title, body):
         if image_nodes:
             node['image']=primary
         owner_id=canonical_url('about')+'#william-edwards'
-        portrait_url=SITE_URL+'assets/images/about/will-edwards-founder-portrait.webp'
-        portrait_id=portrait_url+'#image'
-        graph.append({'@type':'ImageObject','@id':portrait_id,'url':portrait_url,'contentUrl':portrait_url,
-                      'caption':'William Edwards, owner','width':{'@type':'QuantitativeValue','value':776,'unitText':'px'},
-                      'height':{'@type':'QuantitativeValue','value':858,'unitText':'px'}})
+        portrait=founder_image_node()
+        portrait_id=portrait['@id']
+        graph.append(portrait)
         graph.append({'@type':'Person','@id':owner_id,'url':owner_id,'name':'William Edwards',
                       'alternateName':'Will Edwards','jobTitle':'Founder and owner',
                       'worksFor':ref_node(BUSINESS_ID),'image':ref_node(portrait_id)})
@@ -923,7 +934,7 @@ def page(path,body):
             fragment=('#'+fragment) if fragment else ''
         return m[1]+'="'+Path(os.path.relpath(target,dest.parent)).as_posix()+fragment+'"'
     html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>'+escape(title+' | '+title_brand)+'</title><meta name="description" content="'+escape(desc,quote=True)+'"><link rel="canonical" href="'+escape(canonical,quote=True)+'">'+structured_data(path,title,body)+'<link rel="icon" href="@assets/images/brand/edwards-mark.webp"><link rel="stylesheet" href="@assets/site.css">'+extra_style+'<script defer src="@assets/site.js"></script></head><body>'+header(path)+'<main id="main" tabindex="-1">'+body+'</main>'+footer(path)+'</body></html>'
-    css_version='20'
+    css_version='21' if path=='about' else '20'
     dest.write_text(re.sub(r'(href|src)="@([^"]*)"',local,html).replace('assets/site.css"','assets/site.css?v='+css_version+'"'))
 
 # Each entry supplies its own scope, benefit, process, FAQ, and related service.
@@ -1164,8 +1175,8 @@ for slug,location in AREA_PAGES.items():
         sec(heading('Explore other service areas')+area_other_links(slug)+para(link('service-areas','See all service areas →')),'soft','other-service-areas')+
         sec(heading(escape(location['cta_title']))+para(escape(location['cta_body']))+actions(action('contact','Request a Quote'),tel()),'quote'))
 page('about',
-    hero('About Edwards Landscape Group',draft('Local people. Thoughtful landscape care.'),draft("A Lynchburg-grown landscape company led by founder Will Edwards and the team behind the work."),'Owner portrait').replace('<section class="hero">','<section class="hero compact-hero">',1)+
-    sec('<div class="split"><div>'+eye('Founder &amp; owner')+heading('Meet Will Edwards')+para(draft("Will Edwards is a young business owner from Lynchburg, Virginia, and the founder of Edwards Landscape Group. Over the years, he has grown Edwards Landscape Group into a local team that helps homeowners with everything from routine lawn care and landscape maintenance to planting and hardscaping projects."))+para(draft("Will's approach is simple: show up prepared, communicate clearly and pay attention to the details. As the company has grown, he has kept that local, personal approach at the center of the work."))+'</div><figure class="photo owner-photo"><img src="@photo/will-headshot.jpg" width="1000" height="1500" alt="Will Edwards, founder and owner of Edwards Landscape Group" loading="lazy"></figure></div>','','william-edwards')+
+    hero('About Edwards Landscape Group',draft('Local people. Thoughtful landscape care.'),draft("A Lynchburg-grown landscape company led by founder Will Edwards and the team behind the work."),'About crew image').replace('<section class="hero">','<section class="hero compact-hero about-hero">',1)+
+    sec('<div class="split"><div>'+eye('Founder &amp; owner')+heading('Meet Will Edwards')+para(draft("Will Edwards is a young business owner from Lynchburg, Virginia, and the founder of Edwards Landscape Group. Over the years, he has grown Edwards Landscape Group into a local team that helps homeowners with everything from routine lawn care and landscape maintenance to planting and hardscaping projects."))+para(draft("Will's approach is simple: show up prepared, communicate clearly and pay attention to the details. As the company has grown, he has kept that local, personal approach at the center of the work."))+'</div><figure class="photo founder-headshot"><img src="@photo/will-headshot.jpg" width="840" height="1050" alt="Will Edwards, founder and owner of Edwards Landscape Group" loading="lazy"></figure></div>','','william-edwards')+
     sec(heading('Responsible Land Disturber (RLD)')+para('Will Edwards holds a Responsible Land Disturber (RLD) certification issued by the Virginia Department of Environmental Quality.')+para('<a href="'+RLD_DEQ_URL+'">Virginia DEQ certification information ↗</a>'),'soft','rld-certification')+
     sec('<div class="split">'+plate('Team photo')+'<div>'+eye('The people behind the work')+heading('Meet the crew')+para(draft("The Edwards crew brings that approach to the properties it cares for, from regular lawn maintenance to larger landscape projects. Meet the people behind the work and see the finished outdoor spaces they help create."))+link('our-work','See our projects →')+'</div></div>','soft')+
     sec(eye('What to expect')+heading(draft('From first conversation to follow-up.'))+grid([card('01','Quote',draft('Tell us about your property and the work you have in mind. We discuss your goals, timing and service options.')),card('02','Scheduling &amp; work',draft('Once the scope is agreed, we coordinate scheduling and property access so the crew can arrive prepared.')),card('03','Follow-up',draft('After the work, we discuss next steps and any ongoing care your landscape may need.'))]))+
@@ -1213,3 +1224,4 @@ page('privacy',
          '<div class="article-intro">'+para("This policy explains how Edwards Landscape Group, Inc. handles the information you share when browsing the operational website, contacting us or requesting services.")+
          para('<strong>Last revised:</strong> <time datetime="2026-12-24">December 24, 2026</time>')+
          para("Review preview: the quote form checks entries locally and does not transmit or save them. This redesign does not load the operational website's advertising tags or quote-submit integration. The hosting provider may still receive technical request information when you visit the hosted preview.")+'</div>'+privacy_content))
+

@@ -100,3 +100,10 @@ footer{color:#e4ede0;background:#1c3428;padding-block:2.5rem}.footer-credit{bord
 /* Distribute distinct case-study images evenly when one or two remain. */
 .project-gallery:has(>figure:only-child){grid-template-columns:minmax(0,1fr);max-width:42rem}
 @media(min-width:48rem){.project-gallery:has(>figure:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Preserve the founder's portrait framing rather than cropping it to a landscape card. */
+#william-edwards .founder-headshot{width:100%;max-width:23rem;aspect-ratio:4/5;justify-self:center}
+#william-edwards .founder-headshot img{object-position:center}
+.about-hero>.photo img{object-position:center 48%}
+@media(max-width:47.999rem){.about-hero>.photo img{object-position:center 12%}}
+

@@ -12,28 +12,28 @@
   "pages": {
     "about": [
       {
-        "slot": "will-headshot-updated.jpg",
-        "asset": "assets/images/about/will-edwards-founder-portrait.webp",
-        "alt": "William Edwards, owner",
-        "width": 776,
-        "height": 858,
-        "source": "existing:will-headshot-updated.jpg",
-        "source_sha": "51e624e091285453117db798529d2cf9509c9a41",
-        "asset_sha": "0ab7a1833407a4e7e1b4c64fcf97547681152feb",
-        "asset_bytes": 30684,
+        "slot": "about-crew-banner.webp",
+        "asset": "assets/images/about/edwards-crew-member-installing-paver-patio.webp",
+        "alt": "Edwards crew member installing a paver patio",
+        "width": 1440,
+        "height": 910,
+        "source": "raw:055",
+        "source_sha": "bfe5ded5adf5397b4f948e3e02d9c8aecd69a11e",
+        "asset_sha": "f7a05b9739ea130e1b3acafa1a4c55c8b6222fc5",
+        "asset_bytes": 238260,
         "replaced": false
       },
       {
         "slot": "will-headshot.jpg",
-        "asset": "assets/images/about/will-edwards-arms-crossed.webp",
-        "alt": "Will Edwards standing with arms crossed in an Edwards Landscape Group hoodie",
-        "width": 394,
-        "height": 526,
-        "source": "existing:will-portrait.png",
-        "source_sha": "006acb1a0163ac66e14badee76c72373d6f000ba",
-        "asset_sha": "b950fe1c3cc7735cfeff7d74fb65388adff9b56d",
-        "asset_bytes": 13306,
-        "replaced": true
+        "asset": "assets/images/about/will-edwards-founder-portrait.webp",
+        "alt": "Will Edwards, founder and owner of Edwards Landscape Group",
+        "width": 840,
+        "height": 1050,
+        "source": "existing:will-headshot.jpg",
+        "source_sha": "5a0b936836e6dfa2957bc7e9395d166de08b3512",
+        "asset_sha": "e8515cf74099b740d9bf0813c63c04b30280ae94",
+        "asset_bytes": 114908,
+        "replaced": false
       },
       {
         "slot": "edwards-team.jpg",
@@ -1280,3 +1280,4 @@
     ]
   }
 }
+
