@@ -1061,7 +1061,7 @@ page('services',
 page('our-work',
     hero('Our work',draft('Our landscape project gallery'),draft('Explore Edwards job photos of lawns, planting beds, patios and retaining walls, from work in progress to finished landscapes.'),'Gallery cover')+
     sec(eye('Project gallery')+heading('Browse projects')+grid(project_cards,'gallery'))+
-    sec(heading('More from our work')+curated_gallery(['mowing-crew-sunlit-lawn','mulched-front-beds-aerial','landscaped-front-garden','terraced-planted-patio','paver-walkway-front-planting','curved-wall-patio-aerial','paver-installation-detail','curved-gravel-base-wall','retaining-wall-construction'],True),'soft','more-work')+
+    sec(heading('More from our work')+curated_gallery(['mowing-crew-sunlit-lawn','mulched-front-beds-aerial','landscaped-front-garden','terraced-planted-patio','paver-walkway-front-planting','curved-wall-patio-aerial','paver-installation-detail','curved-gravel-base-wall','retaining-wall-construction']),'soft','more-work')+
     sec('<div class="split">'+plate('Featured project')+'<div>'+eye('Featured project')+heading(draft('From first idea to finished landscape.'))+para('Explore our landscape and hardscape services to discuss the outdoor improvements you have in mind.')+link('services','Browse services →')+'</div></div>','soft')+quote())
 def area_card(slug,location):
     name=escape(location['name'])
