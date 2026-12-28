@@ -823,14 +823,14 @@
       },
       {
         "slot": "edwards-retaining-wall-construction.webp",
-        "asset": "assets/images/services/hardscaping/crew-member-using-power-saw-hardscaping-materials.webp",
-        "alt": "Crew member using a power saw beside hardscaping materials",
-        "width": 734,
-        "height": 1100,
-        "source": "raw:416",
-        "source_sha": "a72d69e7fc968323254e8e8239900a280a275fd8",
-        "asset_sha": "07ea17a8cbbe279d024902eaae73425fe1abfe89",
-        "asset_bytes": 208810,
+        "asset": "assets/images/services/hardscaping/curved-front-walkway-and-landscaped-planting-beds.webp",
+        "alt": "Finished curved front walkway bordered by landscaped mulched beds and neatly trimmed shrubs",
+        "width": 1080,
+        "height": 720,
+        "source": "raw:487",
+        "source_sha": "c3ec4b82890c236d8b8651563e40d1541177bfb3",
+        "asset_sha": "713e8c0113fc470b64e232bc82ef2fb55110ea48",
+        "asset_bytes": 256934,
         "replaced": true
       },
       {
