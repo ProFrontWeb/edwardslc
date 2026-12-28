@@ -1,4 +1,6 @@
-# Curated Edwards project imagery
+# Curated Edwards project imagery (historical selection)
+
+**Superseded filenames:** The active wireframe now uses the organized assets and source hashes in [image-manifest.json](image-manifest.json). The filenames listed below identify the earlier photo pass, not current website paths. See [IMAGE-ORGANIZATION.md](IMAGE-ORGANIZATION.md).
 
 The December 2026 photo pass visually reviewed 112 representative job photos from the 596-file `public/assets/Photos` collection. The 23 selected photographs were resized without upscaling, encoded as WebP, stripped of EXIF metadata, and given descriptive filenames. Original files are unchanged. Source blob hashes identify the exact originals without repeating customer names in new public-facing filenames or captions. Service-area imagery is representative only; the photos do not establish project locations. The gallery does not infer before-and-after pairings or undocumented treatment applications.
 

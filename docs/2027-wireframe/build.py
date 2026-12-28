@@ -1,5 +1,5 @@
 """Generate the offline-friendly review pages from shared templates. Not a production deploy."""
-import base64, io, json, os, re, sys
+import base64, hashlib, io, json, os, re, sys
 from pathlib import Path
 from html import escape, unescape
 
@@ -8,6 +8,34 @@ if not (ROOT/'assets/site.css').exists():
     ROOT = ROOT.parents[1] / 'outputs/edwards-2027'
 ASSETS = ROOT / 'assets'
 ASSETS.mkdir(parents=True, exist_ok=True)
+IMAGE_MANIFEST = json.loads((ROOT/'image-manifest.json').read_text(encoding='utf-8'))
+ART_PATHS = {
+    'edwards-mark': 'assets/images/brand/edwards-mark.webp',
+    'edwards-logo': 'assets/images/brand/edwards-logo.webp',
+    'award-image': 'assets/images/credentials/lynchburg-living-best-of-2027.webp',
+}
+# The source-slot names are template identifiers only. The manifest owns the
+# final, organized files; neither of the original photo folders is needed.
+PHOTO_ASSIGNMENTS=IMAGE_MANIFEST['pages']
+def validate_image_manifest():
+    entries=[entry for page_entries in PHOTO_ASSIGNMENTS.values() for entry in page_entries]
+    for key in ('asset','asset_sha','source_sha'):
+        values=[entry[key] for entry in entries]
+        if len(values)!=len(set(values)):
+            raise ValueError(f'Duplicate editorial photo {key} in image-manifest.json')
+    for entry in entries:
+        relative=entry['asset']
+        if not relative.startswith('assets/images/') or '..' in Path(relative).parts:
+            raise ValueError(f'Image must be inside assets/images: {relative}')
+        file=ROOT/relative
+        if not file.is_file():
+            raise FileNotFoundError(f'Missing organized website photo: {relative}')
+        data=file.read_bytes()
+        sha=hashlib.sha1(('blob '+str(len(data))+'\0').encode()+data).hexdigest()
+        if sha!=entry['asset_sha']:
+            raise ValueError(f'Image asset hash differs from manifest: {relative}')
+validate_image_manifest()
+
 if len(sys.argv)>1:
     from PIL import Image
     ref = Path(sys.argv[1]).expanduser().read_text()
@@ -15,11 +43,13 @@ if len(sys.argv)>1:
         encoded = re.search('--'+key+r':url\("data:image/[^;]+;base64,([^"]+)',ref)[1]
         im = Image.open(io.BytesIO(base64.b64decode(encoded)))
         im.thumbnail((size,size))
-        im.save(ASSETS/(key+'.webp'), 'WEBP', quality=88)
+        target=ROOT/ART_PATHS[key]
+        target.parent.mkdir(parents=True,exist_ok=True)
+        im.save(target, 'WEBP', quality=88)
 
 def art(key, alt, lazy=True):
     w,h={'edwards-mark':(119,120),'edwards-logo':(400,225),'award-image':(200,200)}[key]
-    return f'<img class="{key}" src="@assets/{key}.webp" width="{w}" height="{h}" alt="{alt}"'+(' loading="lazy"' if lazy else '')+'>'
+    return f'<img class="{key}" src="@{ART_PATHS[key]}" width="{w}" height="{h}" alt="{alt}"'+(' loading="lazy"' if lazy else '')+'>'
 
 def link(path, label, cls=''):
     return f'<a class="{cls}" href="@{path}">{label}</a>'
@@ -206,30 +236,30 @@ def photo(key,alt,eager=False):
     if key in CURATED_PHOTOS:
         filename,width,height,_ = CURATED_PHOTOS[key]
         loading=' fetchpriority="high"' if eager else ' loading="lazy"'
-        return '<figure class="photo"><img src="@assets/photos/'+filename+'" width="'+str(width)+'" height="'+str(height)+'" alt="'+escape(alt,quote=True)+'"'+loading+'></figure>'
+        return '<figure class="photo"><img src="@photo/'+filename+'" width="'+str(width)+'" height="'+str(height)+'" alt="'+escape(alt,quote=True)+'"'+loading+'></figure>'
     if key=='crew-home':
-        return '<figure class="photo"><img src="@assets/photos/crew-home-highres.jpg" width="800" height="1200" alt="'+escape(alt,quote=True)+'" style="object-position:center 22%" fetchpriority="high"></figure>'
+        return '<figure class="photo"><img src="@photo/crew-home-highres.jpg" width="800" height="1200" alt="'+escape(alt,quote=True)+'" style="object-position:center 22%" fetchpriority="high"></figure>'
     if key in ('crew-planting','crew-landscaping','crew-pavers-full'):
         dimensions={'crew-planting':(800,1200),'crew-landscaping':(800,1200),'crew-pavers-full':(1440,805)}
         width,height=dimensions[key]
         position=' style="object-position:center 58%"' if key!='crew-pavers-full' else ''
         loading=' fetchpriority="high"' if eager else ' loading="lazy"'
-        return '<figure class="photo"><img src="@assets/photos/'+key+'.jpg" width="'+str(width)+'" height="'+str(height)+'" alt="'+escape(alt,quote=True)+'"'+position+loading+'></figure>'
+        return '<figure class="photo"><img src="@photo/'+key+'.jpg" width="'+str(width)+'" height="'+str(height)+'" alt="'+escape(alt,quote=True)+'"'+position+loading+'></figure>'
     if key=='shrub-hero':
-        return '<figure class="photo"><img src="@assets/photos/shrub-hero-fixed.jpg" width="900" height="1200" alt="'+escape(alt,quote=True)+'" fetchpriority="high"></figure>'
+        return '<figure class="photo"><img src="@photo/shrub-hero-fixed.jpg" width="900" height="1200" alt="'+escape(alt,quote=True)+'" fetchpriority="high"></figure>'
     if key=='lawn-hero':
-        return '<figure class="photo"><img src="@assets/photos/lawn-hero.jpg" width="1200" height="900" alt="'+escape(alt,quote=True)+'" fetchpriority="high"></figure>'
+        return '<figure class="photo"><img src="@photo/lawn-hero.jpg" width="1200" height="900" alt="'+escape(alt,quote=True)+'" fetchpriority="high"></figure>'
     if key=='hardscape-patio':
-        return '<figure class="photo"><img src="@assets/photos/hardscape-patio.jpg" width="1360" height="1440" alt="'+escape(alt,quote=True)+'" fetchpriority="high"></figure>'
+        return '<figure class="photo"><img src="@photo/hardscape-patio.jpg" width="1360" height="1440" alt="'+escape(alt,quote=True)+'" fetchpriority="high"></figure>'
     if key=='hardscape-banner-highres':
-        return '<figure class="photo"><img src="@assets/photos/hardscape-banner-highres.jpg" width="1600" height="1364" alt="'+escape(alt,quote=True)+'" fetchpriority="high"></figure>'
+        return '<figure class="photo"><img src="@photo/hardscape-banner-highres.jpg" width="1600" height="1364" alt="'+escape(alt,quote=True)+'" fetchpriority="high"></figure>'
     if key=='drainage-banner-generated':
-        return '<figure class="photo"><img src="@assets/photos/drainage-banner-generated.jpg" width="1600" height="900" alt="'+escape(alt,quote=True)+'" fetchpriority="high"></figure>'
+        return '<figure class="photo"><img src="@photo/drainage-banner-generated.jpg" width="1600" height="900" alt="'+escape(alt,quote=True)+'" fetchpriority="high"></figure>'
     if key=='owner':
-        return '<figure class="photo owner-photo"><img src="@assets/photos/will-headshot-updated.jpg" width="776" height="858" alt="'+escape(alt,quote=True)+'" loading="lazy"></figure>'
+        return '<figure class="photo owner-photo"><img src="@photo/will-headshot-updated.jpg" width="776" height="858" alt="'+escape(alt,quote=True)+'" loading="lazy"></figure>'
     if key=='team-group':
-        return '<figure class="photo"><img src="@assets/photos/edwards-team.jpg" width="1440" height="960" alt="'+escape(alt,quote=True)+'" loading="lazy"></figure>'
-    return '<figure class="photo"><img src="@assets/photos/'+key+'.webp" width="1200" height="800" alt="'+escape(alt,quote=True)+'"'+(' fetchpriority="high"' if eager else ' loading="lazy"')+'></figure>'
+        return '<figure class="photo"><img src="@photo/edwards-team.jpg" width="1440" height="960" alt="'+escape(alt,quote=True)+'" loading="lazy"></figure>'
+    return '<figure class="photo"><img src="@photo/'+key+'.webp" width="1200" height="800" alt="'+escape(alt,quote=True)+'"'+(' fetchpriority="high"' if eager else ' loading="lazy"')+'></figure>'
 def plate(label):
     if label in images:
         key,alt=images[label]
@@ -453,7 +483,7 @@ def header(current):
 def footer(current):
     instagram='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>'
     facebook='<svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.2v2.2H7.7V13h2.7v8h3.1z"/></svg>'
-    return '<footer><div class="wrap foot"><div>'+art('edwards-logo','Edwards Landscape Group, Inc.')+para(draft('Lawn and landscape care for Central Virginia.'))+para('Lynchburg, Virginia<br>'+tel('(434) 942-2455')+'<br><a href="mailto:Will@edwardscapes.com">Will@edwardscapes.com</a>')+'<div class="social"><a href="https://www.instagram.com/edwardslandscapegroup/" aria-label="Instagram">'+instagram+'</a><a href="https://www.facebook.com/profile.php?id=61571902403468" aria-label="Facebook">'+facebook+'</a></div></div><div>'+eye('Explore')+'<nav aria-label="Footer">'+navlinks([nav[0],nav[1],nav[3],nav[4],('contact','Contact'),('privacy','Privacy policy')],current)+'</nav>'+eye('Accreditation')+'<a class="seal" href="https://www.bbb.org/us/va/lynchburg/profile/lawn-care/edwards-landscape-group-inc-0613-90039688/#sealclick"><img src="@assets/bbb.png" width="200" height="65" loading="lazy" alt="Edwards Landscape Group BBB business profile"></a>'+para('Hours: Monday–Saturday, 8 am–5 pm')+para('Licensed • Insured • Locally-owned')+'</div></div><div class="wrap"><p class="footer-credit">Website by ProFront Web Design</p></div></footer>'
+    return '<footer><div class="wrap foot"><div>'+art('edwards-logo','Edwards Landscape Group, Inc.')+para(draft('Lawn and landscape care for Central Virginia.'))+para('Lynchburg, Virginia<br>'+tel('(434) 942-2455')+'<br><a href="mailto:Will@edwardscapes.com">Will@edwardscapes.com</a>')+'<div class="social"><a href="https://www.instagram.com/edwardslandscapegroup/" aria-label="Instagram">'+instagram+'</a><a href="https://www.facebook.com/profile.php?id=61571902403468" aria-label="Facebook">'+facebook+'</a></div></div><div>'+eye('Explore')+'<nav aria-label="Footer">'+navlinks([nav[0],nav[1],nav[3],nav[4],('contact','Contact'),('privacy','Privacy policy')],current)+'</nav>'+eye('Accreditation')+'<a class="seal" href="https://www.bbb.org/us/va/lynchburg/profile/lawn-care/edwards-landscape-group-inc-0613-90039688/#sealclick"><img src="@assets/images/credentials/bbb-accreditation.png" width="200" height="65" loading="lazy" alt="Edwards Landscape Group BBB business profile"></a>'+para('Hours: Monday–Saturday, 8 am–5 pm')+para('Licensed • Insured • Locally-owned')+'</div></div><div class="wrap"><p class="footer-credit">Website by ProFront Web Design</p></div></footer>'
 SITE_URL = 'https://edwardscapes.com/'
 BUSINESS_ID = SITE_URL+'#business'
 WEBSITE_ID = SITE_URL+'#website'
@@ -477,7 +507,7 @@ def article_byline(path):
 
 def founder_profile(path):
     credit=ARTICLE_CREDIT_LABELS.get(ARTICLE_CREDITS.get(path),'About the founder')
-    return '<aside class="founder-profile" aria-labelledby="founder-profile-title"><img src="@assets/photos/will-headshot-updated.jpg" width="776" height="858" alt="William Edwards, owner" loading="lazy"><div>'+eye(credit)+'<h2 id="founder-profile-title">Will Edwards</h2><p class="founder-role">Founder &amp; Owner, Edwards Landscape Group</p>'+para("Will is a Lynchburg business owner who has grown Edwards Landscape Group into a local team providing lawn care, landscape maintenance, planting and hardscaping in Central Virginia.")+link('about#william-edwards','Learn more about Will →')+'</div></aside>'
+    return '<aside class="founder-profile" aria-labelledby="founder-profile-title"><div>'+eye(credit)+'<h2 id="founder-profile-title">Will Edwards</h2><p class="founder-role">Founder &amp; Owner, Edwards Landscape Group</p>'+para("Will is a Lynchburg business owner who has grown Edwards Landscape Group into a local team providing lawn care, landscape maintenance, planting and hardscaping in Central Virginia.")+link('about#william-edwards','Learn more about Will →')+'</div></aside>'
 
 RLD_DEQ_URL = 'https://www.deq.virginia.gov/news-info/shortcuts/training-certification/responsible-land-disturber'
 def rld_details():
@@ -503,7 +533,7 @@ def structured_data(path, title, body):
         '@type':'LocalBusiness','@id':BUSINESS_ID,
         'name':'Edwards Landscape Group','url':SITE_URL,
         'telephone':'+14349422455','email':'Will@edwardscapes.com',
-        'logo':SITE_URL+'assets/edwards-logo.webp',
+        'logo':SITE_URL+'assets/images/brand/edwards-logo.webp',
         'address':{'@type':'PostalAddress','addressLocality':'Lynchburg','addressRegion':'VA','addressCountry':'US'},
         'openingHoursSpecification':{'@type':'OpeningHoursSpecification',
             'dayOfWeek':['https://schema.org/'+day for day in ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']],
@@ -531,7 +561,7 @@ def structured_data(path, title, body):
         attrs=dict(re.findall(r'([\w-]+)="([^"]*)"',tag))
         src=attrs.get('src','')
         caption=plain(attrs.get('alt',''))
-        if not src.startswith('@assets/photos/') or 'ai-generated' in caption.lower() or src in seen:
+        if not src.startswith('@assets/images/') or src.startswith(('@assets/images/brand/','@assets/images/credentials/')) or 'ai-generated' in caption.lower() or src in seen:
             continue
         seen.add(src)
         image_url=SITE_URL+src[1:]
@@ -551,7 +581,7 @@ def structured_data(path, title, body):
         owner_id=url+'#william-edwards'
         owner={'@type':'Person','@id':owner_id,'url':owner_id,'name':'William Edwards',
                'alternateName':'Will Edwards','jobTitle':'Founder and owner','worksFor':ref_node(BUSINESS_ID)}
-        portrait_id=SITE_URL+'assets/photos/will-headshot-updated.jpg#image'
+        portrait_id=SITE_URL+'assets/images/about/will-edwards-founder-portrait.webp#image'
         if any(img['@id']==portrait_id for img in image_nodes):
             owner['image']=ref_node(portrait_id)
         owner['hasCredential']=rld_credential()
@@ -605,7 +635,7 @@ def structured_data(path, title, body):
         if image_nodes:
             node['image']=primary
         owner_id=canonical_url('about')+'#william-edwards'
-        portrait_url=SITE_URL+'assets/photos/will-headshot-updated.jpg'
+        portrait_url=SITE_URL+'assets/images/about/will-edwards-founder-portrait.webp'
         portrait_id=portrait_url+'#image'
         graph.append({'@type':'ImageObject','@id':portrait_id,'url':portrait_url,'contentUrl':portrait_url,
                       'caption':'William Edwards, owner','width':{'@type':'QuantitativeValue','value':776,'unitText':'px'},
@@ -849,12 +879,39 @@ def intent_links(key):
     pairs=RELATED_INTENT.get(key,[])
     return para('Explore also: '+' · '.join(link(path,label) for path,label in pairs)) if pairs else ''
 
+def resolve_photo_slots(path,body):
+    """Resolve each rendered photo to its unique page-specific website asset."""
+    entries=PHOTO_ASSIGNMENTS.get(path,[])
+    slots={}
+    for entry in entries:
+        slots.setdefault(entry['slot'],[]).append(entry)
+    def resolve(match):
+        tag,slot=match.group(0),match.group(1)
+        options=slots.get(slot,[])
+        if not options:
+            raise ValueError(f'Unassigned photo slot {slot!r} on {path or "home"}')
+        entry=options.pop(0)
+        def attr(name,value):
+            nonlocal tag
+            tag=re.sub(r'(?<![\w-])'+name+r'="[^"]*"',lambda _:name+'="'+escape(str(value),quote=True)+'"',tag,count=1)
+        attr('src','@'+entry['asset'])
+        attr('width',entry['width'])
+        attr('height',entry['height'])
+        attr('alt',entry['alt'])
+        if entry.get('replaced'):
+            tag=re.sub(r' style="object-position:[^"]*"','',tag)
+        return tag
+    body=re.sub(r'<img\b[^>]*?src="@photo/([^"]+)"[^>]*>',resolve,body)
+    if any(slots.values()):
+        raise ValueError(f'Unused photo assignments on {path or "home"}: {list(k for k,v in slots.items() if v)}')
+    return body
 def page(path,body):
+    body=resolve_photo_slots(path,body)
     title,desc=SEO_METADATA[path]
     # Keep the full brand by default; use the short form for longer keyword-rich titles.
     title_brand='Edwards' if path.startswith('services/') else 'Edwards Landscape' if path=='our-work/terraced-retaining-walls' else 'Edwards Landscape Group'
     canonical=canonical_url(path)
-    extra_style='<link rel="stylesheet" href="@assets/founder-profile.css">' if path.startswith('resources/') else ''
+    extra_style='<link rel="stylesheet" href="@assets/founder-profile.css?v=20">' if path.startswith('resources/') else ''
     dest=ROOT/path/'index.html'
     dest.parent.mkdir(parents=True,exist_ok=True)
     def local(m):
@@ -865,8 +922,8 @@ def page(path,body):
             target=ROOT/slug/'index.html'
             fragment=('#'+fragment) if fragment else ''
         return m[1]+'="'+Path(os.path.relpath(target,dest.parent)).as_posix()+fragment+'"'
-    html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>'+escape(title+' | '+title_brand)+'</title><meta name="description" content="'+escape(desc,quote=True)+'"><link rel="canonical" href="'+escape(canonical,quote=True)+'">'+structured_data(path,title,body)+'<link rel="icon" href="@assets/edwards-mark.webp"><link rel="stylesheet" href="@assets/site.css">'+extra_style+'<script defer src="@assets/site.js"></script></head><body>'+header(path)+'<main id="main" tabindex="-1">'+body+'</main>'+footer(path)+'</body></html>'
-    css_version='19' if path=='our-work' else '18' if path in ('','about') else '17' if path=='services' or path.startswith('services/') else '15' if path=='service-areas' or path.startswith('service-areas/') else '16' if path=='contact' else '12'
+    html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>'+escape(title+' | '+title_brand)+'</title><meta name="description" content="'+escape(desc,quote=True)+'"><link rel="canonical" href="'+escape(canonical,quote=True)+'">'+structured_data(path,title,body)+'<link rel="icon" href="@assets/images/brand/edwards-mark.webp"><link rel="stylesheet" href="@assets/site.css">'+extra_style+'<script defer src="@assets/site.js"></script></head><body>'+header(path)+'<main id="main" tabindex="-1">'+body+'</main>'+footer(path)+'</body></html>'
+    css_version='20'
     dest.write_text(re.sub(r'(href|src)="@([^"]*)"',local,html).replace('assets/site.css"','assets/site.css?v='+css_version+'"'))
 
 # Each entry supplies its own scope, benefit, process, FAQ, and related service.
@@ -938,22 +995,22 @@ def homepage_work_photos():
     return grid([curated_photo('striped-lawn-open-landscape'),curated_photo('terraced-planted-patio')],'two')
 def hardscape_projects():
     photos=[('hardscape-walkway-highres.jpg',900,1200,'Paver walkway leading to a home'),('hardscape-patio-highres.jpg',900,1200,'Paver patio with outdoor seating'),('hardscape-retaining-highres.jpg',1200,800,'Tiered retaining walls in a wooded landscape')]
-    return '<div class="project-gallery">'+''.join('<figure><img src="@assets/photos/'+file+'" width="'+str(width)+'" height="'+str(height)+'" alt="'+alt+'" loading="lazy"></figure>' for file,width,height,alt in photos)+'</div>'
+    return '<div class="project-gallery">'+''.join('<figure><img src="@photo/'+file+'" width="'+str(width)+'" height="'+str(height)+'" alt="'+alt+'" loading="lazy"></figure>' for file,width,height,alt in photos)+'</div>'
 def mulching_projects():
     photos=[('mulch-front-aerial.jpg',1600,1200,'Aerial view of mulched beds and shrubs in front of a home'),('mulch-walkway-highres.jpg',900,1200,'Freshly mulched beds beside a curved walkway'),('mulch-aerial-highres.jpg',1600,1200,'Aerial view of a house with mulched landscape beds')]
-    return '<div class="project-gallery">'+''.join('<figure><img src="@assets/photos/'+file+'" width="'+str(width)+'" height="'+str(height)+'" alt="'+alt+'" loading="lazy"></figure>' for file,width,height,alt in photos)+'</div>'
+    return '<div class="project-gallery">'+''.join('<figure><img src="@photo/'+file+'" width="'+str(width)+'" height="'+str(height)+'" alt="'+alt+'" loading="lazy"></figure>' for file,width,height,alt in photos)+'</div>'
 def mowing_projects():
     photos=[('lawn-front.jpg','Aerial view of a striped lawn beside a home'),('lawn-brick.jpg','Mowed lawn and planting beds outside a brick home'),('lawn-pond.jpg','Striped lawn beside a pond')]
-    return '<div class="project-gallery">'+''.join('<figure><img src="@assets/photos/'+file+'" width="1200" height="900" alt="'+alt+'" loading="lazy"></figure>' for file,alt in photos)+'</div>'
+    return '<div class="project-gallery">'+''.join('<figure><img src="@photo/'+file+'" width="1200" height="900" alt="'+alt+'" loading="lazy"></figure>' for file,alt in photos)+'</div>'
 def shrub_projects():
     photos=[('shrub-front.jpg',1200,900,'Aerial view of shaped shrubs and mulched beds'),('shrub-install-fixed.jpg',900,1200,'Shrubs arranged in a mulched planting bed'),('shrub-garden-fixed.jpg',900,1200,'Evergreen shrubs in a mulched landscape bed')]
-    return '<div class="project-gallery">'+''.join('<figure><img src="@assets/photos/'+file+'" width="'+str(width)+'" height="'+str(height)+'" alt="'+alt+'" loading="lazy"></figure>' for file,width,height,alt in photos)+'</div>'
+    return '<div class="project-gallery">'+''.join('<figure><img src="@photo/'+file+'" width="'+str(width)+'" height="'+str(height)+'" alt="'+alt+'" loading="lazy"></figure>' for file,width,height,alt in photos)+'</div>'
 def landscaping_projects():
     photos=[('landscape-excavator.jpg','Crew member operating an excavator on a landscape project'),('landscape-bed-work.jpg','Crew working in a landscape bed beside a building'),('landscape-crew-work.jpg','Crew working on an outdoor project near water')]
-    return '<div class="project-gallery">'+''.join('<figure><img src="@assets/photos/'+file+'" width="800" height="1200" alt="'+alt+'" loading="lazy"></figure>' for file,alt in photos)+'</div>'
+    return '<div class="project-gallery">'+''.join('<figure><img src="@photo/'+file+'" width="800" height="1200" alt="'+alt+'" loading="lazy"></figure>' for file,alt in photos)+'</div>'
 def drainage_projects():
     photos=[('drainage-downspout.jpg',900,1200,'Downspout connected to drainage pipe in an open trench'),('drainage-trench.jpg',900,1200,'Drainage pipes laid in trenches beside a house'),('landscaping.webp',1200,800,'Aerial view of an excavator and drainage trenches beside a house')]
-    return '<div class="project-gallery">'+''.join('<figure><img src="@assets/photos/'+file+'" width="'+str(width)+'" height="'+str(height)+'" alt="'+alt+'" loading="lazy"></figure>' for file,width,height,alt in photos)+'</div>'
+    return '<div class="project-gallery">'+''.join('<figure><img src="@photo/'+file+'" width="'+str(width)+'" height="'+str(height)+'" alt="'+alt+'" loading="lazy"></figure>' for file,width,height,alt in photos)+'</div>'
 def service_example_gallery(key):
     existing = {
         'hardscaping': (hardscape_projects, ['paver-installation-detail','retaining-wall-construction','paver-project-aerial-in-progress']),
@@ -1003,7 +1060,7 @@ for k,name,intro,scope,benefit,process,q,a,related in services:
     name=escape(name)
     page('services/'+k,
         hero('Service guide',SERVICE_HEADINGS[k],service_intro(intro),name+' image',actions(action('contact','Request a Quote'),tel()),crumbs([link('','Home'),link('services','Services'),name])).replace('<section class="hero">','<section class="hero service-hero">',1)+
-        (sec('<div class="certification"><img src="@assets/nds-certified-badge.png" width="384" height="368" alt="NDS Professional Drainage Certified Contractor badge" loading="lazy"><div>'+eye('Professional certification')+heading('NDS Professional Drainage Contractor')+para('Edwards Landscape Group has earned the NDS Professional Drainage Contractor certification.')+'</div></div>') +sec(heading('Responsible Land Disturber (RLD)')+rld_details(),'soft','rld-certification') if k=='drainage' else '')+
+        (sec('<div class="certification"><img src="@assets/images/credentials/nds-drainage-certification.png" width="384" height="368" alt="NDS Professional Drainage Certified Contractor badge" loading="lazy"><div>'+eye('Professional certification')+heading('NDS Professional Drainage Contractor')+para('Edwards Landscape Group has earned the NDS Professional Drainage Contractor certification.')+'</div></div>') +sec(heading('Responsible Land Disturber (RLD)')+rld_details(),'soft','rld-certification') if k=='drainage' else '')+
         sec(eye('Service details')+heading('What’s included')+grid([card('01','Scope',draft(scope)),card('02','Benefit',draft(benefit)),card('03','Process',draft(process))]))+
         sec(eye('Our work')+heading(service_example_heading(k))+service_example_note(k)+service_example_gallery(k)+link('our-work','Explore Our Work →'),'soft')+
         sec(eye('Good to know')+heading('Common questions')+''.join('<details class="faq"><summary>'+escape(question)+'</summary>'+para(escape(answer))+'</details>' for question,answer in [(q,a)]+extra_faqs[k]))+
@@ -1012,13 +1069,13 @@ for k,name,intro,scope,benefit,process,q,a,related in services:
 def filters(names):
     return '<div class="filters" role="group" aria-label="Filter by topic" hidden>'+''.join(f'<button type="button" aria-pressed="{str(x=="All").lower()}" data-filter="{x}">{x}</button>' for x in ['All']+names)+'</div>'
 def patio_project():
-    photos=[('patio-highres-1.jpg',1600,900,'Paver patio framed by retaining walls'),('patio-highres-2.jpg',1067,1600,'Patio and retaining wall beneath string lights'),('patio-highres-3.jpg',1067,1600,'Overhead view of the paver patio'),('patio-highres-4.jpg',1067,1600,'Patio viewed from the surrounding landscape'),('patio-highres-5.jpg',1067,1600,'Entrance to the finished paver patio')]
-    return '<div class="project-gallery">'+''.join('<figure><img src="@assets/photos/'+file+'" width="'+str(width)+'" height="'+str(height)+'" alt="'+alt+'" loading="lazy"></figure>' for file,width,height,alt in photos)+'</div>'
+    photos=[('patio-highres-4.jpg',1067,1600,'Patio viewed from the surrounding landscape'),('patio-highres-5.jpg',1067,1600,'Entrance to the finished paver patio')]
+    return '<div class="project-gallery">'+''.join('<figure><img src="@photo/'+file+'" width="'+str(width)+'" height="'+str(height)+'" alt="'+alt+'" loading="lazy"></figure>' for file,width,height,alt in photos)+'</div>'
 def terraced_wall_project():
-    photos=[('terraced-wall-project-1.jpg',1400,933,'Tiered retaining walls on a wooded hillside'),('terraced-wall-project-2.jpg',933,1400,'Terraced stone beds with shrubs'),('terraced-wall-project-3.jpg',933,1400,'Shrubs in a decorative stone bed'),('terraced-wall-project-4.jpg',933,1400,'Close view of a retaining wall and stone plantings')]
-    return '<div class="project-gallery">'+''.join('<figure><img src="@assets/photos/'+file+'" width="'+str(width)+'" height="'+str(height)+'" alt="'+alt+'" loading="lazy"></figure>' for file,width,height,alt in photos)+'</div>'
+    photos=[('terraced-wall-project-4.jpg',933,1400,'Close view of a retaining wall and stone plantings')]
+    return '<div class="project-gallery">'+''.join('<figure><img src="@photo/'+file+'" width="'+str(width)+'" height="'+str(height)+'" alt="'+alt+'" loading="lazy"></figure>' for file,width,height,alt in photos)+'</div>'
 def project_cover(filename,width,height,alt):
-    return '<figure class="photo"><img src="@assets/photos/'+filename+'" width="'+str(width)+'" height="'+str(height)+'" alt="'+escape(alt,quote=True)+'" loading="lazy"></figure>'
+    return '<figure class="photo"><img src="@photo/'+filename+'" width="'+str(width)+'" height="'+str(height)+'" alt="'+escape(alt,quote=True)+'" loading="lazy"></figure>'
 projects=[
     ('our-work/paver-patio','Paver patio &amp; retaining walls','A paver patio framed by retaining walls and string lights.','patio-highres-1.jpg',1600,900,'Paver patio framed by retaining walls',patio_project),
     ('our-work/terraced-retaining-walls','Terraced retaining walls &amp; plantings','Retaining walls and stone planting beds on a wooded slope.','terraced-wall-project-1.jpg',1400,933,'Tiered retaining walls on a wooded hillside',terraced_wall_project),
@@ -1108,7 +1165,7 @@ for slug,location in AREA_PAGES.items():
         sec(heading(escape(location['cta_title']))+para(escape(location['cta_body']))+actions(action('contact','Request a Quote'),tel()),'quote'))
 page('about',
     hero('About Edwards Landscape Group',draft('Local people. Thoughtful landscape care.'),draft("A Lynchburg-grown landscape company led by founder Will Edwards and the team behind the work."),'Owner portrait').replace('<section class="hero">','<section class="hero compact-hero">',1)+
-    sec('<div class="split"><div>'+eye('Founder &amp; owner')+heading('Meet Will Edwards')+para(draft("Will Edwards is a young business owner from Lynchburg, Virginia, and the founder of Edwards Landscape Group. Over the years, he has grown Edwards Landscape Group into a local team that helps homeowners with everything from routine lawn care and landscape maintenance to planting and hardscaping projects."))+para(draft("Will's approach is simple: show up prepared, communicate clearly and pay attention to the details. As the company has grown, he has kept that local, personal approach at the center of the work."))+'</div><figure class="photo owner-photo"><img src="@assets/photos/will-headshot.jpg" width="1000" height="1500" alt="Will Edwards, founder and owner of Edwards Landscape Group" loading="lazy"></figure></div>','','william-edwards')+
+    sec('<div class="split"><div>'+eye('Founder &amp; owner')+heading('Meet Will Edwards')+para(draft("Will Edwards is a young business owner from Lynchburg, Virginia, and the founder of Edwards Landscape Group. Over the years, he has grown Edwards Landscape Group into a local team that helps homeowners with everything from routine lawn care and landscape maintenance to planting and hardscaping projects."))+para(draft("Will's approach is simple: show up prepared, communicate clearly and pay attention to the details. As the company has grown, he has kept that local, personal approach at the center of the work."))+'</div><figure class="photo owner-photo"><img src="@photo/will-headshot.jpg" width="1000" height="1500" alt="Will Edwards, founder and owner of Edwards Landscape Group" loading="lazy"></figure></div>','','william-edwards')+
     sec(heading('Responsible Land Disturber (RLD)')+para('Will Edwards holds a Responsible Land Disturber (RLD) certification issued by the Virginia Department of Environmental Quality.')+para('<a href="'+RLD_DEQ_URL+'">Virginia DEQ certification information ↗</a>'),'soft','rld-certification')+
     sec('<div class="split">'+plate('Team photo')+'<div>'+eye('The people behind the work')+heading('Meet the crew')+para(draft("The Edwards crew brings that approach to the properties it cares for, from regular lawn maintenance to larger landscape projects. Meet the people behind the work and see the finished outdoor spaces they help create."))+link('our-work','See our projects →')+'</div></div>','soft')+
     sec(eye('What to expect')+heading(draft('From first conversation to follow-up.'))+grid([card('01','Quote',draft('Tell us about your property and the work you have in mind. We discuss your goals, timing and service options.')),card('02','Scheduling &amp; work',draft('Once the scope is agreed, we coordinate scheduling and property access so the crew can arrive prepared.')),card('03','Follow-up',draft('After the work, we discuss next steps and any ongoing care your landscape may need.'))]))+
