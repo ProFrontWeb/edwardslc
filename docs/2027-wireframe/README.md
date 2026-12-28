@@ -42,6 +42,19 @@ Reference materials: [Virginia Consumer Data Protection Act scope](https://law.l
 
 Each resource article includes Will Edwards' founder profile, existing headshot and a direct link to his About biography. The profile uses the same Person identifier as the About page. Do not label him as an article author, reviewer or contributor unless that role is confirmed. The per-article `ARTICLE_CREDITS` mapping in `build.py` controls the corresponding visible credit and structured data; leaving a route unassigned shows only the founder profile.
 
+## Quote form spam protection
+
+The wireframe includes a hidden Web3Forms-style `botcheck` honeypot and an explicitly labeled, keyboard-accessible hCaptcha preview checkbox. Local validation rejects a checked honeypot and requires the preview checkbox. This is a layout and interaction demo, not real bot verification; no third-party scripts, CAPTCHA tokens, access keys or submissions are sent from the wireframe.
+
+Before enabling email delivery on the redesigned site:
+
+1. Port the operational Web3Forms integration from `src/pages/contact.astro` (including field names, recipient access key, POST handling, consent and success/error handling). Keep the hidden `name="botcheck"` checkbox unchecked by default.
+2. Replace the entire local CAPTCHA preview with `<div class="h-captcha" data-captcha="true"></div>` inside the form and load `<script src="https://web3forms.com/client/script.js" async defer></script>` once on the contact page. Consider the widget's compact size on narrow screens.
+3. Confirm hCaptcha is enabled and mandatory in the Web3Forms dashboard's spam settings. Reject missing or expired CAPTCHA tokens in the real submit handler, include the valid token with the real submission, and handle Web3Forms verification errors. Remove the preview-only validation and copy rather than treating a checked preview box as verification.
+4. Test a legitimate request, a missing/invalid CAPTCHA, a populated honeypot and the success/error states on staging before launch. Confirm the submission reaches the intended business inbox and that the final privacy notice covers the live CAPTCHA/form providers.
+
+See [Web3Forms hCaptcha setup](https://docs.web3forms.com/getting-started/customizations/spam-protection/hcaptcha).
+
 ## Editing
 
 Edit shared templates and content in `build.py`, styles and interactions in `assets/`, then run `python3 build.py` to regenerate the static pages. No dependencies are required for a normal rebuild. An optional path to the original reference HTML re-extracts its artwork and requires Pillow with WebP support.

@@ -17,14 +17,18 @@ if(form){
   btn.hidden=false;
   function check(input){
     const label=input.labels[0].textContent.replace(' *','');
-    const invalid=!input.value.trim()||!input.validity.valid;
+    const invalid=input.type==='checkbox'?!input.checked:!input.value.trim()||!input.validity.valid;
     input.setAttribute('aria-invalid',String(invalid));
-    document.getElementById(input.id+'-error').textContent=invalid?(input.validity.typeMismatch?'Enter a valid email address.':'Complete this field: '+label+'.'):'';
+    document.getElementById(input.id+'-error').textContent=invalid?(input.id==='captcha-preview'?'Check the CAPTCHA preview box to continue.':input.validity.typeMismatch?'Enter a valid email address.':'Complete this field: '+label+'.'):'';
     return !invalid;
   }
   function review(){
+    if(form.elements.namedItem('botcheck').checked){
+      status.textContent='Unable to check this request. No request was sent.';
+      return;
+    }
     const errors=Array.from(form.querySelectorAll('[required]')).filter(x=>!check(x));
-    status.textContent=errors.length?'Please review '+errors.length+' highlighted field'+(errors.length===1?'':'s')+'.':'All required fields are complete. This is a wireframe; no request was sent.';
+    status.textContent=errors.length?'Please review '+errors.length+' highlighted field'+(errors.length===1?'':'s')+'.':'All required fields and the CAPTCHA preview are complete. This is a wireframe; no request was sent.';
     if(errors.length)errors[0].focus();
   }
   btn.addEventListener('click',review);
