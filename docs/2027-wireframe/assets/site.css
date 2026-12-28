@@ -62,3 +62,32 @@ footer{color:#e4ede0;background:#1c3428;padding-block:2.5rem}.footer-credit{bord
 
 /* Service headings retain the regional coverage phrase without oversized wrapping. */
 .service-hero h1{font-size:clamp(2.15rem,4.6vw,3.7rem)}
+
+/* Keep the homepage and About heroes compact; portrait images must not size the grid row. */
+.compact-hero .hero-copy{padding-block:clamp(1.35rem,3vw,2.5rem)}
+.compact-hero h1{font-size:clamp(2.05rem,4.5vw,3.6rem)}
+.compact-hero .hero-copy>p:last-child{margin-bottom:0}
+.compact-hero .hero-copy .actions{margin-top:1rem}
+.compact-hero>.photo{height:clamp(9rem,35vw,12rem);min-height:0;aspect-ratio:auto}
+.compact-hero>.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.compact-hero>.owner-photo img{object-position:center 19%}
+@media(min-width:48rem){
+    .compact-hero{min-height:clamp(21rem,31vw,25rem)}
+    .compact-hero>.photo{height:auto;min-height:0;align-self:stretch}
+    .compact-hero>.owner-photo img{object-position:center 10%}
+    .compact-hero .hero-copy{padding-block:clamp(1.75rem,3vw,2.5rem)}
+}
+@media(max-width:37.999rem){
+    .compact-hero .hero-copy{padding-block:1rem}
+    .compact-hero h1{font-size:clamp(1.85rem,6vw,2.2rem);margin-bottom:.6rem}
+    .compact-hero .hero-copy .eye{margin-bottom:.4rem}
+    .compact-hero .hero-copy>p:not(.eye){margin-block:.6rem}
+    .compact-hero .hero-copy .actions{margin-top:.75rem;gap:.45rem}
+    .compact-hero .hero-copy .actions>a{padding:.5rem .6rem;font-size:.85rem;white-space:nowrap}
+    .compact-hero>.photo{height:clamp(6.5rem,30vw,10rem)}
+    .compact-hero>.owner-photo{height:clamp(8.5rem,40vw,11rem)}
+}
+@media(max-width:23rem){
+    .compact-hero .hero-copy .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+    .compact-hero .hero-copy .actions>a{font-size:.8rem;padding:.5rem .3rem;text-align:center;white-space:normal}
+}
