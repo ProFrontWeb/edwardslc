@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "note": "All deployed image files live in assets/images. The photo archive is never required for a wireframe build. The per-page slots below select each editorial photo exactly once; repeated shared logos and accreditation artwork are intentionally excluded.",
+  "note": "All deployed image files live in assets/images. The photo archive is never required for a wireframe build. Each original editorial photograph has one canonical asset file. The only editorial reuse is a linked project card showing a photo from that same project’s complete gallery; branding and accreditation artwork are shared.",
   "shared": {
     "assets/edwards-mark.webp": "assets/images/brand/edwards-mark.webp",
     "assets/edwards-logo.webp": "assets/images/brand/edwards-logo.webp",
@@ -101,7 +101,7 @@
       },
       {
         "slot": "patio-highres-1.jpg",
-        "asset": "assets/images/our-work/portfolio/paver-patio-retaining-wall-beneath-string-lights.jpg",
+        "asset": "assets/images/our-work/paver-patio/paver-patio-retaining-wall-beneath-string-lights.jpg",
         "alt": "Paver patio and retaining wall beneath string lights",
         "width": 1067,
         "height": 1600,
@@ -109,11 +109,12 @@
         "source_sha": "750848c8ba1963bd6bf07c82381ca4b3eccb93e1",
         "asset_sha": "750848c8ba1963bd6bf07c82381ca4b3eccb93e1",
         "asset_bytes": 244076,
-        "replaced": true
+        "replaced": true,
+        "project_preview": "our-work/paver-patio"
       },
       {
         "slot": "terraced-wall-project-1.jpg",
-        "asset": "assets/images/our-work/portfolio/terraced-stone-planting-beds-shrubs-wooded-hillside.jpg",
+        "asset": "assets/images/our-work/terraced-retaining-walls/terraced-stone-planting-beds-shrubs-wooded-hillside.jpg",
         "alt": "Terraced stone planting beds with shrubs on a wooded hillside",
         "width": 933,
         "height": 1400,
@@ -121,7 +122,8 @@
         "source_sha": "bbd5dd148871734b7401dced5c2c9be8df880389",
         "asset_sha": "bbd5dd148871734b7401dced5c2c9be8df880389",
         "asset_bytes": 410865,
-        "replaced": true
+        "replaced": true,
+        "project_preview": "our-work/terraced-retaining-walls"
       },
       {
         "slot": "edwards-mowing-crew-sunlit-lawn.webp",
@@ -258,6 +260,30 @@
         "replaced": false
       },
       {
+        "slot": "patio-highres-2.jpg",
+        "asset": "assets/images/our-work/paver-patio/paver-patio-retaining-wall-beneath-string-lights.jpg",
+        "alt": "Paver patio and retaining wall beneath string lights",
+        "width": 1067,
+        "height": 1600,
+        "source": "existing:patio-highres-2.jpg",
+        "source_sha": "750848c8ba1963bd6bf07c82381ca4b3eccb93e1",
+        "asset_sha": "750848c8ba1963bd6bf07c82381ca4b3eccb93e1",
+        "asset_bytes": 244076,
+        "replaced": false
+      },
+      {
+        "slot": "patio-highres-3.jpg",
+        "asset": "assets/images/our-work/paver-patio/overhead-view-paver-patio-framed-by-retaining-walls.jpg",
+        "alt": "Overhead view of the finished paver patio framed by retaining walls",
+        "width": 1067,
+        "height": 1600,
+        "source": "existing:patio-highres-3.jpg",
+        "source_sha": "47d1f74c085c0d28b3b6c836621da551e72eadf7",
+        "asset_sha": "47d1f74c085c0d28b3b6c836621da551e72eadf7",
+        "asset_bytes": 331206,
+        "replaced": false
+      },
+      {
         "slot": "patio-highres-4.jpg",
         "asset": "assets/images/our-work/paver-patio/patio-viewed-from-surrounding-landscape.jpg",
         "alt": "Patio viewed from the surrounding landscape",
@@ -293,6 +319,30 @@
         "source_sha": "aa03925f809b76381342f17cfb8a7646854c47f4",
         "asset_sha": "aa03925f809b76381342f17cfb8a7646854c47f4",
         "asset_bytes": 423067,
+        "replaced": false
+      },
+      {
+        "slot": "terraced-wall-project-2.jpg",
+        "asset": "assets/images/our-work/terraced-retaining-walls/terraced-stone-planting-beds-shrubs-wooded-hillside.jpg",
+        "alt": "Terraced stone planting beds with shrubs on a wooded hillside",
+        "width": 933,
+        "height": 1400,
+        "source": "existing:terraced-wall-project-2.jpg",
+        "source_sha": "bbd5dd148871734b7401dced5c2c9be8df880389",
+        "asset_sha": "bbd5dd148871734b7401dced5c2c9be8df880389",
+        "asset_bytes": 410865,
+        "replaced": false
+      },
+      {
+        "slot": "terraced-wall-project-3.jpg",
+        "asset": "assets/images/our-work/terraced-retaining-walls/close-view-shrubs-terraced-decorative-stone-bed.jpg",
+        "alt": "Close view of shrubs in the terraced decorative stone bed",
+        "width": 933,
+        "height": 1400,
+        "source": "existing:terraced-wall-project-3.jpg",
+        "source_sha": "83be504e8fe235b26f31887dcc24de169827af40",
+        "asset_sha": "83be504e8fe235b26f31887dcc24de169827af40",
+        "asset_bytes": 328029,
         "replaced": false
       },
       {
@@ -861,27 +911,29 @@
       },
       {
         "slot": "patio-highres-1.jpg",
-        "asset": "assets/images/services/overview/overhead-view-featured-paver-patio-framed-by-retaining-walls.jpg",
-        "alt": "Overhead view of the featured paver patio framed by retaining walls",
+        "asset": "assets/images/our-work/paver-patio/overhead-view-paver-patio-framed-by-retaining-walls.jpg",
+        "alt": "Overhead view of the finished paver patio framed by retaining walls",
         "width": 1067,
         "height": 1600,
         "source": "existing:patio-highres-3.jpg",
         "source_sha": "47d1f74c085c0d28b3b6c836621da551e72eadf7",
         "asset_sha": "47d1f74c085c0d28b3b6c836621da551e72eadf7",
         "asset_bytes": 331206,
-        "replaced": true
+        "replaced": true,
+        "project_preview": "our-work/paver-patio"
       },
       {
         "slot": "terraced-wall-project-1.jpg",
-        "asset": "assets/images/services/overview/close-view-shrubs-featured-terraced-decorative-stone-bed.jpg",
-        "alt": "Close view of shrubs in the featured terraced decorative stone bed",
+        "asset": "assets/images/our-work/terraced-retaining-walls/close-view-shrubs-terraced-decorative-stone-bed.jpg",
+        "alt": "Close view of shrubs in the terraced decorative stone bed",
         "width": 933,
         "height": 1400,
         "source": "existing:terraced-wall-project-3.jpg",
         "source_sha": "83be504e8fe235b26f31887dcc24de169827af40",
         "asset_sha": "83be504e8fe235b26f31887dcc24de169827af40",
         "asset_bytes": 328029,
-        "replaced": true
+        "replaced": true,
+        "project_preview": "our-work/terraced-retaining-walls"
       }
     ],
     "services/landscape-design": [
@@ -1280,4 +1332,3 @@
     ]
   }
 }
-

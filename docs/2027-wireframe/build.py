@@ -19,10 +19,31 @@ ART_PATHS = {
 PHOTO_ASSIGNMENTS=IMAGE_MANIFEST['pages']
 def validate_image_manifest():
     entries=[entry for page_entries in PHOTO_ASSIGNMENTS.values() for entry in page_entries]
+    # The only editorial reuse allowed is a project card showing a photo
+    # from its own linked case study. The complete galleries own the files.
+    canonical_by_page={(page,entry['asset']):entry for page,page_entries in PHOTO_ASSIGNMENTS.items()
+                       for entry in page_entries if not entry.get('project_preview')}
+    canonical=[entry for entry in entries if not entry.get('project_preview')]
     for key in ('asset','asset_sha','source_sha'):
-        values=[entry[key] for entry in entries]
+        values=[entry[key] for entry in canonical]
         if len(values)!=len(set(values)):
             raise ValueError(f'Duplicate editorial photo {key} in image-manifest.json')
+    preview_slots={'patio-highres-1.jpg':'our-work/paver-patio',
+                   'terraced-wall-project-1.jpg':'our-work/terraced-retaining-walls'}
+    preview_assets=set()
+    for page,page_entries in PHOTO_ASSIGNMENTS.items():
+        if len({e['asset'] for e in page_entries})!=len(page_entries):
+            raise ValueError(f'Duplicate photo on {page or "home"}')
+        for entry in page_entries:
+            target=entry.get('project_preview')
+            if not target:
+                continue
+            match=canonical_by_page.get((target,entry['asset']))
+            if (page not in ('our-work','services') or preview_slots.get(entry['slot'])!=target
+                    or not match or entry['asset'] in preview_assets
+                    or any(entry[key]!=match[key] for key in ('asset_sha','source_sha','width','height','alt','source','asset_bytes'))):
+                raise ValueError(f'Invalid linked project preview: {page} / {entry["slot"]}')
+            preview_assets.add(entry['asset'])
     for entry in entries:
         relative=entry['asset']
         if not relative.startswith('assets/images/') or '..' in Path(relative).parts:
@@ -934,7 +955,7 @@ def page(path,body):
             fragment=('#'+fragment) if fragment else ''
         return m[1]+'="'+Path(os.path.relpath(target,dest.parent)).as_posix()+fragment+'"'
     html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>'+escape(title+' | '+title_brand)+'</title><meta name="description" content="'+escape(desc,quote=True)+'"><link rel="canonical" href="'+escape(canonical,quote=True)+'">'+structured_data(path,title,body)+'<link rel="icon" href="@assets/images/brand/edwards-mark.webp"><link rel="stylesheet" href="@assets/site.css">'+extra_style+'<script defer src="@assets/site.js"></script></head><body>'+header(path)+'<main id="main" tabindex="-1">'+body+'</main>'+footer(path)+'</body></html>'
-    css_version='21' if path=='about' else '20'
+    css_version='22' if path in ('our-work/paver-patio','our-work/terraced-retaining-walls') else '21' if path=='about' else '20'
     dest.write_text(re.sub(r'(href|src)="@([^"]*)"',local,html).replace('assets/site.css"','assets/site.css?v='+css_version+'"'))
 
 # Each entry supplies its own scope, benefit, process, FAQ, and related service.
@@ -1080,11 +1101,16 @@ for k,name,intro,scope,benefit,process,q,a,related in services:
 def filters(names):
     return '<div class="filters" role="group" aria-label="Filter by topic" hidden>'+''.join(f'<button type="button" aria-pressed="{str(x=="All").lower()}" data-filter="{x}">{x}</button>' for x in ['All']+names)+'</div>'
 def patio_project():
-    photos=[('patio-highres-4.jpg',1067,1600,'Patio viewed from the surrounding landscape'),('patio-highres-5.jpg',1067,1600,'Entrance to the finished paver patio')]
-    return '<div class="project-gallery">'+''.join('<figure><img src="@photo/'+file+'" width="'+str(width)+'" height="'+str(height)+'" alt="'+alt+'" loading="lazy"></figure>' for file,width,height,alt in photos)+'</div>'
+    photos=[('patio-highres-2.jpg',1067,1600,'Paver patio and retaining wall beneath string lights'),
+            ('patio-highres-3.jpg',1067,1600,'Overhead view of the finished paver patio'),
+            ('patio-highres-4.jpg',1067,1600,'Patio viewed from the surrounding landscape'),
+            ('patio-highres-5.jpg',1067,1600,'Entrance to the finished paver patio')]
+    return '<div class="project-gallery case-study-gallery">'+''.join('<figure><img src="@photo/'+file+'" width="'+str(width)+'" height="'+str(height)+'" alt="'+alt+'" loading="lazy"></figure>' for file,width,height,alt in photos)+'</div>'
 def terraced_wall_project():
-    photos=[('terraced-wall-project-4.jpg',933,1400,'Close view of a retaining wall and stone plantings')]
-    return '<div class="project-gallery">'+''.join('<figure><img src="@photo/'+file+'" width="'+str(width)+'" height="'+str(height)+'" alt="'+alt+'" loading="lazy"></figure>' for file,width,height,alt in photos)+'</div>'
+    photos=[('terraced-wall-project-2.jpg',933,1400,'Terraced stone planting beds with shrubs on a wooded hillside'),
+            ('terraced-wall-project-3.jpg',933,1400,'Close view of shrubs in the terraced decorative stone bed'),
+            ('terraced-wall-project-4.jpg',933,1400,'Close view of a retaining wall and stone plantings')]
+    return '<div class="project-gallery case-study-gallery">'+''.join('<figure><img src="@photo/'+file+'" width="'+str(width)+'" height="'+str(height)+'" alt="'+alt+'" loading="lazy"></figure>' for file,width,height,alt in photos)+'</div>'
 def project_cover(filename,width,height,alt):
     return '<figure class="photo"><img src="@photo/'+filename+'" width="'+str(width)+'" height="'+str(height)+'" alt="'+escape(alt,quote=True)+'" loading="lazy"></figure>'
 projects=[

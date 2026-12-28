@@ -63,6 +63,8 @@ All deployed photos and branding artwork are in page-specific subfolders of `ass
 
 ## Verification
 
+Project gallery restoration: restored all five paver patio photos and four three-tier retaining-wall photos in their project detail pages. The four corresponding linked preview cards reuse the same canonical project image files, with no duplicate files or unrelated reuse. Portrait gallery images retain their original aspect ratios.
+
 Image organization pass: regenerated all 31 pages with 101 distinct editorial photographs, each placed once in its own page/service image folder. Checked unique source and website image blob hashes, close visual similarity, actual dimensions, alt text, 1,334 internal file/fragment references and 31 JSON-LD graphs. All 124 browser layout checks (31 pages × four viewport widths) passed with no missing images, horizontal overflow, or clipped project photos. The original raw archive remains untouched; the superseded wireframe photo copies are removed. Shared branding and accreditation graphics remain intentionally reused.
 
 Curated job-photo pass: visually reviewed 112 representative album photos and selected 23 optimized WebP derivatives (5.6 MB total, EXIF removed). Regenerated all 31 pages; exactly 18 generated pages changed, with 47 uses of the new photos. Verified 1,279 relative file and asset references, 31 JSON-LD graphs, all new image dimensions and nonempty photo alt text, and 72 targeted browser checks (18 pages at 320, 390, 768 and 1440 CSS pixels), with no missing images, horizontal overflow or clipped new images. The actual drainage job photo replaces the generated hero illustration. Existing service URLs and locations are unchanged.
