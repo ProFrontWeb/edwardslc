@@ -1082,15 +1082,15 @@
         "replaced": true
       },
       {
-        "slot": "edwards-mowing-hillside-crew.webp",
-        "asset": "assets/images/services/mowing/mower-operator-cutting-striped-lawn-wooded-hills-distance.webp",
-        "alt": "Mower operator cutting a striped lawn with wooded hills in the distance",
-        "width": 826,
-        "height": 1100,
-        "source": "existing:edwards-mowing-hillside-crew.webp",
-        "source_sha": "2f7592b0bc3251734f1c8aeca703d0e640d5de07",
-        "asset_sha": "2f7592b0bc3251734f1c8aeca703d0e640d5de07",
-        "asset_bytes": 129438,
+        "slot": "freshly-mowed-striped-lawn-wooded-edge.webp",
+        "asset": "assets/images/services/mowing/freshly-mowed-striped-lawn-wooded-edge.webp",
+        "alt": "Freshly mowed lawn with defined alternating stripes beside a wooded edge",
+        "width": 1050,
+        "height": 700,
+        "source": "raw:060",
+        "source_sha": "1bcff29694ea4c5e0fb2294dd47ca43dfee7c550",
+        "asset_sha": "4d1a7f571dd3aa37da6ef825aae9889128a26a2c",
+        "asset_bytes": 268164,
         "replaced": false
       },
       {

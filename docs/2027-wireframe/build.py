@@ -105,11 +105,11 @@ CURATED_PHOTOS = {
     1080,
     "Fresh mowing stripes across a wide lawn bordered by mature trees"
   ],
-  "mowing-hillside-crew": [
-    "edwards-mowing-hillside-crew.webp",
-    826,
-    1100,
-    "Mower operator cutting a striped lawn with wooded hills in the distance"
+  "mowing-striped-wooded-lawn": [
+    "freshly-mowed-striped-lawn-wooded-edge.webp",
+    1050,
+    700,
+    "Freshly mowed lawn with defined alternating stripes beside a wooded edge"
   ],
   "mowing-crew-sunlit-lawn": [
     "edwards-mowing-crew-sunlit-lawn.webp",
@@ -1026,7 +1026,7 @@ def service_example_gallery(key):
     existing = {
         'hardscaping': (hardscape_projects, ['paver-installation-detail','retaining-wall-construction','paver-project-aerial-in-progress']),
         'mulching': (mulching_projects, ['mulched-border-walkway','mulched-tree-bed','dormant-season-mulched-beds']),
-        'mowing': (mowing_projects, ['mowing-crew-sunlit-lawn','mowing-hillside-crew','striped-lawn-sidewalk']),
+        'mowing': (mowing_projects, ['mowing-crew-sunlit-lawn','mowing-striped-wooded-lawn','striped-lawn-sidewalk']),
         'tree-shrub-care': (shrub_projects, ['evergreen-shrubs-lawn','shaped-shrubs-driveway','mulched-tree-bed']),
         'landscaping': (landscaping_projects, ['terraced-planted-patio','brick-walkway-stone-beds','paver-walkway-front-planting']),
     }
