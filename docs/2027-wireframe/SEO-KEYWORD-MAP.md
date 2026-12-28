@@ -10,6 +10,7 @@ The audit identified these main overlaps and separated their roles:
 - Our Work is a portfolio, with individual project case studies rather than competing contractor landing pages.
 - Resources is an informational library; the four articles cover early spring startup, preparation for summer heat, early fall recovery, and late-fall readiness before winter dormancy. The late-fall article refers readers to the earlier recovery guide for seeding and renovation timing instead of repeating its plan.
 - Service Areas is the geographic coverage hub; individual community pages focus on address-level availability and property planning. The homepage retains the broad provider intent and individual service pages own the detailed service-specific topics; quote/contact focuses on contacting the business.
+- Each of the eleven service pages retains Lynchburg as the primary market while explicitly covering surrounding Central Virginia. The individual service pages link to all six community pages, and the community pages link to the relevant service information. No service-by-community duplicates are generated.
 - Related-service, project, and seasonal-guide links now lead readers to the page that owns each topic.
 
 ## Primary page intents
@@ -52,12 +53,12 @@ Privacy is an administrative page, not a commercial search target.
 
 ## Maintain the separation
 
-- Keep titles, descriptions, main headings, descriptions in structured data, and internal anchor labels aligned with the page's actual content. The `SEO_METADATA` and `SERVICE_HEADINGS` mappings in `build.py` centralize the page-specific metadata and selected headings.
+- Keep titles, descriptions, main headings, descriptions in structured data, and internal anchor labels aligned with the page's actual content. Use Lynchburg, VA and Central Virginia or surrounding communities naturally on service pages; the area pages provide local context and address-level availability rather than separate copies of each service. The `SEO_METADATA` and `SERVICE_HEADINGS` mappings in `build.py` centralize the page-specific metadata and selected headings.
 - Do not create location/service combinations or new pages targeting the same purpose without a distinct, useful offering or user need. Do not use a canonical tag to collapse legitimately different pages.
 - After launch, inspect Google Search Console query/page pairs and compare impressions, ranking and click patterns for the same query and location. Investigate multiple ranking URLs only if the search intent is the same and performance suggests competition.
 
 ## Verification
 
-Validated all 31 pages for unique titles, descriptions and H1 headings, matching canonical URLs, valid JSON-LD and noindex directives. Checked 1,243 internal file and fragment references. Every page is reachable within two clicks from home; the coverage hub links to all six community pages, which link back to it, to the eleven service pages, quote form and other communities. No production indexing or ranking change was made.
+Validated all 31 pages for unique titles, descriptions and H1 headings, matching canonical URLs, valid JSON-LD and noindex directives. Checked 1,315 internal file and fragment references. All six service-area pages link to the shared service pages, and each service page links back to all six areas without creating service-by-location duplicates. Every page is reachable within two clicks from home; the coverage hub links to all six community pages, which link back to it, to the eleven service pages, quote form and other communities. No production indexing or ranking change was made.
 
 References: [Google Search Central's title-link guidance](https://developers.google.com/search/docs/appearance/title-link), [SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide), and [Virginia Cooperative Extension fall lawn care guidance](https://www.pubs.ext.vt.edu/430/430-520/430-520.html) for the distinction between early fall turf establishment and late-fall preparation.

@@ -59,3 +59,6 @@ footer{color:#e4ede0;background:#1c3428;padding-block:2.5rem}.footer-credit{bord
 
 /* Local-only CAPTCHA layout; the live hCaptcha widget is a launch integration. */
 .captcha-preview{width:100%;max-width:22rem;margin-top:1rem;padding:.75rem 1rem;background:var(--paper);border:1px solid var(--line);border-radius:.15rem}.captcha-preview .check{align-items:center;padding:0;font-weight:650}.captcha-preview p{margin:0;font-size:.85rem}.captcha-preview [aria-invalid=true]{outline:2px solid #9c2822;outline-offset:2px}.captcha-preview .error:not(:empty){margin-top:.35rem}
+
+/* Service headings retain the regional coverage phrase without oversized wrapping. */
+.service-hero h1{font-size:clamp(2.15rem,4.6vw,3.7rem)}

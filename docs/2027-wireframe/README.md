@@ -10,7 +10,7 @@ To reproduce the branch build locally, run `CF_PAGES_BRANCH=codex/2027-responsiv
 
 ## Navigation routes
 
-The main navigation uses `services/`, `our-work/`, `service-areas/`, `about/`, and `resources/`. Project details are nested under `our-work/`; resource articles are nested under `resources/`. Six community coverage pages are nested under `service-areas/` and linked from its hub. Each uses address-confirmation language, distinct property-planning guidance and representative company photography rather than asserting a project location. Links include `index.html` so the preview also works directly from local files.
+The main navigation uses `services/`, `our-work/`, `service-areas/`, `about/`, and `resources/`. Project details are nested under `our-work/`; resource articles are nested under `resources/`. Six community coverage pages are nested under `service-areas/` and linked from its hub. The eleven individual service pages retain Lynchburg and Central Virginia in their titles, headings and descriptions; each service page links directly to all six community coverage pages. No service-by-community duplicates are included. Each uses address-confirmation language, distinct property-planning guidance and representative company photography rather than asserting a project location. Links include `index.html` so the preview also works directly from local files.
 
 ## Canonical URLs
 
@@ -62,6 +62,8 @@ Edit shared templates and content in `build.py`, styles and interactions in `ass
 Photos are optimized copies of existing repository images. Hours and social URLs come from the existing website. The BBB badge links to the supplied business profile. The form checks inputs locally; it neither submits nor stores them. All pages request no indexing. Draft text remains subject to review, including project descriptions, reviews, availability, privacy language and any form integration before launch.
 
 ## Verification
+
+Hybrid service coverage: regenerated all 31 pages and verified 1,315 internal file and fragment references, unique page metadata, canonical URLs and JSON-LD. Validated headings, hero images and all six community links in the Services overview and eleven service pages at 320, 390, 768, 1024 and 1440 CSS pixels (60 targeted layout checks), with no horizontal overflow. All other generated pages are unchanged.
 
 Service-area expansion: regenerated all 31 pages, checked unique metadata and canonical URLs, parsed 31 JSON-LD graphs and verified 1,243 internal file and fragment references. All pages remain within two clicks from home. Tested the hub and all six community pages at 320, 390, 768, 1024 and 1440 CSS pixels (35 browser layout checks), including headings, card containment, image loading and quote links; no horizontal overflow was found. The remaining checks below describe earlier review passes.
 

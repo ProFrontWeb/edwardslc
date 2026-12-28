@@ -285,6 +285,13 @@ def area(dedicated=False):
     title='<h1>Service areas in Central Virginia</h1>' if dedicated else heading('Where we work in Central Virginia')
     more='' if dedicated else link('service-areas','See all service areas →')
     return sec(eye('Service areas')+title+para('Confirm service availability at your address.')+'<ul class="pills">'+''.join('<li>'+x+'</li>' for x in areas)+'</ul>'+more,'','service-areas')
+
+def service_intro(intro):
+    return intro+' Serving Lynchburg, VA and surrounding Central Virginia communities.'
+
+def service_coverage():
+    communities='<ul class="pills area-other-links">'+''.join('<li>'+link('service-areas/'+slug,escape(location['name']))+'</li>' for slug,location in AREA_PAGES.items())+'</ul>'
+    return sec(heading('Serving Lynchburg &amp; Central Virginia')+para('Explore your local community and confirm service availability for your address.')+communities+link('service-areas','See all service areas →'),'','service-areas')
 nav=[('services','Services'),('our-work','Our Work'),('service-areas','Service Areas'),('about','About'),('resources','Resources')]
 def navlinks(items,current):
     return ''.join(link(k,s).replace(' href=', ' aria-current="page" href=') if k==current else link(k,s) for k,s in items)
@@ -422,7 +429,7 @@ def structured_data(path, title, body):
         crumb_name=plain(service[1])
         service_id=url+'#service'
         node={'@type':'Service','@id':service_id,'url':url,'name':crumb_name,'serviceType':crumb_name,
-              'description':plain(service[2]),'provider':ref_node(BUSINESS_ID),
+              'description':plain(service_intro(service[2])),'provider':ref_node(BUSINESS_ID),
               'areaServed':business['areaServed'],'mainEntityOfPage':ref_node(page_id)}
         if image_nodes:
             node['image']=primary
@@ -493,51 +500,51 @@ SEO_METADATA = {
   ],
   "services": [
     "Our Lawn & Landscape Services",
-    "Explore Edwards' lawn care, landscape maintenance, design, installation, hardscaping and drainage services to find the right fit for your property."
+    "Explore lawn care, landscape maintenance, design, hardscaping and drainage in Lynchburg, VA and surrounding Central Virginia communities."
   ],
   "services/mowing": [
-    "Lawn Mowing in Lynchburg, VA",
-    "Discuss regular lawn mowing, cutting height, edging and property access to arrange a mowing routine that suits your grass and season."
+    "Lawn Mowing in Lynchburg & Central VA",
+    "Plan regular mowing in Lynchburg, VA and surrounding Central Virginia. Discuss cutting height, edging, property access and seasonal scheduling."
   ],
   "services/aeration-seeding": [
-    "Lynchburg Aeration & Overseeding",
-    "Discuss core aeration, seed selection, thin turf, compacted soil and aftercare for your lawn with Edwards Landscape Group."
+    "Aeration & Overseeding in Lynchburg & Central VA",
+    "Plan core aeration and overseeding in Lynchburg, VA and Central Virginia. Discuss thin turf, compacted soil, seed selection and aftercare."
   ],
   "services/fertilization-weed-control": [
-    "Lynchburg Fertilization & Weed Control",
-    "Ask about lawn fertilization, soil conditions, weed identification and treatment timing for established turf or recently seeded areas."
+    "Fertilization & Weed Control in Lynchburg & Central VA",
+    "Discuss lawn fertilization, weed control, soil conditions and treatment timing for properties in Lynchburg, VA and surrounding Central Virginia."
   ],
   "services/mulching": [
-    "Lynchburg Mulch Installation",
-    "Refresh landscape beds with the right mulch material, depth and edge preparation. Discuss your planting beds with Edwards Landscape Group."
+    "Mulch Installation in Lynchburg & Central VA",
+    "Refresh garden and landscape beds across Lynchburg, VA and Central Virginia. Discuss mulch materials, depth and edge preparation with Edwards."
   ],
   "services/bed-maintenance": [
-    "Lynchburg Garden Bed Maintenance",
-    "Discuss weeding, bed edging, plant care priorities and routine tidying for established garden and landscape beds."
+    "Garden Bed Maintenance in Lynchburg & Central VA",
+    "Discuss weeding, bed edging, plant care and routine upkeep for established garden beds in Lynchburg, VA and surrounding Central Virginia."
   ],
   "services/tree-shrub-care": [
-    "Tree & Shrub Care in Lynchburg, VA",
-    "Discuss pruning goals, plant-specific care, sight lines and the condition of established trees and shrubs on your property."
+    "Tree & Shrub Care in Lynchburg & Central VA",
+    "Discuss pruning priorities, plant-specific care and the condition of trees and shrubs in Lynchburg, VA and surrounding Central Virginia."
   ],
   "services/fall-winter-cleanup": [
-    "Fall & Winter Cleanup in Lynchburg",
-    "Request seasonal yard cleanup for leaf collection and debris removal. Discuss priority lawn, landscape bed and walkway areas with Edwards."
+    "Fall & Winter Yard Cleanup in Lynchburg & Central VA",
+    "Request seasonal yard cleanup in Lynchburg, VA and Central Virginia. Discuss leaf collection, debris removal and priority landscape areas."
   ],
   "services/landscaping": [
-    "Lynchburg Landscape Installation",
-    "Plan new plantings and landscape bed changes around sunlight, existing plants, access and yard conditions with Edwards Landscape Group."
+    "Landscape Installation in Lynchburg & Central VA",
+    "Plan new plantings and landscape bed installation in Lynchburg, VA and Central Virginia around sunlight, existing plants, access and site conditions."
   ],
   "services/landscape-design": [
-    "Landscape Design in Lynchburg, VA",
-    "Discuss a landscape design plan for planting, circulation, site measurements, materials, outdoor living goals and project phases."
+    "Landscape Design in Lynchburg & Central VA",
+    "Discuss landscape design, planting, circulation, materials and outdoor living priorities for properties in Lynchburg, VA and Central Virginia."
   ],
   "services/hardscaping": [
-    "Hardscaping in Lynchburg, VA",
-    "Discuss patio, walkway and retaining wall projects, including material choices, slopes, drainage and site access."
+    "Hardscaping in Lynchburg & Central VA",
+    "Plan patios, walkways and retaining walls in Lynchburg, VA and surrounding Central Virginia, including materials, slopes, drainage and site access."
   ],
   "services/drainage": [
-    "Landscape Drainage in Lynchburg",
-    "Discuss standing water and landscape runoff with Edwards Landscape Group, an NDS Professional Drainage Certified Contractor."
+    "Landscape Drainage in Lynchburg & Central VA",
+    "Discuss standing water and landscape runoff in Lynchburg, VA and Central Virginia with Edwards, an NDS Professional Drainage Contractor."
   ],
   "our-work": [
     "Landscape Project Gallery",
@@ -590,13 +597,17 @@ SEO_METADATA = {
 }
 SEO_METADATA.update({'service-areas/'+key:[area['seo'],area['description']] for key,area in AREA_PAGES.items()})
 SERVICE_HEADINGS = {
-  "mulching": "Mulch installation in Lynchburg, VA.",
-  "bed-maintenance": "Garden bed maintenance in Lynchburg, VA.",
-  "fall-winter-cleanup": "Fall &amp; winter yard cleanup in Lynchburg, VA.",
-  "landscaping": "Landscape planting &amp; installation in Lynchburg, VA.",
-  "landscape-design": "Landscape design &amp; planning in Lynchburg, VA.",
-  "hardscaping": "Hardscaping in Lynchburg, VA.",
-  "drainage": "Landscape drainage in Lynchburg, VA."
+  "mowing": "Lawn mowing in Lynchburg &amp; Central Virginia",
+  "aeration-seeding": "Core aeration &amp; overseeding in Lynchburg &amp; Central Virginia",
+  "fertilization-weed-control": "Lawn fertilization &amp; weed control in Lynchburg &amp; Central Virginia",
+  "mulching": "Mulch installation in Lynchburg &amp; Central Virginia",
+  "bed-maintenance": "Garden bed maintenance in Lynchburg &amp; Central Virginia",
+  "tree-shrub-care": "Tree &amp; shrub care in Lynchburg &amp; Central Virginia",
+  "fall-winter-cleanup": "Fall &amp; winter yard cleanup in Lynchburg &amp; Central Virginia",
+  "landscaping": "Landscape planting &amp; installation in Lynchburg &amp; Central Virginia",
+  "landscape-design": "Landscape design &amp; planning in Lynchburg &amp; Central Virginia",
+  "hardscaping": "Hardscaping in Lynchburg &amp; Central Virginia",
+  "drainage": "Landscape drainage in Lynchburg &amp; Central Virginia"
 }
 RELATED_INTENT = {
   "landscaping": [
@@ -690,7 +701,7 @@ def intent_links(key):
 def page(path,body):
     title,desc=SEO_METADATA[path]
     # Keep the full brand by default; use the short form for longer keyword-rich titles.
-    title_brand='Edwards Landscape' if path in ('services/fertilization-weed-control','our-work/terraced-retaining-walls') else 'Edwards Landscape Group'
+    title_brand='Edwards' if path.startswith('services/') else 'Edwards Landscape' if path=='our-work/terraced-retaining-walls' else 'Edwards Landscape Group'
     canonical=canonical_url(path)
     extra_style='<link rel="stylesheet" href="@assets/founder-profile.css">' if path.startswith('resources/') else ''
     dest=ROOT/path/'index.html'
@@ -704,7 +715,7 @@ def page(path,body):
             fragment=('#'+fragment) if fragment else ''
         return m[1]+'="'+os.path.relpath(target,dest.parent)+fragment+'"'
     html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>'+escape(title+' | '+title_brand)+'</title><meta name="description" content="'+escape(desc,quote=True)+'"><link rel="canonical" href="'+escape(canonical,quote=True)+'">'+structured_data(path,title,body)+'<link rel="icon" href="@assets/edwards-mark.webp"><link rel="stylesheet" href="@assets/site.css">'+extra_style+'<script defer src="@assets/site.js"></script></head><body>'+header(path)+'<main id="main" tabindex="-1">'+body+'</main>'+footer(path)+'</body></html>'
-    css_version='15' if path=='service-areas' or path.startswith('service-areas/') else '14' if path=='services' else '16' if path=='contact' else '12'
+    css_version='17' if path=='services' or path.startswith('services/') else '15' if path=='service-areas' or path.startswith('service-areas/') else '16' if path=='contact' else '12'
     dest.write_text(re.sub(r'(href|src)="@([^"]*)"',local,html).replace('assets/site.css"','assets/site.css?v='+css_version+'"'))
 
 # Each entry supplies its own scope, benefit, process, FAQ, and related service.
@@ -797,12 +808,12 @@ page('',
 for k,name,intro,scope,benefit,process,q,a,related in services:
     name=escape(name)
     page('services/'+k,
-        hero('Service guide',draft(SERVICE_HEADINGS.get(k,name+' in Lynchburg, VA.')),draft(intro),name+' image',actions(action('contact','Request a Quote'),tel()),crumbs([link('','Home'),link('services','Services'),name]))+
+        hero('Service guide',SERVICE_HEADINGS[k],service_intro(intro),name+' image',actions(action('contact','Request a Quote'),tel()),crumbs([link('','Home'),link('services','Services'),name])).replace('<section class="hero">','<section class="hero service-hero">',1)+
         (sec('<div class="certification"><img src="@assets/nds-certified-badge.png" width="384" height="368" alt="NDS Professional Drainage Certified Contractor badge" loading="lazy"><div>'+eye('Professional certification')+heading('NDS Professional Drainage Contractor')+para('Edwards Landscape Group has earned the NDS Professional Drainage Contractor certification.')+'</div></div>') +sec(heading('Responsible Land Disturber (RLD)')+rld_details(),'soft','rld-certification') if k=='drainage' else '')+
         sec(eye('Service details')+heading('What’s included')+grid([card('01','Scope',draft(scope)),card('02','Benefit',draft(benefit)),card('03','Process',draft(process))]))+
         sec(eye('Our work')+heading('Project examples')+(hardscape_projects() if k=='hardscaping' else mulching_projects() if k=='mulching' else mowing_projects() if k=='mowing' else shrub_projects() if k=='tree-shrub-care' else landscaping_projects() if k=='landscaping' else drainage_projects() if k=='drainage' else beforeafter())+link('our-work','Explore Our Work →'),'soft')+
         sec(eye('Good to know')+heading('Common questions')+''.join('<details class="faq"><summary>'+escape(question)+'</summary>'+para(escape(answer))+'</details>' for question,answer in [(q,a)]+extra_faqs[k]))+
-        area()+sec(heading('Related services &amp; resources')+actions(sl(related),link('resources','Lawn Care Tips &amp; Resources'))+intent_links(k),'soft')+quote())
+        service_coverage()+sec(heading('Related services &amp; resources')+actions(sl(related),link('resources','Lawn Care Tips &amp; Resources'))+intent_links(k),'soft')+quote())
 
 def filters(names):
     return '<div class="filters" role="group" aria-label="Filter by topic" hidden>'+''.join(f'<button type="button" aria-pressed="{str(x=="All").lower()}" data-filter="{x}">{x}</button>' for x in ['All']+names)+'</div>'
@@ -833,7 +844,7 @@ service_overview_faqs=[
     ('What information helps prepare for a landscape project?','Provide your goals, budget range, approximate dimensions, site conditions and any access concerns. Photos or sketches can also help us understand the project.'),
 ]
 page('services',
-    hero('Services','Explore our lawn &amp; landscape services',draft('Find the service that fits your property, from lawn care and bed maintenance to planting, design, hardscaping and drainage.'),'Service overview',actions(action('contact','Request a Quote'),tel()))+
+    hero('Services','Explore our lawn &amp; landscape services',service_intro('Find the service that fits your property, from lawn care and bed maintenance to planting, design, hardscaping and drainage.'),'Service overview',actions(action('contact','Request a Quote'),tel()))+
     ''.join(sec(eye(f'0{i} / Services')+heading(g)+grid([card('Service',escape(x[1]),draft(x[2]),sl(x[0])) for x in group]),'soft' if i==2 else '',f'group-{i}') for i,(g,group) in enumerate(groups,1))+
     sec(heading('Why choose Edwards')+grid([
         info_card('Licensed &amp; insured',para('Edwards Landscape Group is licensed and insured for your peace of mind.')),
@@ -851,7 +862,7 @@ page('services',
     ],'two'),'','our-process')+
     sec(heading('Featured projects')+para('Explore two completed hardscaping projects from our portfolio.')+grid(project_cards,'gallery')+para(link('our-work','See all projects →')),'soft','featured-projects')+
     sec(heading('Customer reviews')+para('A few words from customers who shared their experiences on Google.')+grid([review_card(name,excerpt) for name,excerpt in reviews])+'<div class="actions"><a class="outline" href="'+google_reviews_url+'">See our Google profile ↗</a></div>','','reviews')+
-    area()+
+    service_coverage()+
     sec(heading('Frequently asked questions')+''.join('<details class="faq"><summary>'+escape(question)+'</summary>'+para(escape(answer))+'</details>' for question,answer in service_overview_faqs),'soft','service-faqs')+quote())
 page('our-work',
     hero('Our work',draft('Our landscape project gallery'),draft('Explore completed paver patios, retaining walls and terraced plantings through real project photos.'),'Gallery cover')+
