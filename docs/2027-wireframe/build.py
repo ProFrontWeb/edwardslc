@@ -743,12 +743,12 @@ SEO_METADATA = {
     "Browse real Edwards Landscape Group lawn care, planting, paver patio and retaining wall project photos, including completed work and work in progress."
   ],
   "our-work/paver-patio": [
-    "Paver Patio & Retaining Walls",
-    "View project photos of a paver patio framed by retaining walls and string lights, including the finished surface and surrounding landscape."
+    "Paver Patio Transformation",
+    "See how Edwards replaced gravel in front of an existing retaining wall with pavers to create a stable patio for family gatherings and warm evenings."
   ],
   "our-work/terraced-retaining-walls": [
-    "Terraced Retaining Walls & Plantings",
-    "View a terraced hillside project featuring tiered retaining walls, planting beds and decorative stone."
+    "Three-Tier Retaining Wall & Landscape Beds",
+    "See how Edwards corrected backyard washout with three tiered landscape beds using Dominion Block Cornerstone 100 retaining wall blocks in Aspen."
   ],
   "service-areas": [
     "Service Areas in Central Virginia",
@@ -1088,14 +1088,25 @@ def terraced_wall_project():
 def project_cover(filename,width,height,alt):
     return '<figure class="photo"><img src="@photo/'+filename+'" width="'+str(width)+'" height="'+str(height)+'" alt="'+escape(alt,quote=True)+'" loading="lazy"></figure>'
 projects=[
-    ('our-work/paver-patio','Paver patio &amp; retaining walls','A paver patio framed by retaining walls and string lights.','patio-highres-1.jpg',1600,900,'Paver patio framed by retaining walls',patio_project),
-    ('our-work/terraced-retaining-walls','Terraced retaining walls &amp; plantings','Retaining walls and stone planting beds on a wooded slope.','terraced-wall-project-1.jpg',1400,933,'Tiered retaining walls on a wooded hillside',terraced_wall_project),
+    ('our-work/paver-patio','Paver patio transformation','We replaced the gravel in front of an existing retaining wall with pavers, creating a stable outdoor space for the family to enjoy warm evenings together.','patio-highres-1.jpg',1600,900,'Paver patio framed by retaining walls',patio_project),
+    ('our-work/terraced-retaining-walls','Three-tier retaining wall &amp; landscape beds','We transformed an unusable backyard area experiencing washout into three tiered landscape beds, correcting the issue and enhancing the landscape.','terraced-wall-project-1.jpg',1400,933,'Tiered retaining walls on a wooded hillside',terraced_wall_project),
 ]
+project_details={
+    'our-work/paver-patio': (
+        'From gravel to a functional patio',
+        'This family had a gravel-covered area in front of their existing retaining wall and wanted a more functional outdoor space. We removed the gravel and installed pavers, leaving the retaining wall in place. The finished patio provides a stable, inviting surface for the family to gather, relax and spend warm evenings outdoors together.'
+    ),
+    'our-work/terraced-retaining-walls': (
+        'From backyard washout to landscaped tiers',
+        'The client had an unusable area in their backyard that was experiencing significant washout. We created a three-tier landscape bed using Dominion Block Cornerstone 100 retaining wall blocks in the Aspen color. The new tiers corrected the washout problem while adding structure and attractive landscaping to a previously unusable part of the backyard.'
+    ),
+}
 for path,title,description,filename,width,height,alt,photos in projects:
     cover=project_cover(filename,width,height,alt)
+    detail_heading,detail_description=project_details[path]
     page(path,
         hero('Our work',title,description,'Approved project photo',crumb=crumbs([link('','Home'),link('our-work','Our Work'),title])).replace(plate('Approved project photo'),cover)+
-        sec(eye('Project details')+heading('A closer look')+para(description)+photos()+actions(link('our-work','← Back to Our Work','outline'),link('services/hardscaping','Explore hardscaping →')))+quote())
+        sec(eye('Project details')+heading(detail_heading)+para(detail_description)+photos()+actions(link('our-work','← Back to Our Work','outline'),link('services/hardscaping','Explore hardscaping →')))+quote())
 project_cards=[card('Hardscaping',title,description,link(path,'View project →'),project_cover(filename,width,height,alt)).replace('<article ', '<article data-topic="Hardscaping" ') for path,title,description,filename,width,height,alt,_ in projects]
 service_overview_faqs=[
     ('Do you offer recurring lawn maintenance?','Yes. Edwards provides ongoing lawn mowing and landscape maintenance. Contact us to discuss a schedule that fits your property.'),
