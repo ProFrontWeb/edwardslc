@@ -67,7 +67,7 @@ def card(k,title,body='',action='',media=''):
 images={
  'Homepage still image':('crew-home','Edwards crew member working in a landscape bed'),
  'Service overview':('crew-pavers-full','Edwards crew working on a paver walkway'),
- 'Gallery cover':('hardscaping','Gray paver patio beside deck stairs and a brick house'),
+ 'Our Work image':('our-work-banner','Aerial view of a neatly striped lawn bordered by woodland and planting beds'),
  'About crew image':('about-crew-banner','Edwards crew member installing a paver patio'),
  'Team photo':('team-group','Edwards Landscape Group team outdoors'),
  'Approved project photo':('landscaping','Aerial view of an excavator and drainage pipes beside a house'),
@@ -1127,7 +1127,7 @@ page('services',
     service_coverage()+
     sec(heading('Frequently asked questions')+''.join('<details class="faq"><summary>'+escape(question)+'</summary>'+para(escape(answer))+'</details>' for question,answer in service_overview_faqs),'soft','service-faqs')+quote())
 page('our-work',
-    hero('Our work',draft('Our landscape project gallery'),draft('Explore Edwards job photos of lawns, planting beds, patios and retaining walls, from work in progress to finished landscapes.'),'Gallery cover')+
+    hero('Our work',draft('Our landscape project gallery'),draft('Explore Edwards job photos of lawns, planting beds, patios and retaining walls, from work in progress to finished landscapes.'),'Our Work image')+
     sec(eye('Project gallery')+heading('Browse projects')+grid(project_cards,'gallery'))+
     sec(heading('More from our work')+curated_gallery(['mowing-crew-sunlit-lawn','mulched-front-beds-aerial','landscaped-front-garden','terraced-planted-patio','paver-walkway-front-planting','curved-wall-patio-aerial','paver-installation-detail','curved-gravel-base-wall','retaining-wall-construction']),'soft','more-work')+
     sec('<div class="split">'+plate('Featured project')+'<div>'+eye('Featured project')+heading(draft('From first idea to finished landscape.'))+para('Explore our landscape and hardscape services to discuss the outdoor improvements you have in mind.')+link('services','Browse services →')+'</div></div>','soft')+quote())

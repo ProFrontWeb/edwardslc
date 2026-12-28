@@ -88,15 +88,15 @@
     ],
     "our-work": [
       {
-        "slot": "hardscaping.webp",
-        "asset": "assets/images/our-work/portfolio/gray-paver-patio-deck-stairs-brick-house.webp",
-        "alt": "Gray paver patio beside deck stairs and a brick house",
-        "width": 1200,
-        "height": 800,
-        "source": "existing:hardscaping.webp",
-        "source_sha": "71ac1720920abb9eae835905b4d0249997de041d",
-        "asset_sha": "71ac1720920abb9eae835905b4d0249997de041d",
-        "asset_bytes": 112954,
+        "slot": "our-work-banner.webp",
+        "asset": "assets/images/our-work/portfolio/aerial-view-striped-lawn-and-wooded-yard.webp",
+        "alt": "Aerial view of a neatly striped lawn bordered by woodland and planting beds",
+        "width": 1280,
+        "height": 854,
+        "source": "raw:501",
+        "source_sha": "78f2d596e35836abbe283060341f474f3dde9ff2",
+        "asset_sha": "980638c4ba47a055332f461bceee0954fea826d3",
+        "asset_bytes": 321308,
         "replaced": false
       },
       {
