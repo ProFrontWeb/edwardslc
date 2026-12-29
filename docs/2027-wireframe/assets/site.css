@@ -109,6 +109,10 @@ footer{color:#e4ede0;background:#1c3428;padding-block:2.5rem}.footer-credit{bord
     .case-study-gallery:has(>figure:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 
+/* The landscape homepage photo keeps its complete banner framing at every width. */
+.home-hero>.photo{width:100%;height:auto;min-height:0;aspect-ratio:16/9;align-self:center}
+.home-hero>.photo img{position:static;display:block;width:100%;height:auto;object-fit:contain}
+
 /* Preserve the founder's portrait framing rather than cropping it to a landscape card. */
 #william-edwards .founder-headshot{width:100%;max-width:23rem;aspect-ratio:4/5;justify-self:center}
 #william-edwards .founder-headshot img{object-position:center}

@@ -86,7 +86,7 @@ def card(k,title,body='',action='',media=''):
     action=action.replace('</a>', ' <span aria-hidden="true">→</span></a>')
     return '<article class="card">'+media+eye(k)+'<h3>'+title+'</h3>'+para(body)+action+'</article>'
 images={
- 'Homepage still image':('crew-home','Edwards crew member working in a landscape bed'),
+ 'Homepage still image':('home-landscape-banner','Green lawn, landscaped planting beds and an Edwards crew member outside a brick home'),
  'Service overview':('crew-pavers-full','Edwards crew working on a paver walkway'),
  'Our Work image':('our-work-banner','Aerial view of a neatly striped lawn bordered by woodland and planting beds'),
  'About crew image':('about-crew-banner','Edwards crew member installing a paver patio'),
@@ -264,8 +264,8 @@ def photo(key,alt,eager=False):
         filename,width,height,_ = CURATED_PHOTOS[key]
         loading=' fetchpriority="high"' if eager else ' loading="lazy"'
         return '<figure class="photo"><img src="@photo/'+filename+'" width="'+str(width)+'" height="'+str(height)+'" alt="'+escape(alt,quote=True)+'"'+loading+'></figure>'
-    if key=='crew-home':
-        return '<figure class="photo"><img src="@photo/crew-home-highres.jpg" width="800" height="1200" alt="'+escape(alt,quote=True)+'" style="object-position:center 22%" fetchpriority="high"></figure>'
+    if key=='home-landscape-banner':
+        return '<figure class="photo"><img src="@photo/home-landscape-banner.webp" width="1280" height="720" alt="'+escape(alt,quote=True)+'" fetchpriority="high"></figure>'
     if key in ('crew-planting','crew-landscaping','crew-pavers-full'):
         dimensions={'crew-planting':(800,1200),'crew-landscaping':(800,1200),'crew-pavers-full':(1440,805)}
         width,height=dimensions[key]
@@ -961,7 +961,7 @@ def page(path,body):
             fragment=('#'+fragment) if fragment else ''
         return m[1]+'="'+Path(os.path.relpath(target,dest.parent)).as_posix()+fragment+'"'
     html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>'+escape(title+' | '+title_brand)+'</title><meta name="description" content="'+escape(desc,quote=True)+'"><link rel="canonical" href="'+escape(canonical,quote=True)+'">'+structured_data(path,title,body)+'<link rel="icon" href="@assets/images/brand/edwards-mark.webp"><link rel="stylesheet" href="@assets/site.css">'+extra_style+'<script defer src="@assets/site.js"></script></head><body>'+header(path)+'<main id="main" tabindex="-1">'+body+'</main>'+footer(path)+'</body></html>'
-    css_version='22' if path in ('our-work/paver-patio','our-work/terraced-retaining-walls') else '21' if path=='about' else '20'
+    css_version='23' if not path else '22' if path in ('our-work/paver-patio','our-work/terraced-retaining-walls') else '21' if path=='about' else '20'
     dest.write_text(re.sub(r'(href|src)="@([^"]*)"',local,html).replace('assets/site.css"','assets/site.css?v='+css_version+'"'))
 
 # Each entry supplies its own scope, benefit, process, FAQ, and related service.
@@ -1089,7 +1089,7 @@ reviews=[
 def review_card(name,text):
     return '<article class="card">'+eye('5 out of 5 stars · Google review')+'<blockquote><p>“'+escape(text)+'”</p></blockquote><p>— '+escape(name)+'</p></article>'
 page('',
-    hero('Central Virginia',draft('Lawn care &amp; landscaping in Lynchburg, VA.'),draft('From the first spring cut to a new garden path, start with the care your property needs.'),'Homepage still image',actions(action('contact','Request a Quote'),link('services','Explore services','outline'))).replace('<section class="hero">','<section class="hero compact-hero">',1) +
+    hero('Central Virginia',draft('Lawn care &amp; landscaping in Lynchburg, VA.'),draft('From the first spring cut to a new garden path, start with the care your property needs.'),'Homepage still image',actions(action('contact','Request a Quote'),link('services','Explore services','outline'))).replace('<section class="hero">','<section class="hero compact-hero home-hero">',1) +
     '<div class="trust"><div class="wrap"><span class="trust-item">Lynchburg, Virginia</span><span class="trust-item">Lawn care</span><span class="trust-item">Mowing</span><span class="trust-item">Aeration &amp; seeding</span><span class="trust-item">Landscaping</span><span class="trust-item">Hardscaping</span></div></div><aside class="award wrap">'+art('award-image','Lynchburg Living: The Best of Lynchburg 2027',False)+'<div>'+eye('Local recognition')+'<strong>Lynchburg Living<br>Best of Lynchburg 2027</strong></div></aside>'+
     sec(eye('Services')+heading(draft('Make the most of your outdoors.'))+grid([card(k,t,draft(p),link(dst,draft(a)+' →')) for k,t,p,dst,a in categories]))+
     sec('<div class="split">'+homepage_work_photos()+'<div>'+eye('Our work')+heading('Local work. Lasting care.')+para('See examples of freshly maintained lawns, planting beds and inviting outdoor spaces from Edwards job photos.')+link('our-work','Our Work →','outline')+'</div></div>','soft')+area()+

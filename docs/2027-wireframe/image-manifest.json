@@ -50,15 +50,15 @@
     ],
     "": [
       {
-        "slot": "crew-home-highres.jpg",
-        "asset": "assets/images/home/edwards-crew-member-working-landscape-bed.webp",
-        "alt": "Edwards crew member working in a landscape bed",
-        "width": 734,
-        "height": 1100,
-        "source": "existing:crew-home-highres.jpg",
-        "source_sha": "5ef3d5bf08f12517301c841c432fb5ce52b14631",
-        "asset_sha": "8eff004b1a39b0932c295b35b3df0e18c9594309",
-        "asset_bytes": 49316,
+        "slot": "home-landscape-banner.webp",
+        "asset": "assets/images/home/landscaped-brick-home-green-lawn-front-beds.webp",
+        "alt": "Green lawn, landscaped planting beds and an Edwards crew member outside a brick home",
+        "width": 1280,
+        "height": 720,
+        "source": "raw:dji_fly_20250530_134816_0064_1748641597805_photo.jpg",
+        "source_sha": "1be3646591e5a3dd39935f63a73fef8f827e5b4b",
+        "asset_sha": "05324c5b89cd1ccc5576d03371bad6bf47ffa18f",
+        "asset_bytes": 316078,
         "replaced": false
       },
       {
