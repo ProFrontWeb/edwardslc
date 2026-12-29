@@ -618,10 +618,16 @@ def structured_data(path, title, body):
         if not any(img['@id']==portrait_id for img in image_nodes):
             graph.append(portrait)
         owner['image']=ref_node(portrait_id)
-        owner['hasCredential']=rld_credential()
         graph.append(owner)
         business['founder']=ref_node(owner_id)
         webpage['about']=[ref_node(BUSINESS_ID),ref_node(owner_id)]
+    if path=='services':
+        owner_id=canonical_url('about')+'#william-edwards'
+        graph.append({'@type':'Person','@id':owner_id,'url':owner_id,'name':'William Edwards',
+                      'alternateName':'Will Edwards','jobTitle':'Founder and owner',
+                      'worksFor':ref_node(BUSINESS_ID),'hasCredential':rld_credential()})
+        business['founder']=ref_node(owner_id)
+        webpage['mentions']=ref_node(owner_id)
     if not path or path in ('about','contact','service-areas'):
         webpage['mainEntity']=ref_node(BUSINESS_ID)
     if path in ('services','our-work','resources','service-areas'):
@@ -1214,7 +1220,6 @@ for slug,location in AREA_PAGES.items():
 page('about',
     hero('About Edwards Landscape Group',draft('Local people. Thoughtful landscape care.'),draft("A Lynchburg-grown landscape company led by founder Will Edwards and the team behind the work."),'About crew image').replace('<section class="hero">','<section class="hero compact-hero about-hero">',1)+
     sec('<div class="split"><div>'+eye('Founder &amp; owner')+heading('Meet Will Edwards')+para(draft("Will Edwards is a young business owner from Lynchburg, Virginia, and the founder of Edwards Landscape Group. Over the years, he has grown Edwards Landscape Group into a local team that helps homeowners with everything from routine lawn care and landscape maintenance to planting and hardscaping projects."))+para(draft("Will's approach is simple: show up prepared, communicate clearly and pay attention to the details. As the company has grown, he has kept that local, personal approach at the center of the work."))+'</div><figure class="photo founder-headshot"><img src="@photo/will-headshot.jpg" width="840" height="1050" alt="Will Edwards, founder and owner of Edwards Landscape Group" loading="lazy"></figure></div>','','william-edwards')+
-    sec(heading('Responsible Land Disturber (RLD)')+para('Will Edwards holds a Responsible Land Disturber (RLD) certification issued by the Virginia Department of Environmental Quality.')+para('<a href="'+RLD_DEQ_URL+'">Virginia DEQ certification information ↗</a>'),'soft','rld-certification')+
     sec('<div class="split">'+plate('Team photo')+'<div>'+eye('The people behind the work')+heading('Meet the crew')+para(draft("The Edwards crew brings that approach to the properties it cares for, from regular lawn maintenance to larger landscape projects. Meet the people behind the work and see the finished outdoor spaces they help create."))+link('our-work','See our projects →')+'</div></div>','soft')+
     sec(eye('What to expect')+heading(draft('From first conversation to follow-up.'))+grid([card('01','Quote',draft('Tell us about your property and the work you have in mind. We discuss your goals, timing and service options.')),card('02','Scheduling &amp; work',draft('Once the scope is agreed, we coordinate scheduling and property access so the crew can arrive prepared.')),card('03','Follow-up',draft('After the work, we discuss next steps and any ongoing care your landscape may need.'))]))+
     sec(eye('Local work, real feedback')+heading('Customer reviews')+para('A few words from customers who shared their experiences on Google.')+grid([review_card(name,excerpt) for name,excerpt in reviews])+'<div class="actions"><a class="outline" href="'+google_reviews_url+'">See our Google profile ↗</a></div>','soft','reviews')+area()+quote())
