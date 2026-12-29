@@ -1204,7 +1204,7 @@ def area_other_links(current):
 for slug,location in AREA_PAGES.items():
     name=escape(location['name'])
     # Existing company photography illustrates service types; do not claim that it was taken in this location.
-    visual=photo(location['image'],location['image_alt'],True).replace('<figure class="photo">','<figure class="photo area-hero-photo">').replace('</figure>','<figcaption>Representative landscape service photo</figcaption></figure>')
+    visual=photo(location['image'],location['image_alt'],True).replace('<figure class="photo">','<figure class="photo area-hero-photo">')
     local_hero=hero('Service area · Virginia',escape(location['h1']),escape(location['hero']),'Area photo',
         actions(action('contact','Request a Quote'),tel()),crumbs([link('','Home'),link('service-areas','Service Areas'),name])).replace('<section class="hero">','<section class="hero area-location-hero">',1).replace(plate('Area photo'),visual)
     page('service-areas/'+slug,
