@@ -486,18 +486,37 @@ AREA_PAGES = {
     "cta_body": "Send your address and site priorities so we can review the proposed work and confirm availability."
   }
 }
-areas=[area['name'] for area in AREA_PAGES.values()]
+# Keep established location guides, and explicitly cover the remaining
+# communities without generating thin or duplicate location landing pages.
+ADDITIONAL_AREAS={
+    'evington':'Evington',
+    'franklin-county':'Franklin County',
+    'goode':'Goode',
+    'hardy':'Hardy',
+    'huddleston':'Huddleston',
+    'moneta':'Moneta',
+    'timberlake':'Timberlake',
+}
+COVERAGE_LINKS={
+    **{slug:(location['name'],'service-areas/'+slug) for slug,location in AREA_PAGES.items()},
+    **{slug:(name,'service-areas#coverage-'+slug) for slug,name in ADDITIONAL_AREAS.items()},
+}
+areas=[name for name,_ in COVERAGE_LINKS.values()]
+def coverage_links(current=None):
+    return '<ul class="pills area-other-links">'+''.join(
+        '<li>'+link(url,escape(name))+'</li>'
+        for slug,(name,url) in COVERAGE_LINKS.items() if slug!=current)+'</ul>'
+
 def area(dedicated=False):
     title='<h1>Service areas in Central Virginia</h1>' if dedicated else heading('Where we work in Central Virginia')
     more='' if dedicated else link('service-areas','See all service areas →')
-    return sec(eye('Service areas')+title+para('Confirm service availability at your address.')+'<ul class="pills">'+''.join('<li>'+x+'</li>' for x in areas)+'</ul>'+more,'','service-areas')
+    return sec(eye('Service areas')+title+para('Confirm service availability at your address.')+coverage_links()+more,'','service-areas')
 
 def service_intro(intro):
     return intro+' Serving Lynchburg, VA and surrounding Central Virginia communities.'
 
 def service_coverage():
-    communities='<ul class="pills area-other-links">'+''.join('<li>'+link('service-areas/'+slug,escape(location['name']))+'</li>' for slug,location in AREA_PAGES.items())+'</ul>'
-    return sec(heading('Serving Lynchburg &amp; Central Virginia')+para('Explore your local community and confirm service availability for your address.')+communities+link('service-areas','See all service areas →'),'','service-areas')
+    return sec(heading('Serving Lynchburg &amp; Central Virginia')+para('Explore your local community and confirm service availability for your address.')+coverage_links()+link('service-areas','See all service areas →'),'','service-areas')
 nav=[('services','Services'),('our-work','Our Work'),('service-areas','Service Areas'),('about','About'),('resources','Resources')]
 def navlinks(items,current):
     return ''.join(link(k,s).replace(' href=', ' aria-current="page" href=') if k==current else link(k,s) for k,s in items)
@@ -574,7 +593,8 @@ def structured_data(path, title, body):
                   'https://www.facebook.com/profile.php?id=61571902403468',
                   'https://www.bbb.org/us/va/lynchburg/profile/lawn-care/edwards-landscape-group-inc-0613-90039688/'],
         'areaServed':[
-            {'@type':'Place','name':area+', Virginia'} for area in areas
+            {'@type':'Place','name':'Central Virginia'},
+            *[{'@type':'AdministrativeArea' if area=='Franklin County' else 'Place','name':area+', Virginia'} for area in areas]
         ] if 'id="service-areas"' in body or parent=='service-areas' else [{'@type':'Place','name':'Central Virginia'}],
     }
     site={'@type':'WebSite','@id':WEBSITE_ID,'url':SITE_URL,
@@ -961,7 +981,7 @@ def page(path,body):
             fragment=('#'+fragment) if fragment else ''
         return m[1]+'="'+Path(os.path.relpath(target,dest.parent)).as_posix()+fragment+'"'
     html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>'+escape(title+' | '+title_brand)+'</title><meta name="description" content="'+escape(desc,quote=True)+'"><link rel="canonical" href="'+escape(canonical,quote=True)+'">'+structured_data(path,title,body)+'<link rel="icon" href="@assets/images/brand/edwards-mark.webp"><link rel="stylesheet" href="@assets/site.css">'+extra_style+'<script defer src="@assets/site.js"></script></head><body>'+header(path)+'<main id="main" tabindex="-1">'+body+'</main>'+footer(path)+'</body></html>'
-    css_version='23' if not path else '22' if path in ('our-work/paver-patio','our-work/terraced-retaining-walls') else '21' if path=='about' else '20'
+    css_version='24' if path=='service-areas' else '23' if not path else '22' if path in ('our-work/paver-patio','our-work/terraced-retaining-walls') else '21' if path=='about' else '20'
     dest.write_text(re.sub(r'(href|src)="@([^"]*)"',local,html).replace('assets/site.css"','assets/site.css?v='+css_version+'"'))
 
 # Each entry supplies its own scope, benefit, process, FAQ, and related service.
@@ -1145,7 +1165,7 @@ service_overview_faqs=[
     ('Can I combine multiple landscaping services?','Yes. Discuss the services and priorities for your property when requesting a quote so the scope can be planned together.'),
     ('How do I request a quote?','Use the request a quote form or call (434) 942-2455. Share your property address, the services you need and your timing requirements. If you have photos, ask how to share them.'),
     ('Are you licensed and insured?','Yes. Edwards Landscape Group is licensed and insured.'),
-    ('What areas do you serve?','We serve Lynchburg and surrounding Central Virginia communities, including Forest, Bedford, Amherst, Madison Heights and Smith Mountain Lake. Contact us to confirm availability at your address.'),
+    ('What areas do you serve?','We serve Lynchburg and surrounding Central Virginia communities, including Forest, Bedford, Amherst, Madison Heights, Franklin County and the Smith Mountain Lake area. See our full service area list and contact us to confirm availability at your address.'),
     ('What information helps prepare for a landscape project?','Provide your goals, budget range, approximate dimensions, site conditions and any access concerns. Photos or sketches can also help us understand the project.'),
 ]
 page('services',
@@ -1178,6 +1198,13 @@ def area_card(slug,location):
     name=escape(location['name'])
     return '<article class="card area-card"><h3>'+name+'</h3>'+para(escape(location['summary']))+link('service-areas/'+slug,'Explore '+name+' services')+'</article>'
 
+def additional_area_list():
+    return ('<div class="area-communities" id="additional-communities">'+heading('Additional communities we serve')+
+            '<ul class="pills area-additional-list">'+''.join(
+                '<li id="coverage-'+slug+'" tabindex="-1">'+escape(name)+', VA</li>'
+                for slug,name in ADDITIONAL_AREAS.items())+'</ul>'+
+            para('Contact us with your property address to confirm availability.')+action('contact','Request a Quote')+'</div>')
+
 def area_service_groups():
     return grid([info_card(escape(title),'<ul class="area-service-links">'+''.join('<li>'+sl(s[0])+'</li>' for s in group)+'</ul>') for title,group in groups],'area-service-grid')
 
@@ -1194,12 +1221,12 @@ page('service-areas',
         para('Edwards Landscape Group provides lawn care, landscape maintenance, design, hardscaping and drainage in Lynchburg and surrounding communities. Confirm availability for your property.')+
         actions(action('contact','Request a Quote'),tel())+
         '<div class="area-communities">'+heading('Communities we serve')+
-        grid([area_card(slug,location) for slug,location in AREA_PAGES.items()],'area-card-grid')+'</div>','soft area-hub','service-areas')+
+        grid([area_card(slug,location) for slug,location in AREA_PAGES.items()],'area-card-grid')+'</div>'+additional_area_list(),'soft area-hub','service-areas')+
     sec(heading('Services available in our area')+para('Explore our services, then contact us to confirm which options are available at your address.')+area_service_groups()+actions(link('services','Browse all services','outline')),'','area-services')+
     sec(heading('Frequently asked questions')+area_faqs(area_hub_faqs),'soft','area-faqs')+quote())
 
 def area_other_links(current):
-    return '<ul class="pills area-other-links">'+''.join('<li>'+link('service-areas/'+key,escape(location['name']))+'</li>' for key,location in AREA_PAGES.items() if key!=current)+'</ul>'
+    return coverage_links(current)
 
 for slug,location in AREA_PAGES.items():
     name=escape(location['name'])
