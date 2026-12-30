@@ -8,6 +8,10 @@ The root of the `codex/2027-responsive-wireframe` Pages deployment serves this w
 
 To reproduce the branch build locally, run `CF_PAGES_BRANCH=codex/2027-responsive-wireframe npm run build` at the repository root and serve `dist/`.
 
+## Preview robots.txt
+
+The branch preview serves its own plain-text `/robots.txt` from `scripts/wireframe-preview/public/robots.txt`. Crawling is allowed so crawlers can read the preview pages' `noindex,nofollow` directives; no production sitemap is advertised by the review host. This is intentionally separate from `public/robots.txt`, which remains the production configuration. Keep indexing disabled on review deployments and recheck production robots.txt and sitemap before launch.
+
 ## Navigation routes
 
 The main navigation uses `services/`, `our-work/`, `service-areas/`, `about/`, and `resources/`. Project details are nested under `our-work/`; resource articles are nested under `resources/`. Six community coverage pages are nested under `service-areas/` and linked from its hub. The hub also explicitly lists Evington, Franklin County, Goode, Hardy, Huddleston, Moneta and Timberlake, with direct anchor links from sitewide coverage sections. The eleven individual service pages retain Lynchburg and Central Virginia in their titles, headings and descriptions; each service page links to all 13 named service areas, using the six dedicated location guides and seven hub anchors. No service-by-community duplicates are included. Each uses address-confirmation language, distinct property-planning guidance and representative company photography rather than asserting a project location. Links include `index.html` so the preview also works directly from local files.
