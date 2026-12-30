@@ -2,7 +2,7 @@
 
 ## Scope
 
-This is a pre-launch, content-based review of the 31 non-indexable wireframe pages, not a measured ranking or Search Console cannibalization report. The targets below are suggested primary topics and intents, not verified search-volume estimates or phrases that must be repeated verbatim. Related pages can share natural vocabulary and geographic terms where useful.
+The routes below use the existing production no-trailing-slash convention (except `/`). This is a pre-launch, content-based review of the 31 non-indexable wireframe pages, not a measured ranking or Search Console cannibalization report. The targets below are suggested primary topics and intents, not verified search-volume estimates or phrases that must be repeated verbatim. Related pages can share natural vocabulary and geographic terms where useful.
 
 The audit identified these main overlaps and separated their roles:
 - Home is the broad local business landing page; Services is a service-discovery hub; Landscaping focuses on planting and installation; Landscape Design focuses on planning. Hardscaping and landscape drainage retain their distinct construction and water-management intents.
@@ -18,36 +18,36 @@ The audit identified these main overlaps and separated their roles:
 | URL | Suggested primary topic/query | Intent |
 | --- | --- | --- |
 | `/` | lawn care and landscaping company Lynchburg VA | Commercial / broad local business |
-| `/services/` | lawn and landscape service list | Commercial navigation / service discovery |
-| `/services/mowing/` | weekly lawn mowing Lynchburg VA | Commercial / recurring mowing service |
-| `/services/aeration-seeding/` | core aeration and overseeding Lynchburg VA | Commercial / turf renovation |
-| `/services/fertilization-weed-control/` | lawn fertilization and weed control Lynchburg VA | Commercial / lawn treatment |
-| `/services/mulching/` | mulch installation Lynchburg VA | Commercial / mulch application |
-| `/services/bed-maintenance/` | garden bed maintenance Lynchburg VA | Commercial / established bed upkeep |
-| `/services/tree-shrub-care/` | tree and shrub care Lynchburg VA | Commercial / woody plant upkeep |
-| `/services/fall-winter-cleanup/` | fall and winter yard cleanup Lynchburg VA | Commercial / leaf and debris removal |
-| `/services/landscaping/` | landscape planting and installation Lynchburg VA | Commercial / planting and installation |
-| `/services/landscape-design/` | landscape design and planning Lynchburg VA | Commercial / planning and design |
-| `/services/hardscaping/` | hardscaping contractor Lynchburg VA | Commercial / hard surface construction |
-| `/services/drainage/` | landscape drainage contractor Lynchburg VA | Commercial / drainage solution |
-| `/our-work/` | landscape and hardscape project gallery | Portfolio / project examples |
-| `/our-work/paver-patio/` | paver patio retaining wall project photos | Portfolio / specific case study |
-| `/our-work/terraced-retaining-walls/` | terraced retaining wall planting project photos | Portfolio / specific case study |
-| `/service-areas/` | Edwards Landscape Group service areas | Local navigation / service availability |
-| `/service-areas/lynchburg/` | Edwards service availability in Lynchburg | Local coverage / property planning |
-| `/service-areas/forest/` | lawn and landscape services Forest VA | Local coverage / property planning |
-| `/service-areas/bedford/` | lawn care and landscape services Bedford VA | Local coverage / property planning |
-| `/service-areas/amherst/` | seasonal lawn and landscape care Amherst VA | Local coverage / property planning |
-| `/service-areas/madison-heights/` | landscape maintenance Madison Heights VA | Local coverage / property planning |
-| `/service-areas/smith-mountain-lake/` | lawn and landscape services Smith Mountain Lake | Local coverage / property planning |
-| `/about/` | Edwards Landscape Group company and reviews | Branded / company identity |
-| `/resources/` | seasonal lawn care guides Virginia | Informational navigation / guides |
-| `/resources/spring-to-summer-lawn-care/` | spring to summer lawn care heat preparation | Informational / transition into heat |
-| `/resources/summer-to-fall-lawn-care/` | early fall lawn recovery after summer heat | Informational / early-fall renovation |
-| `/resources/winter-lawn-prep/` | late fall lawn preparation before winter dormancy | Informational / post-renovation winter readiness |
-| `/resources/winter-to-spring-lawn-care/` | early spring lawn care checklist after winter | Informational / post-winter start |
-| `/contact/` | Edwards Landscape Group quote contact | Transactional / quote request |
-| `/privacy/` | Edwards Landscape Group privacy policy | Legal / policy (not a commercial keyword target) |
+| `/services` | lawn and landscape service list | Commercial navigation / service discovery |
+| `/services/mowing` | weekly lawn mowing Lynchburg VA | Commercial / recurring mowing service |
+| `/services/aeration-seeding` | core aeration and overseeding Lynchburg VA | Commercial / turf renovation |
+| `/services/fertilization-weed-control` | lawn fertilization and weed control Lynchburg VA | Commercial / lawn treatment |
+| `/services/mulching` | mulch installation Lynchburg VA | Commercial / mulch application |
+| `/services/bed-maintenance` | garden bed maintenance Lynchburg VA | Commercial / established bed upkeep |
+| `/services/tree-shrub-care` | tree and shrub care Lynchburg VA | Commercial / woody plant upkeep |
+| `/services/fall-winter-cleanup` | fall and winter yard cleanup Lynchburg VA | Commercial / leaf and debris removal |
+| `/services/landscaping` | landscape planting and installation Lynchburg VA | Commercial / planting and installation |
+| `/services/landscape-design` | landscape design and planning Lynchburg VA | Commercial / planning and design |
+| `/services/hardscaping` | hardscaping contractor Lynchburg VA | Commercial / hard surface construction |
+| `/services/drainage` | landscape drainage contractor Lynchburg VA | Commercial / drainage solution |
+| `/our-work` | landscape and hardscape project gallery | Portfolio / project examples |
+| `/our-work/paver-patio` | paver patio retaining wall project photos | Portfolio / specific case study |
+| `/our-work/terraced-retaining-walls` | terraced retaining wall planting project photos | Portfolio / specific case study |
+| `/service-areas` | Edwards Landscape Group service areas | Local navigation / service availability |
+| `/service-areas/lynchburg` | Edwards service availability in Lynchburg | Local coverage / property planning |
+| `/service-areas/forest` | lawn and landscape services Forest VA | Local coverage / property planning |
+| `/service-areas/bedford` | lawn care and landscape services Bedford VA | Local coverage / property planning |
+| `/service-areas/amherst` | seasonal lawn and landscape care Amherst VA | Local coverage / property planning |
+| `/service-areas/madison-heights` | landscape maintenance Madison Heights VA | Local coverage / property planning |
+| `/service-areas/smith-mountain-lake` | lawn and landscape services Smith Mountain Lake | Local coverage / property planning |
+| `/about` | Edwards Landscape Group company and reviews | Branded / company identity |
+| `/resources` | seasonal lawn care guides Virginia | Informational navigation / guides |
+| `/resources/spring-to-summer-lawn-care` | spring to summer lawn care heat preparation | Informational / transition into heat |
+| `/resources/summer-to-fall-lawn-care` | early fall lawn recovery after summer heat | Informational / early-fall renovation |
+| `/resources/winter-lawn-prep` | late fall lawn preparation before winter dormancy | Informational / post-renovation winter readiness |
+| `/resources/winter-to-spring-lawn-care` | early spring lawn care checklist after winter | Informational / post-winter start |
+| `/contact` | Edwards Landscape Group quote contact | Transactional / quote request |
+| `/privacy` | Edwards Landscape Group privacy policy | Legal / policy (not a commercial keyword target) |
 
 Privacy is an administrative page, not a commercial search target.
 

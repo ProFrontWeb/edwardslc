@@ -541,7 +541,7 @@ BUSINESS_ID = SITE_URL+'#business'
 WEBSITE_ID = SITE_URL+'#website'
 
 def canonical_url(path):
-    return SITE_URL+(path.strip('/')+'/' if path.strip('/') else '')
+    return SITE_URL+path.strip('/')
 
 def plain(value):
     return unescape(re.sub(r'<[^>]+>', '', value)).strip()
