@@ -524,10 +524,18 @@ def header(current):
     brand=link('',art('edwards-mark','',False)+'<span>EDWARDS<small>LANDSCAPE GROUP</small></span>','brand')
     links=navlinks(nav,current)
     return '<a class="skip" href="#main">Skip to content</a><header><div class="head wrap">'+brand+'<nav class="wide" aria-label="Main navigation">'+links+'</nav><details class="menu"><summary>Menu</summary><nav aria-label="Mobile navigation">'+links+'</nav></details><div class="head-actions">'+tel() +action('contact','Request a Quote')+'</div></div></header>'
+BUSINESS_DAYS=('Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday')
+BUSINESS_OPENS='06:00:00'
+BUSINESS_CLOSES='19:00:00'
+def display_business_time(value):
+    hour,minute,_=map(int,value.split(':'))
+    return f'{hour%12 or 12}:{minute:02d} '+('AM' if hour<12 else 'PM')
+BUSINESS_HOURS_LABEL='Daily, '+display_business_time(BUSINESS_OPENS)+'–'+display_business_time(BUSINESS_CLOSES)
+
 def footer(current):
     instagram='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>'
     facebook='<svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.2v2.2H7.7V13h2.7v8h3.1z"/></svg>'
-    return '<footer><div class="wrap foot"><div>'+art('edwards-logo','Edwards Landscape Group, Inc.')+para(draft('Lawn and landscape care for Central Virginia.'))+para('Lynchburg, Virginia<br>'+tel('(434) 942-2455')+'<br><a href="mailto:Will@edwardscapes.com">Will@edwardscapes.com</a>')+'<div class="social"><a href="https://www.instagram.com/edwardslandscapegroup/" aria-label="Instagram">'+instagram+'</a><a href="https://www.facebook.com/profile.php?id=61571902403468" aria-label="Facebook">'+facebook+'</a></div></div><div>'+eye('Explore')+'<nav aria-label="Footer">'+navlinks([nav[0],nav[1],nav[3],nav[4],('contact','Contact'),('privacy','Privacy policy')],current)+'</nav>'+eye('Accreditation')+'<a class="seal" href="https://www.bbb.org/us/va/lynchburg/profile/lawn-care/edwards-landscape-group-inc-0613-90039688/#sealclick"><img src="@assets/images/credentials/bbb-accreditation.png" width="200" height="65" loading="lazy" alt="Edwards Landscape Group BBB business profile"></a>'+para('Hours: Monday–Saturday, 8 am–5 pm')+para('Licensed • Insured • Locally-owned')+'</div></div><div class="wrap"><p class="footer-credit">Website by ProFront Web Design</p></div></footer>'
+    return '<footer><div class="wrap foot"><div>'+art('edwards-logo','Edwards Landscape Group, Inc.')+para(draft('Lawn and landscape care for Central Virginia.'))+para('Lynchburg, Virginia<br>'+tel('(434) 942-2455')+'<br><a href="mailto:Will@edwardscapes.com">Will@edwardscapes.com</a>')+'<div class="social"><a href="https://www.instagram.com/edwardslandscapegroup/" aria-label="Instagram">'+instagram+'</a><a href="https://www.facebook.com/profile.php?id=61571902403468" aria-label="Facebook">'+facebook+'</a></div></div><div>'+eye('Explore')+'<nav aria-label="Footer">'+navlinks([nav[0],nav[1],nav[3],nav[4],('contact','Contact'),('privacy','Privacy policy')],current)+'</nav>'+eye('Accreditation')+'<a class="seal" href="https://www.bbb.org/us/va/lynchburg/profile/lawn-care/edwards-landscape-group-inc-0613-90039688/#sealclick"><img src="@assets/images/credentials/bbb-accreditation.png" width="200" height="65" loading="lazy" alt="Edwards Landscape Group BBB business profile"></a>'+para('Hours: '+BUSINESS_HOURS_LABEL)+para('Licensed • Insured • Locally-owned')+'</div></div><div class="wrap"><p class="footer-credit">Website by ProFront Web Design</p></div></footer>'
 SITE_URL = 'https://edwardscapes.com/'
 BUSINESS_ID = SITE_URL+'#business'
 WEBSITE_ID = SITE_URL+'#website'
@@ -587,8 +595,8 @@ def structured_data(path, title, body):
         'logo':SITE_URL+'assets/images/brand/edwards-logo.webp',
         'address':{'@type':'PostalAddress','addressLocality':'Lynchburg','addressRegion':'VA','addressCountry':'US'},
         'openingHoursSpecification':{'@type':'OpeningHoursSpecification',
-            'dayOfWeek':['https://schema.org/'+day for day in ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']],
-            'opens':'08:00:00','closes':'17:00:00'},
+            'dayOfWeek':['https://schema.org/'+day for day in BUSINESS_DAYS],
+            'opens':BUSINESS_OPENS,'closes':BUSINESS_CLOSES},
         'sameAs':['https://www.instagram.com/edwardslandscapegroup/',
                   'https://www.facebook.com/profile.php?id=61571902403468',
                   'https://www.bbb.org/us/va/lynchburg/profile/lawn-care/edwards-landscape-group-inc-0613-90039688/'],
@@ -1286,7 +1294,7 @@ checks=['Aeration and Seeding','Bed Maintenance','Seasonal Cleanup','Fertilizati
 spam_controls = "<input type=\"checkbox\" name=\"botcheck\" hidden tabindex=\"-1\" autocomplete=\"off\" style=\"display:none\"><div class=\"captcha-preview\"><label class=\"check\" for=\"captcha-preview\"><input type=\"checkbox\" id=\"captcha-preview\" required aria-describedby=\"captcha-preview-note captcha-preview-error\"><span>I'm human *</span></label><p id=\"captcha-preview-note\">hCaptcha preview only — no live verification.</p><span class=\"error\" id=\"captcha-preview-error\"></span></div>"
 form='<form id="quote-form"><p>Fields marked * are required. This preview does not send or save your information.</p>'+grid(fields,'two')+'<fieldset><legend>Which service(s) are you interested in?</legend>'+grid([check(x) for x in checks],'two')+'</fieldset><div class="field"><label for="message">Message</label><textarea id="message" rows="5"></textarea></div>'+check('I have a hard deadline for this project.')+check("I agree to receive service-related text messages from Edwards Landscape Group (optional).")+para("Message frequency varies. Message and data rates may apply. Reply STOP or contact us to opt out. Consent is not required to request a quote or purchase services. See our "+link('privacy','privacy policy')+'.')+spam_controls+'<button class="btn" id="review" type="button" hidden>Check quote request</button><noscript>Enable JavaScript to check the form locally. Nothing will be sent.</noscript><p role="status" id="status"></p></form>'
 page('contact',
-     sec(eye('Contact Edwards')+'<h1>Request a Quote</h1>'+para(draft('Tell us what you need and where your property is.'))+ '<div class="contact-grid">'+form+'<aside class="note">'+eye('Prefer to call?')+heading('Lynchburg, Virginia')+tel()+para('Monday–Saturday, 8 am–5 pm')+'</aside></div>','soft'))
+     sec(eye('Contact Edwards')+'<h1>Request a Quote</h1>'+para(draft('Tell us what you need and where your property is.'))+ '<div class="contact-grid">'+form+'<aside class="note">'+eye('Prefer to call?')+heading('Lynchburg, Virginia')+tel()+para(BUSINESS_HOURS_LABEL)+'</aside></div>','soft'))
 privacy_content=(ROOT/'content/privacy-policy.html').read_text(encoding='utf-8')
 page('privacy',
      sec(eye('Edwards Landscape Group')+'<h1>Privacy policy</h1>'+
