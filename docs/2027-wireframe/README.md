@@ -14,7 +14,7 @@ The branch preview serves its own plain-text `/robots.txt` from `scripts/wirefra
 
 ## Navigation routes
 
-The main navigation uses `services/`, `our-work/`, `service-areas/`, `about/`, and `resources/`. Project details are nested under `our-work/`; resource articles are nested under `resources/`. Six community coverage pages are nested under `service-areas/` and linked from its hub. The hub also explicitly lists Evington, Franklin County, Goode, Hardy, Huddleston, Moneta and Timberlake, with direct anchor links from sitewide coverage sections. The eleven individual service pages retain Lynchburg and Central Virginia in their titles, headings and descriptions; each service page links to all 13 named service areas, using the six dedicated location guides and seven hub anchors. No service-by-community duplicates are included. Each uses address-confirmation language, distinct property-planning guidance and representative company photography rather than asserting a project location. The local review documents retain relative `index.html` links for offline review. The deployment adapter rewrites those links and all local asset references to root-relative URLs, preserving query strings and fragments. The hosted preview uses clean URLs without a trailing slash (except `/`).
+The main navigation uses `services/`, `our-work/`, `service-areas/`, `about/`, and `resources/`. Project details are nested under `our-work/`; resource articles are nested under `resources/`. Six community coverage pages are nested under `service-areas/` and linked from its hub. The hub also explicitly lists Evington, Franklin County, Goode, Hardy, Huddleston, Moneta and Timberlake, with direct anchor links from sitewide coverage sections. The lawn care hub and eleven individual service pages retain Lynchburg and Central Virginia in their titles, headings and descriptions; each service page and the lawn care hub link to all 13 named service areas, using the six dedicated location guides and seven hub anchors. No service-by-community duplicates are included. Each uses address-confirmation language, distinct property-planning guidance and representative company photography rather than asserting a project location. The local review documents retain relative `index.html` links for offline review. The deployment adapter rewrites those links and all local asset references to root-relative URLs, preserving query strings and fragments. The hosted preview uses clean URLs without a trailing slash (except `/`).
 
 ## Canonical URLs
 
@@ -32,7 +32,7 @@ Run `node scripts/check-wireframe-routing.mjs` at the repository root to verify 
 
 ## Search intent
 
-See [SEO-KEYWORD-MAP.md](SEO-KEYWORD-MAP.md) for the pre-launch content-overlap audit, the primary search intent of each of the 31 pages, and the internal-linking strategy. This is not a Search Console rankings audit. The metadata now lives in `SEO_METADATA` in `build.py`.
+See [SEO-KEYWORD-MAP.md](SEO-KEYWORD-MAP.md) for the pre-launch content-overlap audit, the primary search intent of each of the 32 pages, and the internal-linking strategy. This is not a Search Console rankings audit. The metadata now lives in `SEO_METADATA` in `build.py`.
 
 ## Privacy and launch review
 
@@ -74,6 +74,12 @@ Run `node --test scripts/check-quote-conversion.mjs` at the repository root. Thi
 Edit shared templates and content in `build.py`, styles and interactions in `assets/`, then run `python3 build.py` to regenerate the static pages. No dependencies are required for a normal rebuild. An optional path to the original reference HTML re-extracts its artwork and requires Pillow with WebP support.
 
 All deployed photos and branding artwork are in page-specific subfolders of `assets/images/`, independent of the original `public/assets/Photos/` archive. See [IMAGE-ORGANIZATION.md](IMAGE-ORGANIZATION.md) and [image-manifest.json](image-manifest.json) for the image workflow and source provenance. The earlier curated photo pass is preserved in [PHOTO-SELECTION.md](PHOTO-SELECTION.md) as historical documentation. Hours and social URLs come from the existing website. The BBB badge links to the supplied business profile. The form checks inputs locally; it neither submits nor stores them. All pages request no indexing. Draft text remains subject to review, including project descriptions, reviews, availability, privacy language and any form integration before launch.
+
+## SEO content remediation
+
+The review site now contains 32 canonical pages, including the distinct commercial `/services/lawn-care` hub. Home remains the broad local provider landing page; existing service URLs stay unchanged. Expanded mowing, landscaping, hardscaping, design and drainage pages and both project case studies retain their existing images. Forest and Bedford coverage guides have more specific property-planning advice without attributing unverified project locations. The lawn care hub uses the existing visual components and does not duplicate editorial photography.
+
+The preview route checker covers the new hub, unique metadata and H1s, JSON-LD node IDs and relationships, business phone and hours, service coverage, canonical/redirect destinations and noindex preservation. Regenerate the source and redirects with `python3 docs/2027-wireframe/build.py` and `node scripts/check-wireframe-routing.mjs --write`. Production sitemap, indexing, form integration, PageSpeed work and launch validation remain separate owner-managed steps.
 
 ## Verification
 

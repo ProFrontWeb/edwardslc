@@ -34,12 +34,24 @@ function schemaLinks(value, callback) {
   else if (Array.isArray(value)) value.forEach(x => schemaLinks(x, callback));
   else if (value && typeof value === "object") Object.values(value).forEach(x => schemaLinks(x, callback));
 }
+const metadataSeen = new Map([["title", new Set()], ["description", new Set()], ["H1", new Set()]]);
+const coverage = new Set(["Central Virginia", ...["Lynchburg", "Forest", "Bedford", "Amherst", "Madison Heights", "Smith Mountain Lake", "Evington", "Franklin County", "Goode", "Hardy", "Huddleston", "Moneta", "Timberlake"].map(area => area + ", Virginia")]);
+function uniqueMetadata(label, value, path) {
+  assert(value?.trim(), "Missing " + label + " " + path);
+  const normalized = value.trim().replace(/\s+/g, " ").toLowerCase();
+  const seen = metadataSeen.get(label);
+  assert(!seen.has(normalized), "Duplicate " + label + " " + path);
+  seen.add(normalized);
+}
 let localLinks = 0, graphLinks = 0;
 for (const [path, html] of pages) {
   const canonical = origin + path;
   assert(html.includes('rel="canonical" href="' + canonical + '"'), "Wrong canonical " + path);
   assert.match(html, /name="robots" content="noindex,nofollow"/, "Lost preview noindex " + path);
   assert.equal((html.match(/<h1\b/g) || []).length, 1, "H1 count " + path);
+  uniqueMetadata("title", html.match(/<title>([\s\S]*?)<\/title>/)?.[1], path);
+  uniqueMetadata("description", html.match(/<meta name="description" content="([^"]+)"/)?.[1], path);
+  uniqueMetadata("H1", html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1], path);
   for (const [, value] of html.matchAll(/\b(?:href|src)="([^"]+)"/g)) {
     if (value.startsWith("#") && value.length > 1) {
       verifyTarget(path, value, path); localLinks++; continue;
@@ -51,7 +63,39 @@ for (const [path, html] of pages) {
   }
   const graphText = html.match(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/)?.[1];
   assert(graphText, "Missing schema " + path);
-  schemaLinks(JSON.parse(graphText), value => {
+  const schema = JSON.parse(graphText);
+  assert.equal(schema["@context"], "https://schema.org", "Invalid schema context " + path);
+  assert(Array.isArray(schema["@graph"]), "Missing graph " + path);
+  const graph = schema["@graph"];
+  assert.equal(new Set(graph.map(node => node["@id"])).size, graph.length, "Duplicate schema node IDs " + path);
+  assert(graph.every(node => node["@id"] && node["@type"]), "Incomplete graph node " + path);
+  const byType = type => graph.find(node => node["@type"] === type);
+  const business = byType("LocalBusiness"), website = byType("WebSite");
+  const webpage = graph.find(node => node["@id"] === canonical + "#webpage");
+  assert.equal(business?.["@id"], origin + "/#business", "Business ID " + path);
+  assert.equal(business.telephone, "+14349422455", "Business phone " + path);
+  assert.equal(business.openingHoursSpecification?.opens, "06:00:00", "Business open " + path);
+  assert.equal(business.openingHoursSpecification?.closes, "19:00:00", "Business close " + path);
+  assert.deepEqual(new Set(business.openingHoursSpecification.dayOfWeek), new Set(["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"].map(day => "https://schema.org/" + day)), "Business days " + path);
+  assert.equal(website?.["@id"], origin + "/#website", "Website ID " + path);
+  assert.equal(webpage?.url, canonical, "WebPage URL " + path);
+  assert.equal(webpage.isPartOf?.["@id"], website["@id"], "Website relationship " + path);
+  assert.equal(webpage.publisher?.["@id"], business["@id"], "Business relationship " + path);
+  assert.doesNotMatch(graphText, /"aggregateRating"\s*:/, "Unverified aggregate rating " + path);
+  if (path !== "/") assert.equal(byType("BreadcrumbList")?.itemListElement?.at(-1)?.item, canonical, "Breadcrumb canonical " + path);
+  if (path.startsWith("/services/")) {
+    const service = byType("Service");
+    assert.equal(service?.url, canonical, "Service URL " + path);
+    assert.equal(service.provider?.["@id"], business["@id"], "Service provider " + path);
+    assert.deepEqual(new Set(service.areaServed.map(area => area.name)), coverage, "Service coverage " + path);
+  }
+  if (path.startsWith("/resources/")) {
+    const article = byType("BlogPosting");
+    assert.equal(article?.url, canonical, "Article URL " + path);
+    assert.equal(article.publisher?.["@id"], business["@id"], "Article publisher " + path);
+  }
+  if (path.startsWith("/our-work/")) assert.equal(webpage["@type"], "ImageGallery", "Project schema " + path);
+  schemaLinks(schema, value => {
     if (!value.startsWith(origin + "/")) return;
     const url = new URL(value);
     verifyTarget(url.pathname, "", path + " schema"); graphLinks++;
@@ -65,7 +109,7 @@ for (const [from, to] of redirects) {
   assert(!redirects.has(to), "Redirect chain " + from);
 }
 for (const [from, to] of legacyRoutes) assert.equal(redirects.get(from), to);
-for (const path of ["/", "/services", "/services/landscaping", "/services/mowing", "/services/hardscaping", "/services/landscape-design", "/services/drainage", "/about", "/contact", "/privacy"]) assert(pages.has(path), "Missing existing priority route " + path);
+for (const path of ["/", "/services", "/services/landscaping", "/services/lawn-care", "/services/mowing", "/services/hardscaping", "/services/landscape-design", "/services/drainage", "/about", "/contact", "/privacy"]) assert(pages.has(path), "Missing existing priority route " + path);
 
 if (process.argv.includes("--dist")) {
   for (const file of files) {

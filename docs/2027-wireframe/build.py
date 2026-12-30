@@ -332,65 +332,102 @@ AREA_PAGES = {
   },
   "forest": {
     "name": "Forest",
-    "h1": "Lawn & landscape services in Forest, VA",
-    "seo": "Forest, VA Lawn & Landscape Care",
-    "description": "Discuss lawn maintenance, tree and shrub care, shaded planting beds and landscape improvements for your Forest, Virginia property.",
+    "h1": "Lawn care & landscaping services in Forest, VA",
+    "seo": "Forest, VA Lawn Care & Landscaping",
+    "description": "Plan recurring mowing, turf care, shaded beds and seasonal yard maintenance in Forest, VA. Request a quote to confirm availability at your address.",
     "summary": "Care for lawns, mature trees and planting beds.",
     "image": "landscaped-front-garden",
     "image_alt": "Front garden with curved mulched beds and a green lawn",
-    "hero": "A welcoming yard begins with care that respects the trees, planting beds and open lawn already on your property.",
-    "planning_title": "Work with the shade as well as the sun",
-    "planning_text": "On a property with mature trees, lawn and planting areas may need different attention from one side of the house to the other. We can discuss mowing, seasonal turf work and bed maintenance as a coordinated plan rather than a collection of disconnected jobs.",
-    "priority_title": "A quieter approach to outdoor upkeep",
-    "priority_text": "Whether your priority is a neat front yard or a more inviting space behind the house, start with the places you use and see most often. We can help identify a scope that fits.",
+    "hero": "Edwards serves Forest in Bedford County. Discuss recurring lawn mowing, seasonal turf care, planting beds or a landscape improvement for your Forest property, and we will confirm service availability for your address.",
+    "planning_title": "Plan around sun, shade and lawn use",
+    "planning_text": "If your Forest yard combines open turf with mature trees, tell us which areas receive sun and which stay shaded. Note where grass has thinned, leaves collect, or soil stays damp. These conditions help guide the discussion about mowing, aeration, overseeding and treatment timing.",
+    "priority_title": "Make the regular visits work for your property",
+    "priority_text": "For a lawn with beds, walkways or a fenced backyard, tell us how to access each area, where children or pets use the yard, and what upkeep you would like included. If shrubs or mulch beds also need attention, include them in your quote request so the proposed scope can be coordinated.",
     "priorities": [
-      "Review lawn conditions under tree cover and in open areas.",
-      "Keep mulch and bed edges looking intentional.",
-      "Consider shrub care and landscape updates alongside routine mowing."
+      "Identify the lawn areas to mow, including gates, slopes and obstacles.",
+      "Discuss thin or shaded turf separately from sunny lawns before choosing seed or treatments.",
+      "Mention recurring mowing, bed upkeep and seasonal leaf cleanup together if you need them.",
+      "Share the work you want done first, any timing constraints and your address."
+    ],
+    "priority_services": [
+      ["services/mowing", "Lawn mowing"],
+      ["services/aeration-seeding", "aeration and overseeding"],
+      ["services/fertilization-weed-control", "fertilization and weed control"],
+      ["services/bed-maintenance", "bed maintenance"],
+      ["services/fall-winter-cleanup", "seasonal cleanup"],
+      ["services/hardscaping", "hardscaping"]
     ],
     "faqs": [
       [
-        "How can I arrange an estimate in Forest?",
-        "Describe your property, its access and the work you have in mind when you contact us. We will confirm availability and discuss the scope."
+        "Can I arrange recurring lawn care in Forest?",
+        "Edwards offers recurring mowing and landscape maintenance. Share your Forest address, lawn size, access and preferred timing so we can confirm availability and the proposed visit scope."
       ],
       [
         "Can you consider shaded and sunny areas separately?",
-        "Let us know where conditions differ across your yard; the service plan can take those areas into account."
+        "Yes, tell us where light, moisture and grass growth differ. The property assessment helps determine whether a change in mowing, seeding, bed care or turf treatment is appropriate."
+      ],
+      [
+        "What if my lawn has a fence or difficult access?",
+        "Include gate widths, locked gates, slopes, landscaping obstacles and any access instructions when requesting a quote. We can discuss what equipment and scheduling will suit the site."
+      ],
+      [
+        "Can I include planting beds as well as lawn care?",
+        "Mention bed edging, mulch, shrub care or a planting refresh alongside your lawn needs, so we can discuss the combined scope rather than assume it is part of a mowing visit."
+      ],
+      [
+        "Can I discuss a patio or retaining wall for my Forest property?",
+        "Describe the space, any existing walls or paths, slope and where runoff collects. We can discuss hardscape options and confirm the scope for your address."
       ]
     ],
-    "cta_title": "Start a Forest yard care conversation",
-    "cta_body": "Share your priorities and address so we can discuss the right scope for your property."
+    "cta_title": "Request a Forest lawn or landscape quote",
+    "cta_body": "Share your priorities, property address and preferred timing so we can discuss the right scope and confirm availability."
   },
   "bedford": {
     "name": "Bedford",
     "h1": "Bedford lawn care & outdoor improvements",
-    "seo": "Bedford, VA Lawn & Landscape Care",
-    "description": "Explore mowing, turf care, planting and outdoor improvements for Bedford properties, including access and site conditions when requesting a quote.",
+    "seo": "Bedford, VA Lawn Care & Landscaping",
+    "description": "Discuss mowing, turf care, planting, drainage and hardscaping for a Bedford, VA property. Get a quote based on access, slope and your goals.",
     "summary": "Lawn maintenance, planting and outdoor projects.",
     "image": "curved-wall-patio-aerial",
     "image_alt": "Aerial view of a paved outdoor area, curved retaining wall and lawn beside a pool",
-    "hero": "For Bedford properties, connect routine lawn care with the bigger picture: healthy turf, usable outdoor areas and landscape details that fit the site.",
-    "planning_title": "Start with the ground beneath the view",
-    "planning_text": "Open turf, changes in grade and the edges around a home each affect how a property is maintained. A conversation about access, drainage and your priorities helps determine which services are appropriate and when to schedule them.",
-    "priority_title": "From regular visits to a fresh project",
-    "priority_text": "Some properties need a steady mowing rhythm; others are ready for new plantings or a patio plan. Share the size and condition of the space so we can discuss the right next step.",
+    "hero": "Bedford is within the Edwards service area. Ask about recurring lawn care or an outdoor project, whether you are refreshing a planting bed, improving a patio area or dealing with an inconvenient slope. We confirm scope and availability for your exact address.",
+    "planning_title": "Start with access, slope and runoff",
+    "planning_text": "For a Bedford property with changes in elevation, note which lawn areas are accessible to mowing equipment and where water runs or collects after rain. Tell us about downspouts, existing drains, bare soil or washout beside paths and beds. These details help guide a site discussion before proposing planting, grading, drainage or hardscaping work.",
+    "priority_title": "Coordinate lawn care with the next outdoor project",
+    "priority_text": "Whether your address is in the Town of Bedford or the nearby county, provide the full location and site conditions. If you are considering a new patio, retaining wall or planting area, describe how you use the space and any access constraints. If the immediate priority is maintaining the existing landscape, include each lawn and planting area you want cared for.",
     "priorities": [
-      "Discuss mowing needs for the full lawn, including slopes and access.",
-      "Pair aeration and seeding with a realistic aftercare plan.",
-      "Bring planting beds and hardscape edges into the maintenance conversation."
+      "Describe the full lawn, slopes, narrow access points and maintenance areas.",
+      "Note where water pools or erodes soil; share photos taken safely after rain if available.",
+      "Identify any patio, path or retaining wall you want to improve or add.",
+      "Tell us whether you need recurring care, a one-time project or separate phases."
+    ],
+    "priority_services": [
+      ["services/mowing", "Lawn mowing"],
+      ["services/landscaping", "landscape installation"],
+      ["services/landscape-design", "landscape design"],
+      ["services/drainage", "drainage"],
+      ["services/hardscaping", "hardscaping"]
     ],
     "faqs": [
       [
-        "What information helps with a Bedford quote?",
-        "Share your address, property size, access considerations and the jobs you are considering. We will discuss the work with you."
+        "What information helps with a Bedford lawn care quote?",
+        "Share your exact address, lawn size, slopes, gate widths and the maintenance tasks you want included. We can discuss the work and confirm whether it is available at your property."
       ],
       [
-        "Can a project be planned alongside maintenance?",
-        "Ask us about both recurring care and landscape improvements when you request your estimate."
+        "What should I share when I have water collecting in my yard?",
+        "Describe where water starts, where it collects and what happens after rainfall. Photos taken safely from dry ground, along with information about existing downspouts and drains, help explain the problem before a site assessment."
+      ],
+      [
+        "Can an outdoor project be planned separately from recurring maintenance?",
+        "Yes. Tell us whether ongoing lawn or bed care and a landscape or hardscape project are separate priorities. We can discuss the proposed scopes and timing individually."
+      ],
+      [
+        "Do you serve my Bedford address outside the town limits?",
+        "Bedford is listed in our Central Virginia service area. Send the full property address and the work you would like to discuss so we can confirm availability; proximity alone does not guarantee scheduling."
       ]
     ],
-    "cta_title": "Ready to improve your Bedford property?",
-    "cta_body": "Describe the landscape and your goals; we will confirm availability and discuss a quote."
+    "cta_title": "Request a Bedford lawn or landscape quote",
+    "cta_body": "Describe your address, access and project goals. We will confirm availability and discuss a quote for the work you want."
   },
   "amherst": {
     "name": "Amherst",
@@ -660,7 +697,7 @@ def structured_data(path, title, body):
         webpage['mainEntity']=ref_node(BUSINESS_ID)
     if path in ('services','our-work','resources','service-areas'):
         entries=(
-            [('services/'+s[0],s[1]) for s in services] if path=='services' else
+            [('services/lawn-care','Lawn Care')]+[('services/'+s[0],s[1]) for s in services] if path=='services' else
             [(p[0],p[1]) for p in projects] if path=='our-work' else
             [('service-areas/'+key,area['name']) for key,area in AREA_PAGES.items()] if path=='service-areas' else
             [(a[0],a[1]) for a in articles]
@@ -674,7 +711,7 @@ def structured_data(path, title, body):
         webpage['mainEntity']=ref_node(list_id)
     crumb_name=labels.get(path,name)
     if parent=='services' and slug:
-        service=next(s for s in services if s[0]==slug)
+        service=LAWN_CARE_SERVICE if slug=='lawn-care' else next(s for s in services if s[0]==slug)
         crumb_name=plain(service[1])
         service_id=url+'#service'
         node={'@type':'Service','@id':service_id,'url':url,'name':crumb_name,'serviceType':crumb_name,
@@ -749,9 +786,13 @@ SEO_METADATA = {
     "Our Lawn & Landscape Services",
     "Explore lawn care, landscape maintenance, design, hardscaping and drainage in Lynchburg, VA and surrounding Central Virginia communities."
   ],
+  "services/lawn-care": [
+    "Lawn Care Services in Lynchburg & Central VA",
+    "Plan recurring lawn care in Lynchburg and Central Virginia with mowing, seasonal fertilization and weed control, aeration, overseeding and cleanup."
+  ],
   "services/mowing": [
     "Lawn Mowing in Lynchburg & Central VA",
-    "Plan regular mowing in Lynchburg, VA and surrounding Central Virginia. Discuss cutting height, edging, property access and seasonal scheduling."
+    "Schedule lawn mowing, edging and surface cleanup in Lynchburg, VA and Central Virginia. Ask about recurring visits, seasonal timing or one-time service."
   ],
   "services/aeration-seeding": [
     "Aeration & Overseeding in Lynchburg & Central VA",
@@ -779,19 +820,19 @@ SEO_METADATA = {
   ],
   "services/landscaping": [
     "Landscape Installation in Lynchburg & Central VA",
-    "Plan new plantings and landscape bed installation in Lynchburg, VA and Central Virginia around sunlight, existing plants, access and site conditions."
+    "Plan plant installation, bed creation and landscape renovations in Lynchburg, VA and Central Virginia. Get help selecting plants and finishing details."
   ],
   "services/landscape-design": [
-    "Landscape Design in Lynchburg & Central VA",
-    "Discuss landscape design, planting, circulation, materials and outdoor living priorities for properties in Lynchburg, VA and Central Virginia."
+    "Custom Landscape Design in Lynchburg & Central VA",
+    "Plan a custom landscape in Lynchburg, VA and Central Virginia with site consultation, plant and material selection, layout options and phased installation."
   ],
   "services/hardscaping": [
-    "Hardscaping in Lynchburg & Central VA",
-    "Plan patios, walkways and retaining walls in Lynchburg, VA and surrounding Central Virginia, including materials, slopes, drainage and site access."
+    "Hardscaping, Patios & Retaining Walls in Lynchburg",
+    "Request a hardscape quote for paver patios, walkways and retaining walls in Lynchburg and Central Virginia. Plan materials, base preparation and drainage."
   ],
   "services/drainage": [
     "Landscape Drainage in Lynchburg & Central VA",
-    "Discuss standing water and landscape runoff in Lynchburg, VA and Central Virginia with Edwards, an NDS Professional Drainage Contractor."
+    "Discuss standing water, downspout runoff, erosion and grading in Lynchburg and Central Virginia with an NDS Professional Drainage Contractor."
   ],
   "our-work": [
     "Landscape Project Gallery",
@@ -941,8 +982,16 @@ RELATED_INTENT = {
   ]
 }
 
+# Service-specific pathways add to existing cross-links without replacing them.
+RELATED_INTENT.setdefault("mowing",[]).extend([["resources/summer-to-fall-lawn-care","Early fall lawn recovery guide"],["services/fall-winter-cleanup","Seasonal yard cleanup"],["services/aeration-seeding","Aeration &amp; overseeding"]])
+RELATED_INTENT.setdefault("landscaping",[]).extend([["services/bed-maintenance","Ongoing bed maintenance"],["services/mulching","Mulching"],["our-work/terraced-retaining-walls","Tiered landscape bed project"]])
+RELATED_INTENT.setdefault("landscape-design",[]).extend([["our-work/paver-patio","Paver patio project"],["our-work/terraced-retaining-walls","Terraced landscape beds"]])
+RELATED_INTENT.setdefault("drainage",[]).extend([["services/hardscaping","Hardscaping"],["our-work/terraced-retaining-walls","Backyard washout and terraced bed project"]])
+
 def intent_links(key):
     pairs=RELATED_INTENT.get(key,[])
+    if key in ('mowing','aeration-seeding','fertilization-weed-control','fall-winter-cleanup') or key.startswith('resources/'):
+        pairs=[('services/lawn-care','Explore ongoing lawn care'),*pairs]
     return para('Explore also: '+' · '.join(link(path,label) for path,label in pairs)) if pairs else ''
 
 def resolve_photo_slots(path,body):
@@ -994,22 +1043,23 @@ def page(path,body):
 
 # Each entry supplies its own scope, benefit, process, FAQ, and related service.
 services=[
-('mowing','Lawn Mowing','Plan mowing around grass growth and how you use the lawn.','Discuss cutting height, edging, gates and where to leave clippings.','A consistent cut gives turf time to recover between visits.','Walk the mowing area and mark sprinkler heads before agreeing on a schedule.','What if the ground is wet?','Ask how soil conditions affect the next visit and how a schedule change is communicated.','fertilization-weed-control'),
+("mowing","Lawn Mowing","Keep your lawn maintained through the growing season with scheduled mowing, edging and cleanup of paved surfaces. We select a cutting height for the grass and season.","Mow turf at a suitable height, edge along walks, driveways and beds, and clear grass clippings from paved areas. Discuss special trimming, obstacles or clipping preferences.","A regular cut at a suitable height can support turf density and make the lawn look neat between visits.","Tell us about lawn area, slope, gates and obstacles, then discuss a recurring schedule or check one-time availability.","What if the ground is wet?","Saturated soil is avoided to limit rutting and turf damage. Ask how a weather delay affects your next visit.","fertilization-weed-control"),
 ('aeration-seeding','Aeration & Seeding','Identify thin turf and places where foot traffic has compacted the soil.','Review bare patches, seed selection and access for aeration equipment.','Opening compacted ground gives water and air a path into the root zone.','Map irrigation lines, discuss seed-to-soil contact and plan watering after seeding.','When can I mow after seeding?','Ask for a first-cut plan based on the grass species and seedling height.','mowing'),
 ('fertilization-weed-control','Fertilization & Weed Control','Start with the condition of the turf and the weeds present.','Identify target weeds and discuss soil testing before choosing treatments.','A targeted plan can address nutrient needs without treating every patch alike.','Record recent applications and review timing, label directions and re-entry information.','What should I share about previous treatments?','Bring product names and dates, especially if you plan to overseed.','aeration-seeding'),
 ('mulching','Mulching','Refresh planting beds with attention to depth and clearance.','Measure beds and check the existing layer before adding material.','A suitable mulch layer helps slow moisture loss around established plants.','Choose a material and agree on bed edges and space around trunks.','Does old mulch have to come out?','Its depth, condition and the planting underneath guide that decision.','bed-maintenance'),
 ('bed-maintenance','Bed Maintenance','Review weeds, bed edges and the needs of established plantings.','Distinguish volunteer seedlings from plants you want to keep.','Regular attention can keep crowded beds easier to manage.','Mark priority beds and talk through seasonal tasks and disposal.','Can some plants be left untouched?','Identify pollinator patches, bulbs and self-seeding plants before work begins.','mulching'),
 ('tree-shrub-care','Tree & Shrub Care','Discuss the form and condition of woody plants in your landscape.','Identify species, sight lines and branches near paths or structures.','Plant-specific care helps preserve natural shape and flowering wood.','Review pruning goals and confirm which work is within scope.','Should a spring-flowering shrub be pruned now?','Identify the shrub and its flowering cycle before choosing the pruning window.','bed-maintenance'),
 ('fall-winter-cleanup','Fall & Winter Cleanup','Prioritize leaf collection and seasonal cleanup around the property.','Separate paths and turf from beds where leaf cover is wanted.','Clearing heavy leaf mats can keep light and air reaching the lawn.','Agree on collection areas, timing and how debris will be handled.','Can leaves stay in selected beds?','Mark those beds and discuss the amount of cover suitable for the planting.','mowing'),
-('landscaping','Landscaping','Discuss new plantings and landscape bed installation around the sunlight, soil, access and existing plants at your property.','Review sunlight, drainage, access and the plants already in place.','Matching plants to the site can reduce future maintenance.','Identify what stays, set priorities and discuss establishment care.','Which existing plants can stay?','Flag valued plants on a site walk and discuss how work could affect their roots.','landscape-design'),
-('landscape-design','Landscape Design','Start with a plan for planting, circulation and how you want to use the outdoor space before choosing installation details.','Discuss site measurements, design priorities and preferred materials.','A shared plan helps coordinate planting and hardscape decisions.','Gather a property sketch and references, then confirm design deliverables.','Can the design accommodate work in phases?','Discuss the sequence early so access and grading are considered from the start.','hardscaping'),
-('hardscaping','Hardscaping','Discuss paver patios, walkways and retaining walls around your site&#x27;s layout, slopes, drainage and installation access.','Discuss slopes, drainage, material choices and installation access.','A planned route can make entrances and outdoor gathering areas easier to use.','Review dimensions, transitions and runoff before selecting finishes.','What should I consider before choosing a patio surface?','Compare traction, maintenance, drainage and the transition to nearby doors.','landscape-design'),
-('drainage','Drainage','Discuss standing water and drainage concerns around your landscape. Edwards Landscape Group holds an NDS Professional Drainage Contractor certification.','Review where water collects and how it moves across the property.','A site-specific drainage plan can help address problem areas and manage surface water.','Share where water collects, when it appears, and any existing drainage features so we can discuss the next steps.','What should I note before requesting a drainage quote?','Note where and how long water collects, especially after rain, and identify any existing drains or downspouts.','landscaping')]
+("landscaping","Landscaping","Refresh an existing landscape or install new plants and beds. We help plan planting choices and layout around sunlight, soil, access and the features you want to keep.","New planting and bed creation, reshaping or replanting existing beds, and finishing details such as mulch and clean bed edges.","Selecting plants for their mature size, light and moisture needs gives the landscape a coherent layout and can make later upkeep more manageable.","We evaluate the property with you, identify priorities, discuss appropriate plants and preparation, then confirm the installation and finishing scope.","Which existing plants can stay?","Point out healthy plants and trees you want to protect. Discuss how to preserve them, including potential impacts to their roots, before work starts.","landscape-design"),
+("landscape-design","Landscape Design","Plan the layout, planting and hardscape choices for your property before committing to installation. We use the site conditions and your priorities to shape a custom design concept.","Site consultation, a tailored landscape plan, plant and hardscape selections, and discussion of implementation. Ask which drawings, renderings or revisions are included in your quote.","A design helps coordinate circulation, views, gathering areas and plant spacing and define what to do first before materials or construction are scheduled.","Bring a property sketch, inspiration, budget range and goals. We discuss site conditions and concept options, then agree on the deliverables, feedback process and next steps.","Can the design accommodate work in phases?","Discuss the sequence before implementation so early work leaves room and access for later phases.","hardscaping"),
+("hardscaping","Hardscaping","Create outdoor spaces with paver patios, walkways and retaining walls. Plan the layout, elevation changes, access, base preparation and runoff before choosing materials.","We install pavers, stone and retaining wall block systems. Ask about options for refreshing or resetting an existing installation after its condition is assessed.","A thoughtful layout provides more usable space for gathering, connects paths and helps manage water movement with suitable site preparation.","Start with a property evaluation and layout, agree on materials and preparation scope, then move through installation and a final walkthrough.","What should I consider before choosing a patio surface?","Discuss traction, maintenance, water movement and the transition to steps, doors and adjacent surfaces.","landscape-design"),
+("drainage","Drainage","Address standing water, runoff from downspouts and areas where soil washes away. Edwards Landscape Group holds an NDS Professional Drainage Contractor certification.","Assess problem areas, existing downspout connections, the slope of the ground and where runoff travels. Discuss grading or drainage pipe options where appropriate to the site.","A drainage plan suited to the property's water sources and terrain can help manage surface water and reduce erosion risk in affected areas.","Tell us when and where water collects, how long it remains, where downspouts discharge and what drains or grading are already present. An evaluation helps define scope and next steps.","What should I note before requesting a drainage quote?","Record locations and duration of puddles or washouts, including photos after rain, and identify existing drains or downspouts.","landscaping")]
 groups=[('Lawn care',services[:3]),('Landscape maintenance',services[3:7]),('Landscaping and outdoor spaces',services[7:])]
 extra_faqs={
  'mowing':[
-  ('How often should my lawn be mowed?','Frequency depends on grass growth, weather, and the desired cutting height. Discuss a schedule that fits your lawn and season.'),
-  ('Should I clear the lawn before a visit?','Please move toys, hoses, and other loose items, and let the crew know about gates, pets, and obstacles before service.')],
+  ("How often should my lawn be mowed?","Weekly mowing is common when growth is fast. Slower growth may allow a less frequent visit; ask about the schedule for your grass, shade and seasonal growth."),
+  ("What happens to clippings?","Mulching clippings back into the turf is often an option; bagging can be discussed based on grass condition and your preferences. Please move loose items and let the crew know about gates and pets."),
+  ("Can I book one visit instead of a recurring plan?","One-time mowing may be available, depending on crew scheduling and the condition of the lawn. Tell us your property address and requested timing.")],
  'aeration-seeding':[
   ('When is a good time to aerate and seed?','Timing depends on the grass type and weather. For cool-season lawns, early fall is often a suitable time to establish new grass.'),
   ('How should I care for new seed?','Keep the seedbed consistently moist without puddling during germination, and discuss a watering and mowing plan for your lawn.')],
@@ -1029,20 +1079,26 @@ extra_faqs={
   ('What can be included in a seasonal cleanup?','Discuss leaves, seasonal debris, lawn areas, and beds when requesting a quote. The final scope depends on your property and priorities.'),
   ('What happens to the collected debris?','Debris handling depends on the agreed scope. Ask about collection and disposal options when arranging the work.')],
  'landscaping':[
-  ('Can landscaping be done in stages?','A project can be discussed in phases. Sharing your priorities and budget early helps determine a practical sequence.'),
-  ('How do I choose plants for my yard?','Consider sunlight, soil moisture, available space, and the care you want to provide. We can discuss options suited to the site.')],
+  ("Can landscaping be done in stages?","Discuss your priorities and budget to decide which areas to install first and how later work can fit alongside them."),
+  ("How do I choose plants for my yard?","Look at sunlight through the day, soil moisture, space at mature size and the amount of care you want to provide. We can recommend plants for those conditions."),
+  ("Can I renovate planting beds without replacing everything?","Yes. We can discuss cleaning, reshaping and replanting existing beds while preserving the plants and features you want to keep.")],
  'landscape-design':[
-  ('What should I bring to a design consultation?','A property sketch, inspiration photos, budget range, and a list of priorities can help communicate your goals.'),
-  ('Can existing landscape features be included in the design?','Yes. Point out plants, paths, and other features you want to keep so they can be considered during planning.')],
+  ("What should I bring to a design consultation?","A property sketch, inspiration photos, a budget range and a list of priorities help communicate what the outdoor space needs to do."),
+  ("What does the design plan include?","A custom plan can cover the proposed layout, plant selections and hardscape materials. Ask about drawing detail, availability of three-dimensional renderings and revision scope before confirming your design."),
+  ("How long will the design take?","Timing depends on project complexity, the level of detail in your plan and your feedback. Ask for milestones and whether the estimate includes implementation.")],
  'hardscaping':[
-  ('How should drainage be considered for a patio or walkway?','Discuss site slopes and where water currently flows before choosing a layout or surface. The right approach depends on the property.'),
-  ('How do I prepare for a hardscaping quote?','Share approximate dimensions, the intended use, preferred materials, access constraints, and any photos or sketches.')],
+  ("What materials can I consider?","Common options include pavers, stone and retaining wall block systems. Compare texture, color, surface use and maintenance, and ask how these affect the estimate."),
+  ("How should drainage be considered for a patio or walkway?","Review site slopes, existing runoff and intended water flow before choosing the layout and surface. Separate drainage work may be needed depending on the problem."),
+  ("Can an existing walkway or patio be repaired?","Ask whether resetting or refreshing the existing surface makes sense after the condition of the underlying installation is reviewed.")],
  'drainage':[
-  ('What information helps identify a drainage concern?','Photos after rainfall, the location of downspouts, and notes about where and how long water collects can help explain the issue.'),
-  ('Is the same drainage solution right for every property?','No. The appropriate approach depends on site conditions, where water comes from, and where it can safely go. An evaluation helps define the options.')],
+  ("What information helps identify a drainage concern?","Photos immediately after rainfall and later in the day help show how water moves. Note downspout locations, puddling, washed-out soil and existing drains."),
+  ("Is the same drainage solution right for every property?","No. Site slopes, water sources, soil conditions and a suitable discharge route all matter. An evaluation helps define possible options."),
+  ("Can a downspout be part of a drainage plan?","Existing downspout discharge and pipe connections should be considered. Our project examples show downspout connections and drainage pipe installation.")],
 }
 assert set(extra_faqs)=={service[0] for service in services}
+LAWN_CARE_SERVICE=('lawn-care','Lawn Care','Build a lawn care plan around regular mowing, seasonal fertilization and weed control, aeration, overseeding and yard cleanup. Confirm service timing and scope for your address.')
 by={x[0]:x for x in services}
+by['lawn-care']=LAWN_CARE_SERVICE
 def sl(k): return link('services/'+k,escape(by[k][1]))
 def crumbs(items): return '<nav class="crumb" aria-label="Breadcrumb">'+ ' / '.join(items)+'</nav>'
 def curated_photo(key):
@@ -1098,6 +1154,117 @@ def service_example_gallery(key):
         'landscape-design': ['terraced-planted-patio','brick-walkway-stone-beds','curved-wall-patio-aerial'],
     }
     return curated_gallery(examples[key])
+# Per-service planning details: property-specific options and estimates require consultation.
+SERVICE_PLANNING_GUIDES = {
+  "mowing": [
+    "Plan your lawn mowing service",
+    [
+      [
+        "01 / Visit",
+        "What a visit covers",
+        "We cut at a height suited to grass growth and edge along hard surfaces and beds. Ask about edging frequency, areas that need special trimming and how you would like clippings handled."
+      ],
+      [
+        "02 / Timing",
+        "Recurring mowing and seasonal growth",
+        "During active growth, recurring weekly visits are typical. Slower growth or saturated soil may change timing. One-time work depends on your lawn and scheduling, so confirm availability when requesting the estimate."
+      ],
+      [
+        "03 / Estimate",
+        "Tell us about your lawn",
+        "Have the approximate mowable area, slope, access, gate width, pet arrangements and hidden obstacles ready. An agreed visit scope and preferred frequency help us understand your property and prepare a quote."
+      ]
+    ]
+  ],
+  "landscaping": [
+    "Plan your landscape installation",
+    [
+      [
+        "01 / Existing conditions",
+        "Renovate or start fresh",
+        "We can shape new beds or refresh existing plantings. Identify which features stay, what needs removal, and any grading, drainage, soil or access issues before deciding the layout."
+      ],
+      [
+        "02 / Preparation",
+        "Plants, beds and finishing details",
+        "Compare plant sizes at maturity, sun and shade, moisture needs and seasonal interest. Discuss bed preparation, planting arrangement, mulch, edging and cleanup to agree on the installation scope."
+      ],
+      [
+        "03 / Establishment",
+        "Plan for after the work",
+        "Discuss watering and early plant care before installation. Separate ongoing services such as mulching or bed maintenance may suit the new landscape. If you need a full concept and layout first, start with landscape design."
+      ]
+    ]
+  ],
+  "hardscaping": [
+    "Plan a patio, walkway or retaining wall",
+    [
+      [
+        "01 / Project type",
+        "Use and layout",
+        "A patio creates a gathering area, a walkway connects spaces and a retaining wall can create transitions on sloped terrain. Consider size, intended use, access points and elevation changes during the site evaluation."
+      ],
+      [
+        "02 / Materials",
+        "Surface and foundation",
+        "We discuss pavers, stone and retaining wall block options. Preparation may involve grading, compaction and a base matched to the project. Plan water movement and how surfaces transition to existing steps or doors."
+      ],
+      [
+        "03 / Process",
+        "From site review to final walkthrough",
+        "Discuss layout, dimensions, materials, drainage and access before confirming scope and schedule. After installation, review the finished project and ask about care. For the estimate, flag slopes and site constraints early."
+      ]
+    ]
+  ],
+  "landscape-design": [
+    "From design consultation to installation planning",
+    [
+      [
+        "01 / Site and goals",
+        "Understand the property",
+        "Discuss layout, sunlight, soil, slopes, drainage, features to retain and daily use. Bring inspiration and identify budget and maintenance preferences so priorities are clear."
+      ],
+      [
+        "02 / Design concept",
+        "Compare layouts and materials",
+        "A tailored plan can include proposed planting, hardscape areas and circulation. Review plant choices for the site and desired upkeep. Ask what drawing format and feedback rounds are included."
+      ],
+      [
+        "03 / Phases",
+        "Agree on the next steps",
+        "Decide how to prioritize the work, whether installation will happen together or in stages and how access and grading affect sequencing. The design quote should identify deliverables; installation and maintenance can be planned separately."
+      ]
+    ]
+  ],
+  "drainage": [
+    "Assess runoff, standing water and washout",
+    [
+      [
+        "01 / Observe",
+        "Find where water comes from",
+        "Identify downspouts, low spots, slopes and visible paths that water takes toward beds, paths or structures. Note erosion or washout and photograph the site when it rains."
+      ],
+      [
+        "02 / Options",
+        "Plan the route for water",
+        "An evaluation can consider grades, where drainage pipe or a downspout connection may fit, and whether the destination for runoff is suitable. Our photos show trenching and pipe connections; a specific solution depends on the assessment."
+      ],
+      [
+        "03 / Estimate",
+        "Describe the affected areas",
+        "Share how often water collects, how long it remains, known utilities or irrigation, existing drains and access restrictions. Discuss changes to nearby planting or hardscape and whether related work belongs in the quote."
+      ]
+    ]
+  ]
+}
+
+def service_planning_guide(key):
+    guide=SERVICE_PLANNING_GUIDES.get(key)
+    if not guide:
+        return ''
+    title,details=guide
+    return sec(eye('Planning your project')+heading(escape(title))+grid([card(escape(label),escape(name),escape(body)) for label,name,body in details])+actions(action('contact','Request a Quote')))
+
 def service_example_heading(key):
     return {
         'aeration-seeding':'Lawn establishment and turf examples',
@@ -1107,7 +1274,7 @@ def service_example_heading(key):
     }.get(key,'Project examples')
 def service_example_note(key):
     return para('These photos illustrate yard conditions and lawn work, rather than documenting an individual aeration, seeding or fertilizer application.') if key in ('aeration-seeding','fertilization-weed-control') else ''
-categories=[('01 / Ongoing care','Lawn care &amp; mowing','Mowing, turf nutrition and seasonal seeding.','services#group-1','Explore lawn care'),('02 / Landscaping','Planting &amp; landscape care','Planting and installation, bed care and outdoor space planning.','services/landscaping','Explore landscape installation'),('03 / Outdoor spaces','Hardscaping','Paths, patios and the surfaces that connect them.','services/hardscaping','Explore hardscaping')]
+categories=[('01 / Ongoing care','Lawn care &amp; mowing','Recurring mowing, seasonal feeding and weed control, aeration, overseeding and cleanup.','services/lawn-care','Explore lawn care'),('02 / Landscaping','Planting &amp; landscape care','Landscape design, planting and installation, and care for established beds.','services/landscaping','Explore landscape installation'),('03 / Outdoor spaces','Hardscaping','Patios, walkways and retaining walls, with drainage and site conditions considered.','services/hardscaping','Explore hardscaping')]
 google_reviews_url='https://www.google.com/maps/search/?api=1&amp;query=Edwards+Landscape+Group&amp;query_place_id=ChIJ657FRVRLSaIR9JOl_BJDDQo'
 reviews=[
 ('Julianne Albert','From start to finish they were professional, quick to respond, and provided quality work.'),
@@ -1119,15 +1286,46 @@ def review_card(name,text):
 page('',
     hero('Central Virginia',draft('Lawn care &amp; landscaping in Lynchburg, VA.'),draft('From the first spring cut to a new garden path, start with the care your property needs.'),'Homepage still image',actions(action('contact','Request a Quote'),link('services','Explore services','outline'))).replace('<section class="hero">','<section class="hero compact-hero home-hero">',1) +
     '<div class="trust"><div class="wrap"><span class="trust-item">Lynchburg, Virginia</span><span class="trust-item">Lawn care</span><span class="trust-item">Mowing</span><span class="trust-item">Aeration &amp; seeding</span><span class="trust-item">Landscaping</span><span class="trust-item">Hardscaping</span></div></div><aside class="award wrap">'+art('award-image','Lynchburg Living: The Best of Lynchburg 2027',False)+'<div>'+eye('Local recognition')+'<strong>Lynchburg Living<br>Best of Lynchburg 2027</strong></div></aside>'+
-    sec(eye('Services')+heading(draft('Make the most of your outdoors.'))+grid([card(k,t,draft(p),link(dst,draft(a)+' →')) for k,t,p,dst,a in categories]))+
+    sec(eye('Services')+heading(draft('Make the most of your outdoors.'))+grid([card(k,t,draft(p),link(dst,draft(a)+' →')) for k,t,p,dst,a in categories])+para('Explore also: '+link('services/landscape-design','Landscape design')+' · '+link('services/drainage','Landscape drainage')+' · '+link('services','All services')))+
     sec('<div class="split">'+homepage_work_photos()+'<div>'+eye('Our work')+heading('Local work. Lasting care.')+para('See examples of freshly maintained lawns, planting beds and inviting outdoor spaces from Edwards job photos.')+link('our-work','Our Work →','outline')+'</div></div>','soft')+area()+
-    sec(eye('Why choose Edwards')+heading(draft('The people behind the work.'))+grid([card('01','Communication',draft('Quote, scheduling and follow-up details.')),card('02','Local experience',draft('Verified company background.')),card('03','Customer review','“'+reviews[0][1]+'” — '+reviews[0][0]+', Google',link('about#reviews','Read customer reviews'))]),'soft')+quote())
+    sec(eye('Why choose Edwards')+heading(draft('The people behind the work.'))+grid([card('01','Communication',draft('Quote, scheduling and follow-up details.')),card('02','Local experience','A locally owned, licensed and insured Lynchburg business.',link('about','Meet the Edwards team')),card('03','Customer review','“'+reviews[0][1]+'” — '+reviews[0][0]+', Google',link('about#reviews','Read customer reviews'))]),'soft')+quote())
+# A commercial lawn-care hub, separate from the broad company homepage and detailed services.
+# Use a compact text-led introductory section; no editorial image is repeated from another page.
+lawn_services=[
+    ('01','Recurring mowing','Regular growing-season mowing, edging and clearing clippings from paved surfaces help keep the lawn tidy. Discuss weekly or slower-growth scheduling based on the property.', 'mowing'),
+    ('02','Fertilization &amp; weed control','Seasonal nutrition and targeted weed treatment can be planned around turf condition, previous applications and seeding dates. Ask about a single treatment or a seasonal plan.', 'fertilization-weed-control'),
+    ('03','Core aeration &amp; overseeding','For compacted soil or thin turf, discuss core aeration, seed selection and the appropriate timing. Plan for watering and the first mowing after seed establishes.', 'aeration-seeding'),
+    ('04','Fall &amp; winter cleanup','Leaf collection, sticks and seasonal debris can be addressed as part of your fall or winter property care. Confirm the areas to clear, timing and debris disposal options.', 'fall-winter-cleanup'),
+]
+lawn_faqs=[
+    ('Can I arrange recurring mowing with other lawn care services?','Tell us which ongoing services you need, and we can discuss an appropriate scope and schedule together.'),
+    ('Do I need every service each season?','Not necessarily. Recommendations depend on grass growth, soil compaction, weeds, yard conditions and your goals. Tell us about recent applications and seeding before planning treatments.'),
+    ('What affects the lawn care estimate?','Share the approximate lawn area, slopes, gates and other access details, turf condition, desired visit schedule and which seasonal work or cleanup you need. Your quote will reflect the agreed work.'),
+    ('Is lawn care offered at my address?','Edwards serves Lynchburg and surrounding Central Virginia communities. Share the property address and work requested so we can confirm availability and scheduling.'),
+]
+page('services/lawn-care',
+    sec(crumbs([link('','Home'),link('services','Services'),'Lawn Care'])+eye('Service guide')+'<h1>Lawn Care Services in Lynchburg &amp; Central Virginia</h1>'+
+        para(service_intro(LAWN_CARE_SERVICE[2]))+actions(action('contact','Request a Quote'),tel()),'soft area-hub')+
+    sec(heading('Plan the right care for your lawn')+para('Start with the condition of your grass and the work you want help with. These services address different needs, so choose the ones you want to discuss rather than assuming every property needs the same program.')+
+        grid([card(k,title,body,link('services/'+slug,'Explore '+escape(by[slug][1])+' →')) for k,title,body,slug in lawn_services],'two'))+
+    sec(heading('Coordinate service through the growing season')+
+        grid([
+            card('Spring','Resume regular care','Discuss mowing as growth resumes, weed pressure and any treatments appropriate for the lawn.'),
+            card('Summer','Adjust to the conditions','Review mowing height and timing in heat or drought, and plan treatment around turf stress.'),
+            card('Fall','Review turf recovery','Discuss compacted ground, thinning grass, aeration, overseeding and cleanup; coordinate treatments with new seed.'),
+            card('Winter','Manage seasonal debris','Plan leaf and branch cleanup where needed and review priorities for the next growing season.'),
+        ],'two')+para('Seasonal timing varies with grass type, weather and site conditions. See our '+link('resources','seasonal lawn care guides')+' for more planning ideas.'),'soft')+
+    sec(heading('Requesting a lawn care estimate')+para('Tell us your property address, approximate lawn size, areas needing attention, access constraints and desired service frequency. Include prior treatments or recent seeding and any special areas to keep clear. We can review the work with you and confirm service scope and timing.')+actions(action('contact','Request a Quote'),tel()))+
+    service_coverage()+
+    sec(heading('Common questions')+''.join('<details class="faq"><summary>'+escape(question)+'</summary>'+para(escape(answer))+'</details>' for question,answer in lawn_faqs),'soft')+quote())
+
 for k,name,intro,scope,benefit,process,q,a,related in services:
     name=escape(name)
     page('services/'+k,
         hero('Service guide',SERVICE_HEADINGS[k],service_intro(intro),name+' image',actions(action('contact','Request a Quote'),tel()),crumbs([link('','Home'),link('services','Services'),name])).replace('<section class="hero">','<section class="hero service-hero">',1)+
         (sec('<div class="certification"><img src="@assets/images/credentials/nds-drainage-certification.png" width="384" height="368" alt="NDS Professional Drainage Certified Contractor badge" loading="lazy"><div>'+eye('Professional certification')+heading('NDS Professional Drainage Contractor')+para('Edwards Landscape Group has earned the NDS Professional Drainage Contractor certification.')+'</div></div>') if k=='drainage' else '')+
         sec(eye('Service details')+heading('What’s included')+grid([card('01','Scope',draft(scope)),card('02','Benefit',draft(benefit)),card('03','Process',draft(process))]))+
+        service_planning_guide(k)+
         sec(eye('Our work')+heading(service_example_heading(k))+service_example_note(k)+service_example_gallery(k)+link('our-work','Explore Our Work →'),'soft')+
         sec(eye('Good to know')+heading('Common questions')+''.join('<details class="faq"><summary>'+escape(question)+'</summary>'+para(escape(answer))+'</details>' for question,answer in [(q,a)]+extra_faqs[k]))+
         service_coverage()+sec(heading('Related services &amp; resources')+actions(sl(related),link('resources','Lawn Care Tips &amp; Resources'))+intent_links(k),'soft')+quote())
@@ -1152,21 +1350,46 @@ projects=[
     ('our-work/terraced-retaining-walls','Three-tier retaining wall &amp; landscape beds','We transformed an unusable backyard area experiencing washout into three tiered landscape beds, correcting the issue and enhancing the landscape.','terraced-wall-project-1.jpg',1400,933,'Tiered retaining walls on a wooded hillside',terraced_wall_project),
 ]
 project_details={
-    'our-work/paver-patio': (
-        'From gravel to a functional patio',
-        'This family had a gravel-covered area in front of their existing retaining wall and wanted a more functional outdoor space. We removed the gravel and installed pavers, leaving the retaining wall in place. The finished patio provides a stable, inviting surface for the family to gather, relax and spend warm evenings outdoors together.'
-    ),
-    'our-work/terraced-retaining-walls': (
-        'From backyard washout to landscaped tiers',
-        'The client had an unusable area in their backyard that was experiencing significant washout. We created a three-tier landscape bed using Dominion Block Cornerstone 100 retaining wall blocks in the Aspen color. The new tiers corrected the washout problem while adding structure and attractive landscaping to a previously unusable part of the backyard.'
-    ),
+    'our-work/paver-patio': {
+        'heading': 'From gravel to a functional patio',
+        'steps': [
+            ('Problem', 'The family had a gravel-covered area in front of an existing retaining wall. They wanted a more stable outdoor surface where they could gather and relax on warm evenings.'),
+            ('Solution &amp; materials', 'Edwards removed the gravel and installed pavers in the same outdoor area, in front of the existing retaining wall.'),
+            ('Result', 'The finished paver patio gave the family a stable outdoor gathering space for spending warm evenings together.'),
+        ],
+        'planning': 'Considering a similar project? Share the approximate size of the area, your existing surface, the layout of any walls or steps, and how you hope to use the space. These details help frame the discussion about layout, materials and the proposed scope.',
+        'related': [
+            ('services/hardscaping','Explore patios and hardscaping'),
+            ('services/landscape-design','Explore landscape design'),
+            ('services/drainage','Discuss landscape drainage'),
+        ],
+    },
+    'our-work/terraced-retaining-walls': {
+        'heading': 'From backyard washout to landscaped tiers',
+        'steps': [
+            ('Problem', 'The client had an unusable part of their backyard that was experiencing significant washout. The goal was to correct that problem and make the area a more attractive part of the landscape.'),
+            ('Solution &amp; materials', 'Edwards created a three-tier landscaped bed using Dominion Block Cornerstone 100 retaining wall blocks in the Aspen color.'),
+            ('Result', 'The three landscaped tiers corrected the washout problem while improving the appearance and usability of the previously unusable part of the backyard.'),
+        ],
+        'planning': 'Dealing with an eroding slope or washout? Describe where runoff comes from, where soil is being lost, and whether there are existing walls or nearby structures. The conditions of your own property determine the appropriate response, so the project shown here is a starting point for discussion, not a one-size-fits-all design.',
+        'related': [
+            ('services/hardscaping','Explore retaining walls and hardscaping'),
+            ('services/drainage','Discuss landscape drainage'),
+            ('services/landscaping','Explore landscape planting and installation'),
+        ],
+    },
 }
 for path,title,description,filename,width,height,alt,photos in projects:
     cover=project_cover(filename,width,height,alt)
-    detail_heading,detail_description=project_details[path]
+    details=project_details[path]
     page(path,
         hero('Our work',title,description,'Approved project photo',crumb=crumbs([link('','Home'),link('our-work','Our Work'),title])).replace(plate('Approved project photo'),cover)+
-        sec(eye('Project details')+heading(detail_heading)+para(detail_description)+photos()+actions(link('our-work','← Back to Our Work','outline'),link('services/hardscaping','Explore hardscaping →')))+quote())
+        sec(eye('Project details')+heading(details['heading'])+
+            grid([card(f'0{i}',step,escape(body)) for i,(step,body) in enumerate(details['steps'],1)])+
+            heading('Project photos')+photos()+actions(link('our-work','← Back to Our Work','outline')))+
+        sec(heading('Planning a similar project?')+para(escape(details['planning']))+
+            heading('Related services')+actions(*(link(route,label+' →','outline') for route,label in details['related'])),'soft')+
+        quote())
 project_cards=[card('Hardscaping',title,description,link(path,'View project →'),project_cover(filename,width,height,alt)).replace('<article ', '<article data-topic="Hardscaping" ') for path,title,description,filename,width,height,alt,_ in projects]
 service_overview_faqs=[
     ('Do you offer recurring lawn maintenance?','Yes. Edwards provides ongoing lawn mowing and landscape maintenance. Contact us to discuss a schedule that fits your property.'),
@@ -1178,7 +1401,7 @@ service_overview_faqs=[
 ]
 page('services',
     hero('Services','Explore our lawn &amp; landscape services',service_intro('Find the service that fits your property, from lawn care and bed maintenance to planting, design, hardscaping and drainage.'),'Service overview',actions(action('contact','Request a Quote'),tel()))+
-    ''.join(sec(eye(f'0{i} / Services')+heading(g)+grid([card('Service',escape(x[1]),draft(x[2]),sl(x[0])) for x in group]),'soft' if i==2 else '',f'group-{i}') for i,(g,group) in enumerate(groups,1))+
+    ''.join(sec(eye(f'0{i} / Services')+heading(g)+(para(link('services/lawn-care','Explore our lawn care services →')) if i==1 else '')+grid([card('Service',escape(x[1]),draft(x[2]),sl(x[0])) for x in group]),'soft' if i==2 else '',f'group-{i}') for i,(g,group) in enumerate(groups,1))+
     sec(heading('Why choose Edwards')+grid([
         info_card('Licensed &amp; insured',para('Edwards Landscape Group is licensed and insured for your peace of mind.')),
         info_card('Locally owned',para('A Lynchburg-grown business led by Will Edwards, serving Central Virginia.')+para(link('about','Meet our team →'))),
@@ -1214,7 +1437,7 @@ def additional_area_list():
             para('Contact us with your property address to confirm availability.')+action('contact','Request a Quote')+'</div>')
 
 def area_service_groups():
-    return grid([info_card(escape(title),'<ul class="area-service-links">'+''.join('<li>'+sl(s[0])+'</li>' for s in group)+'</ul>') for title,group in groups],'area-service-grid')
+    return grid([info_card(escape(title),'<ul class="area-service-links">'+('<li>'+sl('lawn-care')+'</li>' if title=='Lawn care' else '')+''.join('<li>'+sl(s[0])+'</li>' for s in group)+'</ul>') for title,group in groups],'area-service-grid')
 
 def area_faqs(items):
     return ''.join('<details class="faq"><summary>'+escape(question)+'</summary>'+para(escape(answer))+'</details>' for question,answer in items)
@@ -1247,7 +1470,8 @@ for slug,location in AREA_PAGES.items():
         sec('<div class="area-location-note">'+para('Service availability is confirmed by address and scope.')+'</div>'+
             '<div class="area-planning-layout"><div>'+heading(escape(location['planning_title']))+para(escape(location['planning_text']))+'</div>'+
             '<div>'+heading(escape(location['priority_title']))+para(escape(location['priority_text']))+
-            '<ul class="area-priorities">'+''.join('<li>'+escape(priority)+'</li>' for priority in location['priorities'])+'</ul></div></div>','','property-care')+
+            '<ul class="area-priorities">'+''.join('<li>'+escape(priority)+'</li>' for priority in location['priorities'])+'</ul>'+
+            (para('Explore '+', '.join(link(route,escape(label)) for route,label in location.get('priority_services',[]))+'.') if location.get('priority_services') else '')+'</div></div>','','property-care')+
         sec(heading('Explore services for your '+name+' property')+para('Choose the services you would like to discuss. Availability depends on your address, site and requested work.')+area_service_groups(),'soft','area-services')+
         sec(heading('Questions about service in '+name)+area_faqs(location['faqs']),'','area-faqs')+
         sec(heading('Explore other service areas')+area_other_links(slug)+para(link('service-areas','See all service areas →')),'soft','other-service-areas')+
@@ -1275,13 +1499,15 @@ article_photos=[
 for (path,title,date,topic,related,focus),(image,image_alt) in zip(articles,article_photos):
     articlecards.append(card(topic,escape(title),f'<time datetime="{date}">{date}</time>',link(path,'Read article: '+escape(title)),photo(image,image_alt)).replace('<article ',f'<article data-topic="{topic}" '))
     content=(ROOT/'content'/(path.split('/')[-1]+'.html')).read_text(encoding='utf-8')
+    # Normalize inherited article trailing whitespace in regenerated output.
+    content=re.sub(r'[ \t]+(?=\n)', '', content)
     content=content.replace('</article></div>',founder_profile(path)+'</article></div>',1)
     page(path,
          hero(topic,escape(title),f'<time datetime="{date}">{date}</time>'+article_byline(path),'Article header image',crumb=crumbs([link('','Home'),link('resources','Resources')])).replace(plate('Article header image'),photo(image,image_alt))+
          sec(content+heading('Related service')+sl(related)+intent_links(path)+para(link('resources','Back to all resources →')))+quote())
 page('resources',
      hero('Resources','Seasonal lawn care guides',draft('Choose a guide for early spring, summer heat, early fall lawn recovery or late-fall winter preparation.'),'Resources header image')+
-     sec(eye('Browse by topic')+heading(draft('Advice for every season.'))+filters(topics)+grid(articlecards))+quote())
+     sec(eye('Browse by topic')+heading(draft('Advice for every season.'))+filters(topics)+grid(articlecards)+para('Looking for help maintaining your lawn? '+link('services/lawn-care','Explore our lawn care services')+'.'))+quote())
 def field(id,label,kind='text',auto='',options=None):
     required = id!='referral'
     attrs=f'id="{id}" aria-describedby="{id}-error"'+(' required' if required else '')+(f' autocomplete="{auto}"' if auto else '')

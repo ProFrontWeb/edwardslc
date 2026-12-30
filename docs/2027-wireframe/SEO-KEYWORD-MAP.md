@@ -2,15 +2,15 @@
 
 ## Scope
 
-The routes below use the existing production no-trailing-slash convention (except `/`). This is a pre-launch, content-based review of the 31 non-indexable wireframe pages, not a measured ranking or Search Console cannibalization report. The targets below are suggested primary topics and intents, not verified search-volume estimates or phrases that must be repeated verbatim. Related pages can share natural vocabulary and geographic terms where useful.
+The routes below use the existing production no-trailing-slash convention (except `/`). This is a pre-launch, content-based review of the 32 non-indexable wireframe pages, not a measured ranking or Search Console cannibalization report. The targets below are suggested primary topics and intents, not verified search-volume estimates or phrases that must be repeated verbatim. Related pages can share natural vocabulary and geographic terms where useful.
 
 The audit identified these main overlaps and separated their roles:
-- Home is the broad local business landing page; Services is a service-discovery hub; Landscaping focuses on planting and installation; Landscape Design focuses on planning. Hardscaping and landscape drainage retain their distinct construction and water-management intents.
+- Home is the broad local business landing page; Services is a service-discovery hub; Lawn Care owns commercial recurring-care planning and directs visitors to distinct mowing, turf treatment, aeration, seeding and cleanup pages; Landscaping focuses on planting and installation; Landscape Design focuses on planning. Hardscaping and landscape drainage retain their distinct construction and water-management intents.
 - Mulch installation, garden bed upkeep, and seasonal yard cleanup are separate service intents.
 - Our Work is a portfolio, with individual project case studies rather than competing contractor landing pages.
 - Resources is an informational library; the four articles cover early spring startup, preparation for summer heat, early fall recovery, and late-fall readiness before winter dormancy. The late-fall article refers readers to the earlier recovery guide for seeding and renovation timing instead of repeating its plan.
 - Service Areas is the geographic coverage hub; individual community pages focus on address-level availability and property planning. The homepage retains the broad provider intent and individual service pages own the detailed service-specific topics; quote/contact focuses on contacting the business.
-- Each of the eleven service pages retains Lynchburg as the primary market while explicitly covering surrounding Central Virginia. The individual service pages link to all six community pages, and the community pages link to the relevant service information. No service-by-community duplicates are generated.
+- Each of the twelve service detail and hub pages retains Lynchburg as the primary market while explicitly covering surrounding Central Virginia. The individual service pages link to all six community pages, and the community pages link to the relevant service information. No service-by-community duplicates are generated.
 - Related-service, project, and seasonal-guide links now lead readers to the page that owns each topic.
 
 ## Primary page intents
@@ -19,6 +19,7 @@ The audit identified these main overlaps and separated their roles:
 | --- | --- | --- |
 | `/` | lawn care and landscaping company Lynchburg VA | Commercial / broad local business |
 | `/services` | lawn and landscape service list | Commercial navigation / service discovery |
+| `/services/lawn-care` | recurring lawn care services Lynchburg VA | Commercial / coordinated ongoing and seasonal lawn care |
 | `/services/mowing` | weekly lawn mowing Lynchburg VA | Commercial / recurring mowing service |
 | `/services/aeration-seeding` | core aeration and overseeding Lynchburg VA | Commercial / turf renovation |
 | `/services/fertilization-weed-control` | lawn fertilization and weed control Lynchburg VA | Commercial / lawn treatment |
@@ -59,6 +60,6 @@ Privacy is an administrative page, not a commercial search target.
 
 ## Verification
 
-Validated all 31 pages for unique titles, descriptions and H1 headings, matching canonical URLs, valid JSON-LD and noindex directives. Checked 1,315 internal file and fragment references. All six service-area pages link to the shared service pages, and each service page links back to all six areas without creating service-by-location duplicates. Every page is reachable within two clicks from home; the coverage hub links to all six community pages, which link back to it, to the eleven service pages, quote form and other communities. No production indexing or ranking change was made.
+The 32-page remediation revision adds one service hub and preserves the existing clean canonical routes. The route checker validates titles, descriptions, H1 headings, canonicals, schema nodes, coverage and internal references. All six service-area guides link to the shared service pages including the lawn-care hub. No service-by-location duplicates or production indexing/ranking changes were made.
 
 References: [Google Search Central's title-link guidance](https://developers.google.com/search/docs/appearance/title-link), [SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide), and [Virginia Cooperative Extension fall lawn care guidance](https://www.pubs.ext.vt.edu/430/430-520/430-520.html) for the distinction between early fall turf establishment and late-fall preparation.
