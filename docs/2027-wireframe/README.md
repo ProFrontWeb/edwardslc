@@ -58,12 +58,16 @@ The wireframe includes a hidden Web3Forms-style `botcheck` honeypot and an expli
 
 Before enabling email delivery on the redesigned site:
 
-1. Port the operational Web3Forms integration from `src/pages/contact.astro` (including field names, recipient access key, POST handling, consent and success/error handling). Keep the hidden `name="botcheck"` checkbox unchecked by default.
+1. Port the corrected Web3Forms integration from `src/pages/contact.astro` (including field names, recipient access key, POST handling, consent and success/error handling). Keep the hidden `name="botcheck"` checkbox unchecked by default. Preserve the success-only Google Ads conversion logic: keep the base tag separate from the conversion event, require both an HTTP 2xx response and Web3Forms JSON `success: true`, guard duplicate in-flight submissions, and emit exactly one conversion after confirmed success. Never emit on page load, button click, local preview validation, CAPTCHA rejection or provider failure. Keep advertising tags and actual requests disabled in the review preview.
 2. Replace the entire local CAPTCHA preview with `<div class="h-captcha" data-captcha="true"></div>` inside the form and load `<script src="https://web3forms.com/client/script.js" async defer></script>` once on the contact page. Consider the widget's compact size on narrow screens.
 3. Confirm hCaptcha is enabled and mandatory in the Web3Forms dashboard's spam settings. Reject missing or expired CAPTCHA tokens in the real submit handler, include the valid token with the real submission, and handle Web3Forms verification errors. Remove the preview-only validation and copy rather than treating a checked preview box as verification.
 4. Test a legitimate request, a missing/invalid CAPTCHA, a populated honeypot and the success/error states on staging before launch. Confirm the submission reaches the intended business inbox and that the final privacy notice covers the live CAPTCHA/form providers.
 
 See [Web3Forms hCaptcha setup](https://docs.web3forms.com/getting-started/customizations/spam-protection/hcaptcha).
+
+## Quote conversion regression check
+
+Run `node --test scripts/check-quote-conversion.mjs` at the repository root. This checks the launch integration with mocked form responses and tracking calls, including failed requests, retries and duplicate submissions. The branch preview remains a non-submitting, analytics-free demo; at launch, repeat these checks with a staging form and test conversion destination before enabling production measurement.
 
 ## Editing
 
