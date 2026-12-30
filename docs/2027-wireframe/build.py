@@ -86,10 +86,10 @@ def card(k,title,body='',action='',media=''):
     action=action.replace('</a>', ' <span aria-hidden="true">→</span></a>')
     return '<article class="card">'+media+eye(k)+'<h3>'+title+'</h3>'+para(body)+action+'</article>'
 images={
- 'Homepage still image':('home-landscape-banner','Green lawn, landscaped planting beds and an Edwards crew member outside a brick home'),
- 'Service overview':('crew-pavers-full','Edwards crew working on a paver walkway'),
+ 'Homepage still image':('home-landscape-banner','Green lawn, landscaped planting beds and a team member outside a brick home'),
+ 'Service overview':('crew-pavers-full','The team working on a paver walkway'),
  'Our Work image':('our-work-banner','Aerial view of a neatly striped lawn bordered by woodland and planting beds'),
- 'About crew image':('about-crew-banner','Edwards crew member installing a paver patio'),
+ 'About crew image':('about-crew-banner','Team member installing a paver patio'),
  'Team photo':('team-group','Edwards Landscape Group team outdoors'),
  'Approved project photo':('landscaping','Aerial view of an excavator and drainage pipes beside a house'),
  'Featured project':('hardscaping','Gray paver patio beside deck stairs and a brick house'),
@@ -101,18 +101,18 @@ images={
  'Bed Maintenance image':('bed-maintenance','Aerial view of curved, edged planting beds with neatly trimmed shrubs'),
  'Tree &amp; Shrub Care image':('shrub-hero','Trees and shrubs in a mulched landscape bed'),
  'Fall &amp; Winter Cleanup image':('fall-winter-cleanup','Landscaper using a leaf blower to clear fallen leaves from a lawn'),
- 'Hardscaping image':('hardscape-banner-highres','Edwards crew member working with pavers'),
- 'Landscaping image':('crew-landscaping','Edwards crew working in a garden bed'),
+ 'Hardscaping image':('hardscape-banner-highres','Team member working with pavers'),
+ 'Landscaping image':('crew-landscaping','The team working in a garden bed'),
  'Landscape Design image':('landscape-design','Landscape design drawing showing stone driveway columns and construction details'),
  'Drainage image':('drainage-aerial-real','Aerial view of a residential drainage installation in progress beside a home'),
 }
-# Curated, anonymized WebP derivatives of Edwards job photos (source blobs in PHOTO-SELECTION.md).
+# Curated, anonymized WebP derivatives of the team’s project photos (source blobs in PHOTO-SELECTION.md).
 CURATED_PHOTOS = {
   "about-crew-banner": [
     "about-crew-banner.webp",
     1440,
     910,
-    "Edwards crew member installing a paver patio"
+    "Team member installing a paver patio"
   ],
   "mowed-lawn-residential-aerial": [
     "edwards-mowed-lawn-residential-aerial.webp",
@@ -292,7 +292,7 @@ def plate(label):
     return '<figure><div class="plate" aria-hidden="true"></div><figcaption>'+draft(label)+'</figcaption></figure>'
 def action(path,label): return link(path,draft(label)+' <span aria-hidden="true">↗</span>','btn')
 def tel(label='Call (434) 942-2455'):
-    if label.startswith('Call '): label='<span class="call-short">Call Edwards</span><span class="call-full">'+label+'</span>'
+    if label.startswith('Call '): label='<span class="call-short">Call the team</span><span class="call-full">'+label+'</span>'
     return f'<a class="call" href="tel:+14349422455">{label}</a>'
 def actions(*xs): return '<div class="actions">'+''.join(xs)+'</div>'
 def hero(k,title,body,media,buttons='',crumb=''):
@@ -338,7 +338,7 @@ AREA_PAGES = {
     "summary": "Care for lawns, mature trees and planting beds.",
     "image": "landscaped-front-garden",
     "image_alt": "Front garden with curved mulched beds and a green lawn",
-    "hero": "Edwards serves Forest in Bedford County. Discuss recurring lawn mowing, seasonal turf care, planting beds or a landscape improvement for your Forest property, and we will confirm service availability for your address.",
+    "hero": "Edwards Landscape Group serves Forest in Bedford County. Discuss recurring lawn mowing, seasonal turf care, planting beds or a landscape improvement for your Forest property, and we will confirm service availability for your address.",
     "planning_title": "Plan around sun, shade and lawn use",
     "planning_text": "If your Forest yard combines open turf with mature trees, tell us which areas receive sun and which stay shaded. Note where grass has thinned, leaves collect, or soil stays damp. These conditions help guide the discussion about mowing, aeration, overseeding and treatment timing.",
     "priority_title": "Make the regular visits work for your property",
@@ -360,7 +360,7 @@ AREA_PAGES = {
     "faqs": [
       [
         "Can I arrange recurring lawn care in Forest?",
-        "Edwards offers recurring mowing and landscape maintenance. Share your Forest address, lawn size, access and preferred timing so we can confirm availability and the proposed visit scope."
+        "Edwards Landscape Group offers recurring mowing and landscape maintenance. Share your Forest address, lawn size, access and preferred timing so we can confirm availability and the proposed visit scope."
       ],
       [
         "Can you consider shaded and sunny areas separately?",
@@ -390,7 +390,7 @@ AREA_PAGES = {
     "summary": "Lawn maintenance, planting and outdoor projects.",
     "image": "curved-wall-patio-aerial",
     "image_alt": "Aerial view of a paved outdoor area, curved retaining wall and lawn beside a pool",
-    "hero": "Bedford is within the Edwards service area. Ask about recurring lawn care or an outdoor project, whether you are refreshing a planting bed, improving a patio area or dealing with an inconvenient slope. We confirm scope and availability for your exact address.",
+    "hero": "Bedford is within Edwards Landscape Group’s service area. Ask about recurring lawn care or an outdoor project, whether you are refreshing a planting bed, improving a patio area or dealing with an inconvenient slope. We confirm scope and availability for your exact address.",
     "planning_title": "Start with access, slope and runoff",
     "planning_text": "For a Bedford property with changes in elevation, note which lawn areas are accessible to mowing equipment and where water runs or collects after rain. Tell us about downspouts, existing drains, bare soil or washout beside paths and beds. These details help guide a site discussion before proposing planting, grading, drainage or hardscaping work.",
     "priority_title": "Coordinate lawn care with the next outdoor project",
@@ -433,7 +433,7 @@ AREA_PAGES = {
     "name": "Amherst",
     "h1": "Seasonal lawn & landscape care in Amherst",
     "seo": "Amherst, VA Lawn & Landscape Care",
-    "description": "Plan seasonal lawn care, turf recovery, bed maintenance and cleanup for your Amherst property. Confirm scheduling and service availability with Edwards.",
+    "description": "Plan seasonal lawn care, turf recovery, bed maintenance and cleanup for your Amherst property. Confirm scheduling and service availability with the team.",
     "summary": "Seasonal turf care, leaf cleanup and garden upkeep.",
     "image": "fall-winter-cleanup",
     "image_alt": "Landscaper using a leaf blower to clear fallen leaves from a lawn",
@@ -804,7 +804,7 @@ SEO_METADATA = {
   ],
   "services/mulching": [
     "Mulch Installation in Lynchburg & Central VA",
-    "Refresh garden and landscape beds across Lynchburg, VA and Central Virginia. Discuss mulch materials, depth and edge preparation with Edwards."
+    "Refresh garden and landscape beds across Lynchburg, VA and Central Virginia. Discuss mulch materials, depth and edge preparation with the team."
   ],
   "services/bed-maintenance": [
     "Garden Bed Maintenance in Lynchburg & Central VA",
@@ -840,11 +840,11 @@ SEO_METADATA = {
   ],
   "our-work/paver-patio": [
     "Paver Patio Transformation",
-    "See how Edwards replaced gravel in front of an existing retaining wall with pavers to create a stable patio for family gatherings and warm evenings."
+    "See how the team replaced gravel in front of an existing retaining wall with pavers to create a stable patio for family gatherings and warm evenings."
   ],
   "our-work/terraced-retaining-walls": [
     "Three-Tier Retaining Wall & Landscape Beds",
-    "See how Edwards corrected backyard washout with three tiered landscape beds using Dominion Block Cornerstone 100 retaining wall blocks in Aspen."
+    "See how the team corrected backyard washout with three tiered landscape beds using Dominion Block Cornerstone 100 retaining wall blocks in Aspen."
   ],
   "service-areas": [
     "Service Areas in Central Virginia",
@@ -1023,8 +1023,8 @@ def resolve_photo_slots(path,body):
 def page(path,body):
     body=resolve_photo_slots(path,body)
     title,desc=SEO_METADATA[path]
-    # Keep the full brand by default; use the short form for longer keyword-rich titles.
-    title_brand='Edwards' if path.startswith('services/') else 'Edwards Landscape' if path=='our-work/terraced-retaining-walls' else 'Edwards Landscape Group'
+    # Use the full company name consistently in page titles.
+    title_brand='Edwards Landscape Group'
     canonical=canonical_url(path)
     extra_style='<link rel="stylesheet" href="@assets/founder-profile.css?v=20">' if path.startswith('resources/') else ''
     dest=ROOT/path/'index.html'
@@ -1287,8 +1287,8 @@ page('',
     hero('Central Virginia',draft('Lawn care &amp; landscaping in Lynchburg, VA.'),draft('From the first spring cut to a new garden path, start with the care your property needs.'),'Homepage still image',actions(action('contact','Request a Quote'),link('services','Explore services','outline'))).replace('<section class="hero">','<section class="hero compact-hero home-hero">',1) +
     '<div class="trust"><div class="wrap"><span class="trust-item">Lynchburg, Virginia</span><span class="trust-item">Lawn care</span><span class="trust-item">Mowing</span><span class="trust-item">Aeration &amp; seeding</span><span class="trust-item">Landscaping</span><span class="trust-item">Hardscaping</span></div></div><aside class="award wrap">'+art('award-image','Lynchburg Living: The Best of Lynchburg 2027',False)+'<div>'+eye('Local recognition')+'<strong>Lynchburg Living<br>Best of Lynchburg 2027</strong></div></aside>'+
     sec(eye('Services')+heading(draft('Make the most of your outdoors.'))+grid([card(k,t,draft(p),link(dst,draft(a)+' →')) for k,t,p,dst,a in categories])+para('Explore also: '+link('services/landscape-design','Landscape design')+' · '+link('services/drainage','Landscape drainage')+' · '+link('services','All services')))+
-    sec('<div class="split">'+homepage_work_photos()+'<div>'+eye('Our work')+heading('Local work. Lasting care.')+para('See examples of freshly maintained lawns, planting beds and inviting outdoor spaces from Edwards job photos.')+link('our-work','Our Work →','outline')+'</div></div>','soft')+area()+
-    sec(eye('Why choose Edwards')+heading(draft('The people behind the work.'))+grid([card('01','Communication',draft('Quote, scheduling and follow-up details.')),card('02','Local experience','A locally owned, licensed and insured Lynchburg business.',link('about','Meet the Edwards team')),card('03','Customer review','“'+reviews[0][1]+'” — '+reviews[0][0]+', Google',link('about#reviews','Read customer reviews'))]),'soft')+quote())
+    sec('<div class="split">'+homepage_work_photos()+'<div>'+eye('Our work')+heading('Local work. Lasting care.')+para('See examples of freshly maintained lawns, planting beds and inviting outdoor spaces from the team’s project photos.')+link('our-work','Our Work →','outline')+'</div></div>','soft')+area()+
+    sec(eye('Why choose Edwards Landscape Group')+heading(draft('The people behind the work.'))+grid([card('01','Communication',draft('Quote, scheduling and follow-up details.')),card('02','Local experience','A locally owned, licensed and insured Lynchburg business.',link('about','Meet the team')),card('03','Customer review','“'+reviews[0][1]+'” — '+reviews[0][0]+', Google',link('about#reviews','Read customer reviews'))]),'soft')+quote())
 # A commercial lawn-care hub, separate from the broad company homepage and detailed services.
 # Use a compact text-led introductory section; no editorial image is repeated from another page.
 lawn_services=[
@@ -1301,7 +1301,7 @@ lawn_faqs=[
     ('Can I arrange recurring mowing with other lawn care services?','Tell us which ongoing services you need, and we can discuss an appropriate scope and schedule together.'),
     ('Do I need every service each season?','Not necessarily. Recommendations depend on grass growth, soil compaction, weeds, yard conditions and your goals. Tell us about recent applications and seeding before planning treatments.'),
     ('What affects the lawn care estimate?','Share the approximate lawn area, slopes, gates and other access details, turf condition, desired visit schedule and which seasonal work or cleanup you need. Your quote will reflect the agreed work.'),
-    ('Is lawn care offered at my address?','Edwards serves Lynchburg and surrounding Central Virginia communities. Share the property address and work requested so we can confirm availability and scheduling.'),
+    ('Is lawn care offered at my address?','Edwards Landscape Group serves Lynchburg and surrounding Central Virginia communities. Share the property address and work requested so we can confirm availability and scheduling.'),
 ]
 page('services/lawn-care',
     sec(crumbs([link('','Home'),link('services','Services'),'Lawn Care'])+eye('Service guide')+'<h1>Lawn Care Services in Lynchburg &amp; Central Virginia</h1>'+
@@ -1354,7 +1354,7 @@ project_details={
         'heading': 'From gravel to a functional patio',
         'steps': [
             ('Problem', 'The family had a gravel-covered area in front of an existing retaining wall. They wanted a more stable outdoor surface where they could gather and relax on warm evenings.'),
-            ('Solution &amp; materials', 'Edwards removed the gravel and installed pavers in the same outdoor area, in front of the existing retaining wall.'),
+            ('Solution &amp; materials', 'The team removed the gravel and installed pavers in the same outdoor area, in front of the existing retaining wall.'),
             ('Result', 'The finished paver patio gave the family a stable outdoor gathering space for spending warm evenings together.'),
         ],
         'planning': 'Considering a similar project? Share the approximate size of the area, your existing surface, the layout of any walls or steps, and how you hope to use the space. These details help frame the discussion about layout, materials and the proposed scope.',
@@ -1368,7 +1368,7 @@ project_details={
         'heading': 'From backyard washout to landscaped tiers',
         'steps': [
             ('Problem', 'The client had an unusable part of their backyard that was experiencing significant washout. The goal was to correct that problem and make the area a more attractive part of the landscape.'),
-            ('Solution &amp; materials', 'Edwards created a three-tier landscaped bed using Dominion Block Cornerstone 100 retaining wall blocks in the Aspen color.'),
+            ('Solution &amp; materials', 'The team created a three-tier landscaped bed using Dominion Block Cornerstone 100 retaining wall blocks in the Aspen color.'),
             ('Result', 'The three landscaped tiers corrected the washout problem while improving the appearance and usability of the previously unusable part of the backyard.'),
         ],
         'planning': 'Dealing with an eroding slope or washout? Describe where runoff comes from, where soil is being lost, and whether there are existing walls or nearby structures. The conditions of your own property determine the appropriate response, so the project shown here is a starting point for discussion, not a one-size-fits-all design.',
@@ -1392,7 +1392,7 @@ for path,title,description,filename,width,height,alt,photos in projects:
         quote())
 project_cards=[card('Hardscaping',title,description,link(path,'View project →'),project_cover(filename,width,height,alt)).replace('<article ', '<article data-topic="Hardscaping" ') for path,title,description,filename,width,height,alt,_ in projects]
 service_overview_faqs=[
-    ('Do you offer recurring lawn maintenance?','Yes. Edwards provides ongoing lawn mowing and landscape maintenance. Contact us to discuss a schedule that fits your property.'),
+    ('Do you offer recurring lawn maintenance?','Yes. Edwards Landscape Group provides ongoing lawn mowing and landscape maintenance. Contact us to discuss a schedule that fits your property.'),
     ('Can I combine multiple landscaping services?','Yes. Discuss the services and priorities for your property when requesting a quote so the scope can be planned together.'),
     ('How do I request a quote?','Use the request a quote form or call (434) 942-2455. Share your property address, the services you need and your timing requirements. If you have photos, ask how to share them.'),
     ('Are you licensed and insured?','Yes. Edwards Landscape Group is licensed and insured.'),
@@ -1402,7 +1402,7 @@ service_overview_faqs=[
 page('services',
     hero('Services','Explore our lawn &amp; landscape services',service_intro('Find the service that fits your property, from lawn care and bed maintenance to planting, design, hardscaping and drainage.'),'Service overview',actions(action('contact','Request a Quote'),tel()))+
     ''.join(sec(eye(f'0{i} / Services')+heading(g)+(para(link('services/lawn-care','Explore our lawn care services →')) if i==1 else '')+grid([card('Service',escape(x[1]),draft(x[2]),sl(x[0])) for x in group]),'soft' if i==2 else '',f'group-{i}') for i,(g,group) in enumerate(groups,1))+
-    sec(heading('Why choose Edwards')+grid([
+    sec(heading('Why choose Edwards Landscape Group')+grid([
         info_card('Licensed &amp; insured',para('Edwards Landscape Group is licensed and insured for your peace of mind.')),
         info_card('Locally owned',para('A Lynchburg-grown business led by Will Edwards, serving Central Virginia.')+para(link('about','Meet our team →'))),
         info_card('Care tailored to your property',para('We discuss the landscape, your priorities and service options to find an approach that fits your property.'))
@@ -1421,7 +1421,7 @@ page('services',
     service_coverage()+
     sec(heading('Frequently asked questions')+''.join('<details class="faq"><summary>'+escape(question)+'</summary>'+para(escape(answer))+'</details>' for question,answer in service_overview_faqs),'soft','service-faqs')+quote())
 page('our-work',
-    hero('Our work',draft('Our landscape project gallery'),draft('Explore Edwards job photos of lawns, planting beds, patios and retaining walls, from work in progress to finished landscapes.'),'Our Work image')+
+    hero('Our work',draft('Our landscape project gallery'),draft('Explore the team’s project photos of lawns, planting beds, patios and retaining walls, from work in progress to finished landscapes.'),'Our Work image')+
     sec(eye('Project gallery')+heading('Browse projects')+grid(project_cards,'gallery'))+
     sec(heading('More from our work')+curated_gallery(['mowing-crew-sunlit-lawn','mulched-front-beds-aerial','landscaped-front-garden','terraced-planted-patio','paver-walkway-front-planting','curved-wall-patio-aerial','paver-installation-detail','curved-gravel-base-wall','retaining-wall-construction']),'soft','more-work')+
     sec('<div class="split">'+plate('Featured project')+'<div>'+eye('Featured project')+heading(draft('From first idea to finished landscape.'))+para('Explore our landscape and hardscape services to discuss the outdoor improvements you have in mind.')+link('services','Browse services →')+'</div></div>','soft')+quote())
@@ -1445,7 +1445,7 @@ def area_faqs(items):
 area_hub_faqs=[
     ('Do you serve properties outside these communities?','If your property is near one of our listed service areas, contact us with your address and the work you need. We will confirm whether we can serve your location.'),
     ('How do I confirm service availability?','Request a quote with your property address, the services you are considering and any access or timing requirements. Our team can review the location and scope before scheduling.'),
-    ('Are recurring lawn maintenance services available in my area?','Edwards offers recurring lawn mowing and landscape maintenance. Availability and scheduling depend on your address and the work requested; discuss your needs when requesting a quote.'),
+    ('Are recurring lawn maintenance services available in my area?','Edwards Landscape Group offers recurring lawn mowing and landscape maintenance. Availability and scheduling depend on your address and the work requested; discuss your needs when requesting a quote.'),
 ]
 page('service-areas',
     sec(crumbs([link('','Home'),'Service Areas'])+'<h1>Proudly serving Central Virginia</h1>'+
@@ -1479,7 +1479,7 @@ for slug,location in AREA_PAGES.items():
 page('about',
     hero('About Edwards Landscape Group',draft('Local people. Thoughtful landscape care.'),draft("A Lynchburg-grown landscape company led by founder Will Edwards and the team behind the work."),'About crew image').replace('<section class="hero">','<section class="hero compact-hero about-hero">',1)+
     sec('<div class="split"><div>'+eye('Founder &amp; owner')+heading('Meet Will Edwards')+para(draft("Will Edwards is a young business owner from Lynchburg, Virginia, and the founder of Edwards Landscape Group. Over the years, he has grown Edwards Landscape Group into a local team that helps homeowners with everything from routine lawn care and landscape maintenance to planting and hardscaping projects."))+para(draft("Will's approach is simple: show up prepared, communicate clearly and pay attention to the details. As the company has grown, he has kept that local, personal approach at the center of the work."))+'</div><figure class="photo founder-headshot"><img src="@photo/will-headshot.jpg" width="840" height="1050" alt="Will Edwards, founder and owner of Edwards Landscape Group" loading="lazy"></figure></div>','','william-edwards')+
-    sec('<div class="split">'+plate('Team photo')+'<div>'+eye('The people behind the work')+heading('Meet the crew')+para(draft("The Edwards crew brings that approach to the properties it cares for, from regular lawn maintenance to larger landscape projects. Meet the people behind the work and see the finished outdoor spaces they help create."))+link('our-work','See our projects →')+'</div></div>','soft')+
+    sec('<div class="split">'+plate('Team photo')+'<div>'+eye('The people behind the work')+heading('Meet the crew')+para(draft("The team brings that approach to the properties it cares for, from regular lawn maintenance to larger landscape projects. Meet the people behind the work and see the finished outdoor spaces they help create."))+link('our-work','See our projects →')+'</div></div>','soft')+
     sec(eye('What to expect')+heading(draft('From first conversation to follow-up.'))+grid([card('01','Quote',draft('Tell us about your property and the work you have in mind. We discuss your goals, timing and service options.')),card('02','Scheduling &amp; work',draft('Once the scope is agreed, we coordinate scheduling and property access so the crew can arrive prepared.')),card('03','Follow-up',draft('After the work, we discuss next steps and any ongoing care your landscape may need.'))]))+
     sec(eye('Local work, real feedback')+heading('Customer reviews')+para('A few words from customers who shared their experiences on Google.')+grid([review_card(name,excerpt) for name,excerpt in reviews])+'<div class="actions"><a class="outline" href="'+google_reviews_url+'">See our Google profile ↗</a></div>','soft','reviews')+area()+quote())
 
@@ -1520,7 +1520,7 @@ checks=['Aeration and Seeding','Bed Maintenance','Seasonal Cleanup','Fertilizati
 spam_controls = "<input type=\"checkbox\" name=\"botcheck\" hidden tabindex=\"-1\" autocomplete=\"off\" style=\"display:none\"><div class=\"captcha-preview\"><label class=\"check\" for=\"captcha-preview\"><input type=\"checkbox\" id=\"captcha-preview\" required aria-describedby=\"captcha-preview-note captcha-preview-error\"><span>I'm human *</span></label><p id=\"captcha-preview-note\">hCaptcha preview only — no live verification.</p><span class=\"error\" id=\"captcha-preview-error\"></span></div>"
 form='<form id="quote-form"><p>Fields marked * are required. This preview does not send or save your information.</p>'+grid(fields,'two')+'<fieldset><legend>Which service(s) are you interested in?</legend>'+grid([check(x) for x in checks],'two')+'</fieldset><div class="field"><label for="message">Message</label><textarea id="message" rows="5"></textarea></div>'+check('I have a hard deadline for this project.')+check("I agree to receive service-related text messages from Edwards Landscape Group (optional).")+para("Message frequency varies. Message and data rates may apply. Reply STOP or contact us to opt out. Consent is not required to request a quote or purchase services. See our "+link('privacy','privacy policy')+'.')+spam_controls+'<button class="btn" id="review" type="button" hidden>Check quote request</button><noscript>Enable JavaScript to check the form locally. Nothing will be sent.</noscript><p role="status" id="status"></p></form>'
 page('contact',
-     sec(eye('Contact Edwards')+'<h1>Request a Quote</h1>'+para(draft('Tell us what you need and where your property is.'))+ '<div class="contact-grid">'+form+'<aside class="note">'+eye('Prefer to call?')+heading('Lynchburg, Virginia')+tel()+para(BUSINESS_HOURS_LABEL)+'</aside></div>','soft'))
+     sec(eye('Contact the team')+'<h1>Request a Quote</h1>'+para(draft('Tell us what you need and where your property is.'))+ '<div class="contact-grid">'+form+'<aside class="note">'+eye('Prefer to call?')+heading('Lynchburg, Virginia')+tel()+para(BUSINESS_HOURS_LABEL)+'</aside></div>','soft'))
 privacy_content=(ROOT/'content/privacy-policy.html').read_text(encoding='utf-8')
 page('privacy',
      sec(eye('Edwards Landscape Group')+'<h1>Privacy policy</h1>'+

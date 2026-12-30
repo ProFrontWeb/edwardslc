@@ -14,7 +14,7 @@
       {
         "slot": "about-crew-banner.webp",
         "asset": "assets/images/about/edwards-crew-member-installing-paver-patio.webp",
-        "alt": "Edwards crew member installing a paver patio",
+        "alt": "Team member installing a paver patio",
         "width": 1440,
         "height": 910,
         "source": "raw:055",
@@ -52,7 +52,7 @@
       {
         "slot": "home-landscape-banner.webp",
         "asset": "assets/images/home/landscaped-brick-home-green-lawn-front-beds.webp",
-        "alt": "Green lawn, landscaped planting beds and an Edwards crew member outside a brick home",
+        "alt": "Green lawn, landscaped planting beds and a team member outside a brick home",
         "width": 1280,
         "height": 720,
         "source": "raw:dji_fly_20250530_134816_0064_1748641597805_photo.jpg",
@@ -814,7 +814,7 @@
       {
         "slot": "hardscape-banner-highres.jpg",
         "asset": "assets/images/services/hardscaping/edwards-crew-member-working-pavers.jpg",
-        "alt": "Edwards crew member working with pavers",
+        "alt": "Team member working with pavers",
         "width": 1600,
         "height": 1364,
         "source": "existing:hardscape-banner-highres.jpg",
@@ -900,7 +900,7 @@
       {
         "slot": "crew-pavers-full.jpg",
         "asset": "assets/images/services/overview/edwards-crew-working-paver-walkway.webp",
-        "alt": "Edwards crew working on a paver walkway",
+        "alt": "The team working on a paver walkway",
         "width": 1440,
         "height": 804,
         "source": "existing:crew-pavers-full.jpg",
@@ -990,7 +990,7 @@
       {
         "slot": "crew-landscaping.jpg",
         "asset": "assets/images/services/landscaping/edwards-crew-working-garden-bed.webp",
-        "alt": "Edwards crew working in a garden bed",
+        "alt": "The team working in a garden bed",
         "width": 800,
         "height": 1200,
         "source": "existing:crew-landscaping.jpg",

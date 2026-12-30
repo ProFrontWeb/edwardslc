@@ -46,6 +46,14 @@ function uniqueMetadata(label, value, path) {
 let localLinks = 0, graphLinks = 0;
 for (const [path, html] of pages) {
   const canonical = origin + path;
+  // Company references use the full name or "the team"; preserve the founder's
+  // personal name and the encoded full-name Maps query.
+  for (const match of html.matchAll(/\bEdwards\b/g)) {
+    const leading = html.slice(Math.max(0, match.index - 15), match.index);
+    const trailing = html.slice(match.index + match[0].length);
+    assert(/\b(?:Will|William)\s+$/.test(leading) || /^(?:\s+Landscape Group\b|\+Landscape\+Group\b)/.test(trailing),
+      path + ": abbreviated company reference near " + html.slice(Math.max(0, match.index - 30), match.index + 40));
+  }
   assert(html.includes('rel="canonical" href="' + canonical + '"'), "Wrong canonical " + path);
   assert.match(html, /name="robots" content="noindex,nofollow"/, "Lost preview noindex " + path);
   assert.equal((html.match(/<h1\b/g) || []).length, 1, "H1 count " + path);
