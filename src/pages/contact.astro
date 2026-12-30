@@ -19,11 +19,6 @@ const pageTitle = "Contact Edwards Landscape Group | Lynchburg, VA";
     }
     gtag('js', new Date());
     gtag('config', 'AW-18132266056');
-    gtag('event', 'conversion', {
-      send_to: 'AW-18132266056/kQ7uCL335LAcEMjYkcZD',
-      value: 1.0,
-      currency: 'USD'
-    });
   </script>
 <title>{pageTitle}</title>
   <meta charset="utf-8" />
@@ -596,35 +591,24 @@ const pageTitle = "Contact Edwards Landscape Group | Lynchburg, VA";
         return true;
       }
 
-      function gtag_report_conversion(url) {
-        if (typeof window.gtag !== "function") {
-          return false;
-        }
-
-        var callback = function () {
-          if (typeof url != "undefined") {
-            window.location = url;
-          }
-        };
-
+      // Measure a lead only after Web3Forms confirms the submission.
+      function reportQuoteConversion() {
+        if (typeof window.gtag !== "function") return;
         window.gtag("event", "conversion", {
           send_to: "AW-18132266056/kQ7uCL335LAcEMjYkcZD",
           value: 1.0,
           currency: "USD",
-          event_callback: callback,
         });
-        return false;
       }
 
       jQuery(document).ready(function () {
-        jQuery("#contact-submit-button").on("click", function () {
-          gtag_report_conversion();
-        });
+        let requestInFlight = false;
+        let quoteSubmitted = false;
 
         jQuery("#form").on("submit", function (e) {
           e.preventDefault();
 
-          if (!validate()) {
+          if (requestInFlight || quoteSubmitted || !validate()) {
             return;
           }
 
@@ -634,7 +618,10 @@ const pageTitle = "Contact Edwards Landscape Group | Lynchburg, VA";
           const formSuccessMessage = jQuery("#form-success-message");
           const submittingMessage = jQuery("#form-status");
           const formHeading = jQuery("#contact-form-heading");
+          const submitButton = jQuery("#contact-submit-button");
 
+          requestInFlight = true;
+          submitButton.prop("disabled", true);
           jQuery.ajax({
             url: form.action,
             method: form.method,
@@ -652,21 +639,25 @@ const pageTitle = "Contact Edwards Landscape Group | Lynchburg, VA";
                 }
               }
 
-              const responseMessage = (response && response.message ? String(response.message) : "").toLowerCase();
+              requestInFlight = false;
               const requestSucceeded = xhr.status >= 200 && xhr.status < 300;
-              const responseSuccess = requestSucceeded;
+              const responseSuccess = requestSucceeded && response?.success === true;
 
+              if (quoteSubmitted) return;
               if (responseSuccess) {
+                quoteSubmitted = true;
                 form.reset();
                 formHeading.hide();
                 formElement.css("display", "none");
                 submittingMessage.hide().text("");
                 formSuccessMessage.show();
                 document.getElementById("form-success-message")?.scrollIntoView({ behavior: "smooth", block: "center" });
+                reportQuoteConversion();
 
                 return;
               }
 
+              submitButton.prop("disabled", false);
               submittingMessage
                 .text((response && response.message) || "Oops! Something went wrong. Please try again later.")
                 .show();

@@ -1,0 +1,1334 @@
+{
+  "version": 1,
+  "note": "All deployed image files live in assets/images. The photo archive is never required for a wireframe build. Each original editorial photograph has one canonical asset file. The only editorial reuse is a linked project card showing a photo from that same project’s complete gallery; branding and accreditation artwork are shared.",
+  "shared": {
+    "assets/edwards-mark.webp": "assets/images/brand/edwards-mark.webp",
+    "assets/edwards-logo.webp": "assets/images/brand/edwards-logo.webp",
+    "assets/award-image.webp": "assets/images/credentials/lynchburg-living-best-of-2027.webp",
+    "assets/bbb.png": "assets/images/credentials/bbb-accreditation.png",
+    "assets/nds-certified-badge.png": "assets/images/credentials/nds-drainage-certification.png",
+    "assets/poster.svg": "assets/images/brand/landscape-placeholder.svg"
+  },
+  "pages": {
+    "about": [
+      {
+        "slot": "about-crew-banner.webp",
+        "asset": "assets/images/about/edwards-crew-member-installing-paver-patio.webp",
+        "alt": "Team member installing a paver patio",
+        "width": 1440,
+        "height": 910,
+        "source": "raw:055",
+        "source_sha": "bfe5ded5adf5397b4f948e3e02d9c8aecd69a11e",
+        "asset_sha": "f7a05b9739ea130e1b3acafa1a4c55c8b6222fc5",
+        "asset_bytes": 238260,
+        "replaced": false
+      },
+      {
+        "slot": "will-headshot.jpg",
+        "asset": "assets/images/about/will-edwards-founder-portrait.webp",
+        "alt": "Will Edwards, founder and owner of Edwards Landscape Group",
+        "width": 840,
+        "height": 1050,
+        "source": "existing:will-headshot.jpg",
+        "source_sha": "5a0b936836e6dfa2957bc7e9395d166de08b3512",
+        "asset_sha": "e8515cf74099b740d9bf0813c63c04b30280ae94",
+        "asset_bytes": 114908,
+        "replaced": false
+      },
+      {
+        "slot": "edwards-team.jpg",
+        "asset": "assets/images/about/edwards-landscape-group-team.webp",
+        "alt": "Edwards Landscape Group team outdoors",
+        "width": 1100,
+        "height": 734,
+        "source": "existing:edwards-team.jpg",
+        "source_sha": "c209e4045bfc5794cb8098eea66bfc447a9c22d6",
+        "asset_sha": "d770e04c6f8a9c9a63ef9349f2345bc0c50fa0da",
+        "asset_bytes": 103922,
+        "replaced": false
+      }
+    ],
+    "": [
+      {
+        "slot": "home-landscape-banner.webp",
+        "asset": "assets/images/home/landscaped-brick-home-green-lawn-front-beds.webp",
+        "alt": "Green lawn, landscaped planting beds and a team member outside a brick home",
+        "width": 1280,
+        "height": 720,
+        "source": "raw:dji_fly_20250530_134816_0064_1748641597805_photo.jpg",
+        "source_sha": "1be3646591e5a3dd39935f63a73fef8f827e5b4b",
+        "asset_sha": "05324c5b89cd1ccc5576d03371bad6bf47ffa18f",
+        "asset_bytes": 316078,
+        "replaced": false
+      },
+      {
+        "slot": "edwards-striped-lawn-open-landscape.webp",
+        "asset": "assets/images/home/fresh-mowing-stripes-across-wide-lawn-bordered-by-mature.webp",
+        "alt": "Fresh mowing stripes across a wide lawn bordered by mature trees",
+        "width": 1440,
+        "height": 1080,
+        "source": "existing:edwards-striped-lawn-open-landscape.webp",
+        "source_sha": "e7349b8220df53a140b6c4e4c812946624178011",
+        "asset_sha": "e7349b8220df53a140b6c4e4c812946624178011",
+        "asset_bytes": 317380,
+        "replaced": false
+      },
+      {
+        "slot": "edwards-terraced-planted-patio.webp",
+        "asset": "assets/images/home/paver-walkway-leading-lit-front-porch-evening.webp",
+        "alt": "Paver walkway leading to a lit front porch in the evening",
+        "width": 826,
+        "height": 1100,
+        "source": "raw:041",
+        "source_sha": "5957c76172c1cc180716c4a202185a0c9aca0d3e",
+        "asset_sha": "109e72e0fba914c34a8680314a95a29714a5b63c",
+        "asset_bytes": 77308,
+        "replaced": true
+      }
+    ],
+    "our-work": [
+      {
+        "slot": "our-work-banner.webp",
+        "asset": "assets/images/our-work/portfolio/aerial-view-striped-lawn-and-wooded-yard.webp",
+        "alt": "Aerial view of a neatly striped lawn bordered by woodland and planting beds",
+        "width": 1280,
+        "height": 854,
+        "source": "raw:501",
+        "source_sha": "78f2d596e35836abbe283060341f474f3dde9ff2",
+        "asset_sha": "980638c4ba47a055332f461bceee0954fea826d3",
+        "asset_bytes": 321308,
+        "replaced": false
+      },
+      {
+        "slot": "patio-highres-1.jpg",
+        "asset": "assets/images/our-work/paver-patio/paver-patio-retaining-wall-beneath-string-lights.jpg",
+        "alt": "Paver patio and retaining wall beneath string lights",
+        "width": 1067,
+        "height": 1600,
+        "source": "existing:patio-highres-2.jpg",
+        "source_sha": "750848c8ba1963bd6bf07c82381ca4b3eccb93e1",
+        "asset_sha": "750848c8ba1963bd6bf07c82381ca4b3eccb93e1",
+        "asset_bytes": 244076,
+        "replaced": true,
+        "project_preview": "our-work/paver-patio"
+      },
+      {
+        "slot": "terraced-wall-project-1.jpg",
+        "asset": "assets/images/our-work/terraced-retaining-walls/terraced-stone-planting-beds-shrubs-wooded-hillside.jpg",
+        "alt": "Terraced stone planting beds with shrubs on a wooded hillside",
+        "width": 933,
+        "height": 1400,
+        "source": "existing:terraced-wall-project-2.jpg",
+        "source_sha": "bbd5dd148871734b7401dced5c2c9be8df880389",
+        "asset_sha": "bbd5dd148871734b7401dced5c2c9be8df880389",
+        "asset_bytes": 410865,
+        "replaced": true,
+        "project_preview": "our-work/terraced-retaining-walls"
+      },
+      {
+        "slot": "edwards-mowing-crew-sunlit-lawn.webp",
+        "asset": "assets/images/our-work/portfolio/crew-member-mowing-green-lawn-sunlit-trees.webp",
+        "alt": "Crew member mowing a green lawn beside sunlit trees",
+        "width": 826,
+        "height": 1100,
+        "source": "existing:edwards-mowing-crew-sunlit-lawn.webp",
+        "source_sha": "c1ab3fcfe3cc620c073fa3d204284ae32903a08f",
+        "asset_sha": "c1ab3fcfe3cc620c073fa3d204284ae32903a08f",
+        "asset_bytes": 266454,
+        "replaced": false
+      },
+      {
+        "slot": "edwards-mulched-front-beds-aerial.webp",
+        "asset": "assets/images/our-work/portfolio/aerial-view-dark-mulched-planting-beds-homes-front-walkway.webp",
+        "alt": "Aerial view of dark mulched planting beds around a home's front walkway",
+        "width": 1440,
+        "height": 1084,
+        "source": "existing:edwards-mulched-front-beds-aerial.webp",
+        "source_sha": "54a11eef3f8bc20a19520d54d16ac96c228c975e",
+        "asset_sha": "54a11eef3f8bc20a19520d54d16ac96c228c975e",
+        "asset_bytes": 333812,
+        "replaced": false
+      },
+      {
+        "slot": "edwards-landscaped-front-garden.webp",
+        "asset": "assets/images/our-work/portfolio/front-garden-curved-mulched-beds-green-lawn.webp",
+        "alt": "Front garden with curved mulched beds and a green lawn",
+        "width": 1006,
+        "height": 784,
+        "source": "existing:edwards-landscaped-front-garden.webp",
+        "source_sha": "54187699ead818f47041f5c44f16f42f8a9ee1d6",
+        "asset_sha": "54187699ead818f47041f5c44f16f42f8a9ee1d6",
+        "asset_bytes": 132690,
+        "replaced": false
+      },
+      {
+        "slot": "edwards-terraced-planted-patio.webp",
+        "asset": "assets/images/our-work/portfolio/terraced-garden-beds-colorful-flowers-paved-outdoor-seating-area.webp",
+        "alt": "Terraced garden beds with colorful flowers beside a paved outdoor seating area",
+        "width": 998,
+        "height": 550,
+        "source": "existing:edwards-terraced-planted-patio.webp",
+        "source_sha": "33e5422c1bef75a42c283385ea6c5410a990a6dd",
+        "asset_sha": "33e5422c1bef75a42c283385ea6c5410a990a6dd",
+        "asset_bytes": 82118,
+        "replaced": false
+      },
+      {
+        "slot": "edwards-paver-walkway-front-planting.webp",
+        "asset": "assets/images/our-work/portfolio/curved-paver-walkway-planted-front-garden.webp",
+        "alt": "Curved paver walkway around a planted front garden",
+        "width": 826,
+        "height": 1100,
+        "source": "existing:edwards-paver-walkway-front-planting.webp",
+        "source_sha": "0ec81317e6a57f3c5dc6f0b4273d0fd11e2195d4",
+        "asset_sha": "0ec81317e6a57f3c5dc6f0b4273d0fd11e2195d4",
+        "asset_bytes": 202600,
+        "replaced": false
+      },
+      {
+        "slot": "edwards-curved-wall-patio-aerial.webp",
+        "asset": "assets/images/our-work/portfolio/aerial-view-paved-outdoor-area-curved-retaining-wall-lawn.webp",
+        "alt": "Aerial view of a paved outdoor area, curved retaining wall and lawn beside a pool",
+        "width": 1440,
+        "height": 1080,
+        "source": "existing:edwards-curved-wall-patio-aerial.webp",
+        "source_sha": "59fd64e2068cb4e571e4d8839294aefe8f7f0165",
+        "asset_sha": "59fd64e2068cb4e571e4d8839294aefe8f7f0165",
+        "asset_bytes": 349868,
+        "replaced": false
+      },
+      {
+        "slot": "edwards-paver-installation-detail.webp",
+        "asset": "assets/images/our-work/portfolio/pavers-being-laid-along-edge-unfinished-patio.webp",
+        "alt": "Pavers being laid along the edge of an unfinished patio",
+        "width": 1100,
+        "height": 622,
+        "source": "existing:edwards-paver-installation-detail.webp",
+        "source_sha": "f5b061f9081481eb5b2aa73e71a6b7c5e003891b",
+        "asset_sha": "f5b061f9081481eb5b2aa73e71a6b7c5e003891b",
+        "asset_bytes": 82920,
+        "replaced": false
+      },
+      {
+        "slot": "edwards-curved-gravel-base-wall.webp",
+        "asset": "assets/images/our-work/portfolio/curved-gravel-base-low-wall-under-construction.webp",
+        "alt": "Curved gravel base and a low wall under construction",
+        "width": 826,
+        "height": 1100,
+        "source": "existing:edwards-curved-gravel-base-wall.webp",
+        "source_sha": "f47f78256c9335938d39ec6ddeefcff001df2d2a",
+        "asset_sha": "f47f78256c9335938d39ec6ddeefcff001df2d2a",
+        "asset_bytes": 301220,
+        "replaced": false
+      },
+      {
+        "slot": "edwards-retaining-wall-construction.webp",
+        "asset": "assets/images/our-work/portfolio/worker-constructing-block-retaining-wall-excavated-area.webp",
+        "alt": "Worker constructing a block retaining wall in an excavated area",
+        "width": 826,
+        "height": 1100,
+        "source": "existing:edwards-retaining-wall-construction.webp",
+        "source_sha": "825d1108bd478aa251cb2527d0b93d5c7fc6e3b7",
+        "asset_sha": "825d1108bd478aa251cb2527d0b93d5c7fc6e3b7",
+        "asset_bytes": 218186,
+        "replaced": false
+      },
+      {
+        "slot": "hardscaping.webp",
+        "asset": "assets/images/our-work/portfolio/finished-paver-path-wooden-deck-stairs.webp",
+        "alt": "Finished paver path beside wooden deck stairs",
+        "width": 826,
+        "height": 1100,
+        "source": "raw:219",
+        "source_sha": "0a0f332f6473a26404a59f898e80fc8ed69fac96",
+        "asset_sha": "0c75b536b873a2d1240297311df224d63b8e4c3a",
+        "asset_bytes": 244628,
+        "replaced": true
+      }
+    ],
+    "our-work/paver-patio": [
+      {
+        "slot": "patio-highres-1.jpg",
+        "asset": "assets/images/our-work/paver-patio/paver-patio-framed-by-retaining-walls.jpg",
+        "alt": "Paver patio framed by retaining walls",
+        "width": 1600,
+        "height": 900,
+        "source": "existing:patio-highres-1.jpg",
+        "source_sha": "4db01b0d86f78c410b2c9b39b80d31e21c973f26",
+        "asset_sha": "4db01b0d86f78c410b2c9b39b80d31e21c973f26",
+        "asset_bytes": 229948,
+        "replaced": false
+      },
+      {
+        "slot": "patio-highres-2.jpg",
+        "asset": "assets/images/our-work/paver-patio/paver-patio-retaining-wall-beneath-string-lights.jpg",
+        "alt": "Paver patio and retaining wall beneath string lights",
+        "width": 1067,
+        "height": 1600,
+        "source": "existing:patio-highres-2.jpg",
+        "source_sha": "750848c8ba1963bd6bf07c82381ca4b3eccb93e1",
+        "asset_sha": "750848c8ba1963bd6bf07c82381ca4b3eccb93e1",
+        "asset_bytes": 244076,
+        "replaced": false
+      },
+      {
+        "slot": "patio-highres-3.jpg",
+        "asset": "assets/images/our-work/paver-patio/overhead-view-paver-patio-framed-by-retaining-walls.jpg",
+        "alt": "Overhead view of the finished paver patio framed by retaining walls",
+        "width": 1067,
+        "height": 1600,
+        "source": "existing:patio-highres-3.jpg",
+        "source_sha": "47d1f74c085c0d28b3b6c836621da551e72eadf7",
+        "asset_sha": "47d1f74c085c0d28b3b6c836621da551e72eadf7",
+        "asset_bytes": 331206,
+        "replaced": false
+      },
+      {
+        "slot": "patio-highres-4.jpg",
+        "asset": "assets/images/our-work/paver-patio/patio-viewed-from-surrounding-landscape.jpg",
+        "alt": "Patio viewed from the surrounding landscape",
+        "width": 1067,
+        "height": 1600,
+        "source": "existing:patio-highres-4.jpg",
+        "source_sha": "0043f9eed71504892682df5558d1293e2e4aa3fe",
+        "asset_sha": "0043f9eed71504892682df5558d1293e2e4aa3fe",
+        "asset_bytes": 412780,
+        "replaced": false
+      },
+      {
+        "slot": "patio-highres-5.jpg",
+        "asset": "assets/images/our-work/paver-patio/entrance-finished-paver-patio.jpg",
+        "alt": "Entrance to the finished paver patio",
+        "width": 1067,
+        "height": 1600,
+        "source": "existing:patio-highres-5.jpg",
+        "source_sha": "98edca1b8e4bef8f7a0a4e6b58b661e2bd4ad7ba",
+        "asset_sha": "98edca1b8e4bef8f7a0a4e6b58b661e2bd4ad7ba",
+        "asset_bytes": 379610,
+        "replaced": false
+      }
+    ],
+    "our-work/terraced-retaining-walls": [
+      {
+        "slot": "terraced-wall-project-1.jpg",
+        "asset": "assets/images/our-work/terraced-retaining-walls/tiered-retaining-walls-wooded-hillside.jpg",
+        "alt": "Tiered retaining walls on a wooded hillside",
+        "width": 1400,
+        "height": 933,
+        "source": "existing:terraced-wall-project-1.jpg",
+        "source_sha": "aa03925f809b76381342f17cfb8a7646854c47f4",
+        "asset_sha": "aa03925f809b76381342f17cfb8a7646854c47f4",
+        "asset_bytes": 423067,
+        "replaced": false
+      },
+      {
+        "slot": "terraced-wall-project-2.jpg",
+        "asset": "assets/images/our-work/terraced-retaining-walls/terraced-stone-planting-beds-shrubs-wooded-hillside.jpg",
+        "alt": "Terraced stone planting beds with shrubs on a wooded hillside",
+        "width": 933,
+        "height": 1400,
+        "source": "existing:terraced-wall-project-2.jpg",
+        "source_sha": "bbd5dd148871734b7401dced5c2c9be8df880389",
+        "asset_sha": "bbd5dd148871734b7401dced5c2c9be8df880389",
+        "asset_bytes": 410865,
+        "replaced": false
+      },
+      {
+        "slot": "terraced-wall-project-3.jpg",
+        "asset": "assets/images/our-work/terraced-retaining-walls/close-view-shrubs-terraced-decorative-stone-bed.jpg",
+        "alt": "Close view of shrubs in the terraced decorative stone bed",
+        "width": 933,
+        "height": 1400,
+        "source": "existing:terraced-wall-project-3.jpg",
+        "source_sha": "83be504e8fe235b26f31887dcc24de169827af40",
+        "asset_sha": "83be504e8fe235b26f31887dcc24de169827af40",
+        "asset_bytes": 328029,
+        "replaced": false
+      },
+      {
+        "slot": "terraced-wall-project-4.jpg",
+        "asset": "assets/images/our-work/terraced-retaining-walls/close-view-retaining-wall-stone-plantings.jpg",
+        "alt": "Close view of a retaining wall and stone plantings",
+        "width": 933,
+        "height": 1400,
+        "source": "existing:terraced-wall-project-4.jpg",
+        "source_sha": "85d98090bc1b91ef07627b253c222afbd47d4759",
+        "asset_sha": "85d98090bc1b91ef07627b253c222afbd47d4759",
+        "asset_bytes": 291783,
+        "replaced": false
+      }
+    ],
+    "resources": [
+      {
+        "slot": "mowing.webp",
+        "asset": "assets/images/resources/overview/aerial-view-striped-freshly-mowed-lawns-residential-neighborhood.webp",
+        "alt": "Aerial view of striped, freshly mowed lawns in a residential neighborhood",
+        "width": 1200,
+        "height": 800,
+        "source": "existing:mowing.webp",
+        "source_sha": "6fd0baa09a6598768e070c9665a23db5c52e15df",
+        "asset_sha": "6fd0baa09a6598768e070c9665a23db5c52e15df",
+        "asset_bytes": 231970,
+        "replaced": false
+      },
+      {
+        "slot": "summer-fall.webp",
+        "asset": "assets/images/resources/overview/freshly-striped-lawn-fence-seasonal-trees.webp",
+        "alt": "Freshly striped lawn beside a fence and seasonal trees",
+        "width": 826,
+        "height": 1100,
+        "source": "raw:178",
+        "source_sha": "a36249037168c2b3b26d480308ac54068391f2af",
+        "asset_sha": "d155bf28c5076f926b81c9d6cd18f3fe103cf6f9",
+        "asset_bytes": 141902,
+        "replaced": true
+      },
+      {
+        "slot": "spring-summer.webp",
+        "asset": "assets/images/resources/overview/green-lawn-mature-shade-tree-sunny-day.webp",
+        "alt": "Green lawn and a mature shade tree on a sunny day",
+        "width": 826,
+        "height": 1100,
+        "source": "raw:135",
+        "source_sha": "bccb0576a3b6aef8c65434e15b56f993dca44e8b",
+        "asset_sha": "64516ceb6b9ff403a80fa276e6218ff02f5ba600",
+        "asset_bytes": 196126,
+        "replaced": true
+      },
+      {
+        "slot": "winter-spring.webp",
+        "asset": "assets/images/resources/overview/green-front-lawn-beneath-bare-seasonal-trees.webp",
+        "alt": "Green front lawn beneath bare seasonal trees",
+        "width": 826,
+        "height": 1100,
+        "source": "raw:358",
+        "source_sha": "bafa9c47e3474086e29cff89d14f494acb49b4e9",
+        "asset_sha": "0696c86079fca29be01794edd4d643ee79c81be5",
+        "asset_bytes": 197158,
+        "replaced": true
+      },
+      {
+        "slot": "winter-prep.webp",
+        "asset": "assets/images/resources/overview/residential-lawn-planting-beds-beneath-dormant-trees.webp",
+        "alt": "Residential lawn and planting beds beneath dormant trees",
+        "width": 826,
+        "height": 1100,
+        "source": "raw:016",
+        "source_sha": "b747e5cda115b735bbc8a62faba984c0a3fd4b1c",
+        "asset_sha": "b511d033938e0e13f0a35527c07e3e8bffc0845a",
+        "asset_bytes": 285178,
+        "replaced": true
+      }
+    ],
+    "resources/spring-to-summer-lawn-care": [
+      {
+        "slot": "spring-summer.webp",
+        "asset": "assets/images/resources/spring-to-summer-lawn-care/sunlit-green-lawn-beneath-shade-trees-next-planting-bed.webp",
+        "alt": "Sunlit green lawn beneath shade trees next to a planting bed",
+        "width": 1200,
+        "height": 800,
+        "source": "existing:spring-summer.webp",
+        "source_sha": "ccc548f6fd40afc3937fb888b79f72974cdee933",
+        "asset_sha": "ccc548f6fd40afc3937fb888b79f72974cdee933",
+        "asset_bytes": 129462,
+        "replaced": false
+      }
+    ],
+    "resources/summer-to-fall-lawn-care": [
+      {
+        "slot": "summer-fall.webp",
+        "asset": "assets/images/resources/summer-to-fall-lawn-care/green-lawn-bordered-by-shrubs-trees-early-autumn-foliage.webp",
+        "alt": "Green lawn bordered by shrubs and trees with early autumn foliage",
+        "width": 1200,
+        "height": 800,
+        "source": "existing:summer-fall.webp",
+        "source_sha": "5b66ec3893ebc0123ebf2f4385d4baed710ac7e0",
+        "asset_sha": "5b66ec3893ebc0123ebf2f4385d4baed710ac7e0",
+        "asset_bytes": 271342,
+        "replaced": false
+      }
+    ],
+    "resources/winter-lawn-prep": [
+      {
+        "slot": "winter-prep.webp",
+        "asset": "assets/images/resources/winter-lawn-prep/person-using-broadcast-spreader-lawn-fallen-autumn-leaves.webp",
+        "alt": "Person using a broadcast spreader on a lawn with fallen autumn leaves",
+        "width": 1200,
+        "height": 800,
+        "source": "existing:winter-prep.webp",
+        "source_sha": "ed5edc68213009b52e48b2271642af557d68c2a6",
+        "asset_sha": "ed5edc68213009b52e48b2271642af557d68c2a6",
+        "asset_bytes": 153306,
+        "replaced": false
+      }
+    ],
+    "resources/winter-to-spring-lawn-care": [
+      {
+        "slot": "winter-spring.webp",
+        "asset": "assets/images/resources/winter-to-spring-lawn-care/aerial-view-residential-lawn-crosshatched-mowing-stripes.webp",
+        "alt": "Aerial view of a residential lawn with crosshatched mowing stripes",
+        "width": 1200,
+        "height": 800,
+        "source": "existing:winter-spring.webp",
+        "source_sha": "dc535e7d242e4863ce5d357cb36ca879bc24c434",
+        "asset_sha": "dc535e7d242e4863ce5d357cb36ca879bc24c434",
+        "asset_bytes": 254538,
+        "replaced": false
+      }
+    ],
+    "service-areas/amherst": [
+      {
+        "slot": "fall-winter-cleanup.webp",
+        "asset": "assets/images/service-areas/amherst/aerial-view-residential-lawn-planting-beds-dormant-season.webp",
+        "alt": "Aerial view of a residential lawn and planting beds in the dormant season",
+        "width": 1440,
+        "height": 1080,
+        "source": "raw:589",
+        "source_sha": "ab1a8f4b0059e41ff27106fb301d798bdbb73cfe",
+        "asset_sha": "30964ab322451138c3b14ee6364d2723fde05d5b",
+        "asset_bytes": 295468,
+        "replaced": true
+      }
+    ],
+    "service-areas/bedford": [
+      {
+        "slot": "edwards-curved-wall-patio-aerial.webp",
+        "asset": "assets/images/service-areas/bedford/finished-paver-patio-surrounded-by-mature-trees.webp",
+        "alt": "Finished paver patio surrounded by mature trees",
+        "width": 1080,
+        "height": 1440,
+        "source": "raw:066",
+        "source_sha": "be45739a5783579491f6cd23afac0fe7e60bb763",
+        "asset_sha": "f036ba1c855295bf838d674d458d031d2108331e",
+        "asset_bytes": 283128,
+        "replaced": true
+      }
+    ],
+    "service-areas/forest": [
+      {
+        "slot": "edwards-landscaped-front-garden.webp",
+        "asset": "assets/images/service-areas/forest/aerial-view-wooded-residential-property-maintained-planting-beds.webp",
+        "alt": "Aerial view of a wooded residential property with maintained planting beds",
+        "width": 1440,
+        "height": 1080,
+        "source": "raw:531",
+        "source_sha": "4a81081f5c9955935dc463c97d28ba7554d461d3",
+        "asset_sha": "e254d457b819478203115beae9276b3cfd7cf662",
+        "asset_bytes": 451036,
+        "replaced": true
+      }
+    ],
+    "service-areas/lynchburg": [
+      {
+        "slot": "edwards-mowed-lawn-residential-aerial.webp",
+        "asset": "assets/images/service-areas/lynchburg/aerial-view-neatly-striped-lawn-surrounding-home.webp",
+        "alt": "Aerial view of a neatly striped lawn surrounding a home",
+        "width": 1440,
+        "height": 1080,
+        "source": "existing:edwards-mowed-lawn-residential-aerial.webp",
+        "source_sha": "3375db5749e1c7988bb34fddfa0e2fea98fcebff",
+        "asset_sha": "3375db5749e1c7988bb34fddfa0e2fea98fcebff",
+        "asset_bytes": 378586,
+        "replaced": false
+      }
+    ],
+    "service-areas/madison-heights": [
+      {
+        "slot": "edwards-mulched-front-beds-aerial.webp",
+        "asset": "assets/images/service-areas/madison-heights/aerial-view-neatly-maintained-front-shrubs-walkway.webp",
+        "alt": "Aerial view of neatly maintained front shrubs and walkway",
+        "width": 1440,
+        "height": 1080,
+        "source": "raw:484",
+        "source_sha": "ea162469c3d3d2364b4c779e91d07dc18b63a2af",
+        "asset_sha": "37c83955cdcfa89bd6d8e8da3a9e4d42d653a220",
+        "asset_bytes": 364864,
+        "replaced": true
+      }
+    ],
+    "service-areas/smith-mountain-lake": [
+      {
+        "slot": "edwards-terraced-planted-patio.webp",
+        "asset": "assets/images/service-areas/smith-mountain-lake/aerial-view-landscaped-residential-yards-along-water.webp",
+        "alt": "Aerial view of landscaped residential yards along the water",
+        "width": 1440,
+        "height": 1080,
+        "source": "raw:564",
+        "source_sha": "4c484a1eaf97d44fc9cb609a9c093f4309230118",
+        "asset_sha": "96e46b0d02c18b4a957f263caf1dfbf827b38d12",
+        "asset_bytes": 324924,
+        "replaced": true
+      }
+    ],
+    "services/aeration-seeding": [
+      {
+        "slot": "aeration-seeding.webp",
+        "asset": "assets/images/services/aeration-seeding/core-aerator-soil-plug-tines-residential-lawn.webp",
+        "alt": "Core aerator with soil-plug tines on a residential lawn",
+        "width": 1200,
+        "height": 800,
+        "source": "existing:aeration-seeding.webp",
+        "source_sha": "95508da5c649fbfcb6ad98b3f460bdc26951df73",
+        "asset_sha": "95508da5c649fbfcb6ad98b3f460bdc26951df73",
+        "asset_bytes": 80738,
+        "replaced": false
+      },
+      {
+        "slot": "edwards-straw-covered-yard.webp",
+        "asset": "assets/images/services/aeration-seeding/straw-covered-ground-wooded-residential-yard.webp",
+        "alt": "Straw-covered ground beside a wooded residential yard",
+        "width": 826,
+        "height": 1100,
+        "source": "existing:edwards-straw-covered-yard.webp",
+        "source_sha": "0c7b975c75c803f18e1f2622d6547ed500b4119c",
+        "asset_sha": "0c7b975c75c803f18e1f2622d6547ed500b4119c",
+        "asset_bytes": 331458,
+        "replaced": false
+      },
+      {
+        "slot": "edwards-striped-lawn-open-landscape.webp",
+        "asset": "assets/images/services/aeration-seeding/neatly-striped-lawn-front-brick-home.webp",
+        "alt": "Neatly striped lawn in front of a brick home",
+        "width": 826,
+        "height": 1100,
+        "source": "raw:157",
+        "source_sha": "4fcef71192741ab18500e4221884e9859f6472d7",
+        "asset_sha": "086a8b8bf0a58fe26dc56a4569b8b4606ad5d3d1",
+        "asset_bytes": 112582,
+        "replaced": true
+      },
+      {
+        "slot": "edwards-striped-lawn-sidewalk.webp",
+        "asset": "assets/images/services/aeration-seeding/straw-covered-residential-yard-emerging-grass.webp",
+        "alt": "Straw-covered residential yard with emerging grass",
+        "width": 826,
+        "height": 1100,
+        "source": "raw:391",
+        "source_sha": "0bf0e684ef0a7fba6aaeb43b1d6788e5d0a1f158",
+        "asset_sha": "f656f2eee418fbcab50739d0a7f5cbeb444f829c",
+        "asset_bytes": 176856,
+        "replaced": true
+      }
+    ],
+    "services/bed-maintenance": [
+      {
+        "slot": "bed-maintenance.webp",
+        "asset": "assets/images/services/bed-maintenance/aerial-view-curved-edged-planting-beds-neatly-trimmed-shrubs.webp",
+        "alt": "Aerial view of curved, edged planting beds with neatly trimmed shrubs",
+        "width": 1200,
+        "height": 800,
+        "source": "existing:bed-maintenance.webp",
+        "source_sha": "9d3f1cedc8d10f14452b977eb0c0a7c0c5c2785a",
+        "asset_sha": "9d3f1cedc8d10f14452b977eb0c0a7c0c5c2785a",
+        "asset_bytes": 248664,
+        "replaced": false
+      },
+      {
+        "slot": "edwards-landscaped-front-garden.webp",
+        "asset": "assets/images/services/bed-maintenance/rounded-shrubs-mulched-beds-covered-front-porch.webp",
+        "alt": "Rounded shrubs and mulched beds beside a covered front porch",
+        "width": 826,
+        "height": 1100,
+        "source": "raw:320",
+        "source_sha": "353dd61758e6cc9f678ec0b12f87844d32dcf28f",
+        "asset_sha": "48f83133e1bc1520efc3ac519f2b8e940a3a0d29",
+        "asset_bytes": 195052,
+        "replaced": true
+      },
+      {
+        "slot": "edwards-mulched-border-walkway.webp",
+        "asset": "assets/images/services/bed-maintenance/trimmed-foundation-shrubs-mulched-beds-green-lawn.webp",
+        "alt": "Trimmed foundation shrubs and mulched beds beside a green lawn",
+        "width": 826,
+        "height": 1100,
+        "source": "raw:103",
+        "source_sha": "cee218af835e5cf991a7b34d2ba77bd5a3d15bab",
+        "asset_sha": "e5415edc86f603e1b75c6209a30fa0f4df2c113e",
+        "asset_bytes": 193016,
+        "replaced": true
+      },
+      {
+        "slot": "edwards-shaped-shrubs-driveway.webp",
+        "asset": "assets/images/services/bed-maintenance/circular-planting-island-edged-stone-driveway.webp",
+        "alt": "Circular planting island edged with stone beside a driveway",
+        "width": 826,
+        "height": 1100,
+        "source": "raw:291",
+        "source_sha": "836b459e8fde81b2fa715d981a53596f1bbccbf2",
+        "asset_sha": "0a2c5f0f369963ba5912157f14f569cb8a76f8d2",
+        "asset_bytes": 282310,
+        "replaced": true
+      }
+    ],
+    "services/drainage": [
+      {
+        "slot": "drainage-aerial.jpg",
+        "asset": "assets/images/services/drainage/aerial-view-residential-drainage-installation-progress-home.jpg",
+        "alt": "Aerial view of a residential drainage installation in progress beside a home",
+        "width": 1200,
+        "height": 900,
+        "source": "existing:drainage-aerial.jpg",
+        "source_sha": "70b26a19e095987ec28d6e61094642bffcea97e8",
+        "asset_sha": "70b26a19e095987ec28d6e61094642bffcea97e8",
+        "asset_bytes": 278496,
+        "replaced": false
+      },
+      {
+        "slot": "drainage-downspout.jpg",
+        "asset": "assets/images/services/drainage/downspout-connected-drainage-pipe-open-trench.jpg",
+        "alt": "Downspout connected to drainage pipe in an open trench",
+        "width": 900,
+        "height": 1200,
+        "source": "existing:drainage-downspout.jpg",
+        "source_sha": "2204e7558bebfaa6b775ec43a380c42348340817",
+        "asset_sha": "2204e7558bebfaa6b775ec43a380c42348340817",
+        "asset_bytes": 296093,
+        "replaced": false
+      },
+      {
+        "slot": "drainage-trench.jpg",
+        "asset": "assets/images/services/drainage/drainage-pipes-laid-trenches-house.jpg",
+        "alt": "Drainage pipes laid in trenches beside a house",
+        "width": 900,
+        "height": 1200,
+        "source": "existing:drainage-trench.jpg",
+        "source_sha": "1a0dfe9e810b8e646f76b2d93c99d5aa11d72208",
+        "asset_sha": "1a0dfe9e810b8e646f76b2d93c99d5aa11d72208",
+        "asset_bytes": 365913,
+        "replaced": false
+      },
+      {
+        "slot": "landscaping.webp",
+        "asset": "assets/images/services/drainage/aerial-view-excavator-drainage-trenches-house.webp",
+        "alt": "Aerial view of an excavator and drainage trenches beside a house",
+        "width": 1200,
+        "height": 800,
+        "source": "existing:landscaping.webp",
+        "source_sha": "63784e439b38c60c2054908ff4b3826fb5905df8",
+        "asset_sha": "63784e439b38c60c2054908ff4b3826fb5905df8",
+        "asset_bytes": 217576,
+        "replaced": false
+      }
+    ],
+    "services/fall-winter-cleanup": [
+      {
+        "slot": "fall-winter-cleanup.webp",
+        "asset": "assets/images/services/fall-winter-cleanup/landscaper-using-leaf-blower-clear-fallen-leaves-from-lawn.webp",
+        "alt": "Landscaper using a leaf blower to clear fallen leaves from a lawn",
+        "width": 1200,
+        "height": 800,
+        "source": "existing:fall-winter-cleanup.webp",
+        "source_sha": "cbc95d1b40285f6d673fef1be39b3522f8c9f834",
+        "asset_sha": "cbc95d1b40285f6d673fef1be39b3522f8c9f834",
+        "asset_bytes": 488436,
+        "replaced": false
+      },
+      {
+        "slot": "edwards-fallen-leaves-side-lawn.webp",
+        "asset": "assets/images/services/fall-winter-cleanup/fallen-leaves-grass-brick-home-shrubs.webp",
+        "alt": "Fallen leaves on grass beside a brick home and shrubs",
+        "width": 826,
+        "height": 1100,
+        "source": "existing:edwards-fallen-leaves-side-lawn.webp",
+        "source_sha": "68cd47f82efab3e53946900c578504dfb29c4c1c",
+        "asset_sha": "68cd47f82efab3e53946900c578504dfb29c4c1c",
+        "asset_bytes": 217712,
+        "replaced": false
+      },
+      {
+        "slot": "edwards-dormant-season-front-lawn.webp",
+        "asset": "assets/images/services/fall-winter-cleanup/dormant-season-lawn-front-planting-beds-house.webp",
+        "alt": "Dormant-season lawn and front planting beds beside a house",
+        "width": 826,
+        "height": 1100,
+        "source": "existing:edwards-dormant-season-front-lawn.webp",
+        "source_sha": "af60e55c4833268c050700c5a7042ab925b44db6",
+        "asset_sha": "af60e55c4833268c050700c5a7042ab925b44db6",
+        "asset_bytes": 202648,
+        "replaced": false
+      },
+      {
+        "slot": "edwards-dormant-season-mulched-beds.webp",
+        "asset": "assets/images/services/fall-winter-cleanup/aerial-view-mulched-planting-areas-bare-trees-dormant-season.webp",
+        "alt": "Aerial view of mulched planting areas and bare trees in a dormant-season landscape",
+        "width": 1100,
+        "height": 826,
+        "source": "existing:edwards-dormant-season-mulched-beds.webp",
+        "source_sha": "696b12689115d9592fbd190fe200087f0d67f86f",
+        "asset_sha": "696b12689115d9592fbd190fe200087f0d67f86f",
+        "asset_bytes": 317918,
+        "replaced": false
+      }
+    ],
+    "services/fertilization-weed-control": [
+      {
+        "slot": "fertilization-weed-control.webp",
+        "asset": "assets/images/services/fertilization-weed-control/lawn-care-worker-spraying-grass-handheld-sprayer.webp",
+        "alt": "Lawn care worker spraying grass with a handheld sprayer",
+        "width": 1200,
+        "height": 800,
+        "source": "existing:fertilization-weed-control.webp",
+        "source_sha": "91d5886b2f0e271ccb2a7688af2ab4aeca15013d",
+        "asset_sha": "91d5886b2f0e271ccb2a7688af2ab4aeca15013d",
+        "asset_bytes": 67110,
+        "replaced": false
+      },
+      {
+        "slot": "edwards-mowed-lawn-residential-aerial.webp",
+        "asset": "assets/images/services/fertilization-weed-control/green-lawn-maintained-landscaped-beds-brick-house.webp",
+        "alt": "Green lawn and maintained landscaped beds beside a brick house",
+        "width": 826,
+        "height": 1100,
+        "source": "raw:139",
+        "source_sha": "f824f5317ced6613225146b5f2669095d76ca1de",
+        "asset_sha": "f0c5ab4771065e440b6e4d20761b73633c2a9e72",
+        "asset_bytes": 194978,
+        "replaced": true
+      },
+      {
+        "slot": "edwards-striped-lawn-open-landscape.webp",
+        "asset": "assets/images/services/fertilization-weed-control/broad-green-lawn-curved-mowing-stripes.webp",
+        "alt": "Broad green lawn with curved mowing stripes",
+        "width": 826,
+        "height": 1100,
+        "source": "raw:278",
+        "source_sha": "f1157b760f8d58594869e8c8bbecfe101279e5f7",
+        "asset_sha": "a3e5f42eded64baa9d822c2921c233194f5d5160",
+        "asset_bytes": 159246,
+        "replaced": true
+      },
+      {
+        "slot": "edwards-striped-lawn-sidewalk.webp",
+        "asset": "assets/images/services/fertilization-weed-control/mowing-stripes-green-lawn-framed-by-mature-trees.webp",
+        "alt": "Mowing stripes on a green lawn framed by mature trees",
+        "width": 826,
+        "height": 1100,
+        "source": "raw:191",
+        "source_sha": "43e06b4850fdf2ac116402860cd0cd3b817e8279",
+        "asset_sha": "de16449d17bc3ff9d47a42f0a14e6e6d7036079b",
+        "asset_bytes": 192406,
+        "replaced": true
+      }
+    ],
+    "services/hardscaping": [
+      {
+        "slot": "hardscape-banner-highres.jpg",
+        "asset": "assets/images/services/hardscaping/edwards-crew-member-working-pavers.jpg",
+        "alt": "Team member working with pavers",
+        "width": 1600,
+        "height": 1364,
+        "source": "existing:hardscape-banner-highres.jpg",
+        "source_sha": "ec25565c6449ea22c246ba5e9ec2d57906630e3a",
+        "asset_sha": "ec25565c6449ea22c246ba5e9ec2d57906630e3a",
+        "asset_bytes": 238449,
+        "replaced": false
+      },
+      {
+        "slot": "hardscape-walkway-highres.jpg",
+        "asset": "assets/images/services/hardscaping/paver-walkway-leading-home.jpg",
+        "alt": "Paver walkway leading to a home",
+        "width": 900,
+        "height": 1200,
+        "source": "existing:hardscape-walkway-highres.jpg",
+        "source_sha": "b152224c5533c14cd8c7d60a25aaa7248a95b479",
+        "asset_sha": "b152224c5533c14cd8c7d60a25aaa7248a95b479",
+        "asset_bytes": 168849,
+        "replaced": false
+      },
+      {
+        "slot": "hardscape-patio-highres.jpg",
+        "asset": "assets/images/services/hardscaping/paver-patio-outdoor-seating.jpg",
+        "alt": "Paver patio with outdoor seating",
+        "width": 900,
+        "height": 1200,
+        "source": "existing:hardscape-patio-highres.jpg",
+        "source_sha": "63fa055f660d42bfa69ca7e794908296a545f169",
+        "asset_sha": "63fa055f660d42bfa69ca7e794908296a545f169",
+        "asset_bytes": 191669,
+        "replaced": false
+      },
+      {
+        "slot": "hardscape-retaining-highres.jpg",
+        "asset": "assets/images/services/hardscaping/retaining-wall-under-construction-gravel-along-back-wall.webp",
+        "alt": "Retaining wall under construction with gravel along the back of the wall",
+        "width": 826,
+        "height": 1100,
+        "source": "raw:403",
+        "source_sha": "128ce39837503296c10e1db25fe21910967b4a4c",
+        "asset_sha": "154938134e4f1c1be32712d43358550ea1324eed",
+        "asset_bytes": 191342,
+        "replaced": true
+      },
+      {
+        "slot": "edwards-paver-installation-detail.webp",
+        "asset": "assets/images/services/hardscaping/paver-installation-work-area-tools-compacted-base-material.webp",
+        "alt": "Paver installation work area with tools and compacted base material",
+        "width": 1100,
+        "height": 692,
+        "source": "raw:056",
+        "source_sha": "6c2818567174b9444a8358061d32d39794213dc4",
+        "asset_sha": "65c7c1691a994c2b3dfdfe538c35046219322991",
+        "asset_bytes": 135404,
+        "replaced": true
+      },
+      {
+        "slot": "edwards-retaining-wall-construction.webp",
+        "asset": "assets/images/services/hardscaping/curved-front-walkway-and-landscaped-planting-beds.webp",
+        "alt": "Finished curved front walkway bordered by landscaped mulched beds and neatly trimmed shrubs",
+        "width": 1080,
+        "height": 720,
+        "source": "raw:487",
+        "source_sha": "c3ec4b82890c236d8b8651563e40d1541177bfb3",
+        "asset_sha": "713e8c0113fc470b64e232bc82ef2fb55110ea48",
+        "asset_bytes": 256934,
+        "replaced": true
+      },
+      {
+        "slot": "edwards-paver-project-aerial-in-progress.webp",
+        "asset": "assets/images/services/hardscaping/overhead-view-square-paved-surface-construction-materials-nearby.webp",
+        "alt": "Overhead view of a square paved surface with construction materials nearby",
+        "width": 1100,
+        "height": 826,
+        "source": "existing:edwards-paver-project-aerial-in-progress.webp",
+        "source_sha": "58a07e68d94c227271c0e2da095bf188eb7b018d",
+        "asset_sha": "58a07e68d94c227271c0e2da095bf188eb7b018d",
+        "asset_bytes": 277580,
+        "replaced": false
+      }
+    ],
+    "services": [
+      {
+        "slot": "crew-pavers-full.jpg",
+        "asset": "assets/images/services/overview/edwards-crew-working-paver-walkway.webp",
+        "alt": "The team working on a paver walkway",
+        "width": 1440,
+        "height": 804,
+        "source": "existing:crew-pavers-full.jpg",
+        "source_sha": "c0b733c131c9744ba1b7f698915b9c2fe22c88f5",
+        "asset_sha": "24fe5caf102df1026b98d29c15a7161ac6a9792b",
+        "asset_bytes": 230258,
+        "replaced": false
+      },
+      {
+        "slot": "patio-highres-1.jpg",
+        "asset": "assets/images/our-work/paver-patio/overhead-view-paver-patio-framed-by-retaining-walls.jpg",
+        "alt": "Overhead view of the finished paver patio framed by retaining walls",
+        "width": 1067,
+        "height": 1600,
+        "source": "existing:patio-highres-3.jpg",
+        "source_sha": "47d1f74c085c0d28b3b6c836621da551e72eadf7",
+        "asset_sha": "47d1f74c085c0d28b3b6c836621da551e72eadf7",
+        "asset_bytes": 331206,
+        "replaced": true,
+        "project_preview": "our-work/paver-patio"
+      },
+      {
+        "slot": "terraced-wall-project-1.jpg",
+        "asset": "assets/images/our-work/terraced-retaining-walls/close-view-shrubs-terraced-decorative-stone-bed.jpg",
+        "alt": "Close view of shrubs in the terraced decorative stone bed",
+        "width": 933,
+        "height": 1400,
+        "source": "existing:terraced-wall-project-3.jpg",
+        "source_sha": "83be504e8fe235b26f31887dcc24de169827af40",
+        "asset_sha": "83be504e8fe235b26f31887dcc24de169827af40",
+        "asset_bytes": 328029,
+        "replaced": true,
+        "project_preview": "our-work/terraced-retaining-walls"
+      }
+    ],
+    "services/landscape-design": [
+      {
+        "slot": "landscape-design.webp",
+        "asset": "assets/images/services/landscape-design/landscape-design-drawing-showing-stone-driveway-columns-construction-details.webp",
+        "alt": "Landscape design drawing showing stone driveway columns and construction details",
+        "width": 1200,
+        "height": 800,
+        "source": "existing:landscape-design.webp",
+        "source_sha": "c9ceacfee9b518d314a7e7e0d0004d15fdfae3d0",
+        "asset_sha": "c9ceacfee9b518d314a7e7e0d0004d15fdfae3d0",
+        "asset_bytes": 65838,
+        "replaced": false
+      },
+      {
+        "slot": "edwards-terraced-planted-patio.webp",
+        "asset": "assets/images/services/landscape-design/aerial-view-curved-retaining-walls-lawn-paved-outdoor-space.webp",
+        "alt": "Aerial view of curved retaining walls, lawn and paved outdoor space",
+        "width": 1100,
+        "height": 826,
+        "source": "raw:559",
+        "source_sha": "c6ef6ecfb90545c2c88ab1bf761d9ea640b55f45",
+        "asset_sha": "956b802748b454eb16f1be7405200c52e1110c37",
+        "asset_bytes": 199212,
+        "replaced": true
+      },
+      {
+        "slot": "edwards-brick-walkway-stone-beds.webp",
+        "asset": "assets/images/services/landscape-design/brick-walkway-framed-by-decorative-stone-beds-plants.webp",
+        "alt": "Brick walkway framed by decorative stone beds and plants",
+        "width": 826,
+        "height": 1100,
+        "source": "existing:edwards-brick-walkway-stone-beds.webp",
+        "source_sha": "a7772c902563bde7c6d92fadcac080210a42b03f",
+        "asset_sha": "a7772c902563bde7c6d92fadcac080210a42b03f",
+        "asset_bytes": 277510,
+        "replaced": false
+      },
+      {
+        "slot": "edwards-curved-wall-patio-aerial.webp",
+        "asset": "assets/images/services/landscape-design/stone-walkway-framed-by-neatly-shaped-evergreen-shrubs.webp",
+        "alt": "Stone walkway framed by neatly shaped evergreen shrubs",
+        "width": 696,
+        "height": 1100,
+        "source": "raw:316",
+        "source_sha": "de5a20270101d1cf0490a78a7c64e27997cf099f",
+        "asset_sha": "d8dedc07c54bcf33c069e5551c629b4f0aab98c7",
+        "asset_bytes": 154094,
+        "replaced": true
+      }
+    ],
+    "services/landscaping": [
+      {
+        "slot": "crew-landscaping.jpg",
+        "asset": "assets/images/services/landscaping/edwards-crew-working-garden-bed.webp",
+        "alt": "The team working in a garden bed",
+        "width": 800,
+        "height": 1200,
+        "source": "existing:crew-landscaping.jpg",
+        "source_sha": "f9e975adf3996849568e9d9a225359cb409a1477",
+        "asset_sha": "0b2882d221e82cb0e88b09984382c7a3c2ecbef0",
+        "asset_bytes": 119166,
+        "replaced": false
+      },
+      {
+        "slot": "landscape-excavator.jpg",
+        "asset": "assets/images/services/landscaping/crew-member-operating-excavator-landscape-project.jpg",
+        "alt": "Crew member operating an excavator on a landscape project",
+        "width": 800,
+        "height": 1200,
+        "source": "existing:landscape-excavator.jpg",
+        "source_sha": "5cb69b59a280c4ad6f3898f72a9db3eee97c1cc7",
+        "asset_sha": "5cb69b59a280c4ad6f3898f72a9db3eee97c1cc7",
+        "asset_bytes": 135288,
+        "replaced": false
+      },
+      {
+        "slot": "landscape-bed-work.jpg",
+        "asset": "assets/images/services/landscaping/crew-working-landscape-bed-building.jpg",
+        "alt": "Crew working in a landscape bed beside a building",
+        "width": 800,
+        "height": 1200,
+        "source": "existing:landscape-bed-work.jpg",
+        "source_sha": "c878127cf33652977e16acc4ebffe0b7d64bf667",
+        "asset_sha": "c878127cf33652977e16acc4ebffe0b7d64bf667",
+        "asset_bytes": 153239,
+        "replaced": false
+      },
+      {
+        "slot": "landscape-crew-work.jpg",
+        "asset": "assets/images/services/landscaping/crew-working-outdoor-project-near-water.jpg",
+        "alt": "Crew working on an outdoor project near water",
+        "width": 800,
+        "height": 1200,
+        "source": "existing:landscape-crew-work.jpg",
+        "source_sha": "34bea684d4baa1bba34459e8ccafdd31dee000eb",
+        "asset_sha": "34bea684d4baa1bba34459e8ccafdd31dee000eb",
+        "asset_bytes": 241605,
+        "replaced": false
+      },
+      {
+        "slot": "edwards-terraced-planted-patio.webp",
+        "asset": "assets/images/services/landscaping/landscaped-lawn-planting-beds-front-brick-home.webp",
+        "alt": "Landscaped lawn and planting beds in front of a brick home",
+        "width": 826,
+        "height": 1100,
+        "source": "raw:398",
+        "source_sha": "c2525b3a71007bc8bd1987da13fd3d7ee8883a46",
+        "asset_sha": "1da829fc0e0727eba365d7ccf2a124fcd0067a82",
+        "asset_bytes": 188704,
+        "replaced": true
+      },
+      {
+        "slot": "edwards-brick-walkway-stone-beds.webp",
+        "asset": "assets/images/services/landscaping/mature-evergreen-mulched-planting-bed-curved-walkway.webp",
+        "alt": "Mature evergreen and mulched planting bed beside a curved walkway",
+        "width": 826,
+        "height": 1100,
+        "source": "raw:258",
+        "source_sha": "19cfbbb55fd9cf683c971bc8d97aa427bc4cfc66",
+        "asset_sha": "983bd9a4a99ae4f3df45b481ef7bb9363d785358",
+        "asset_bytes": 262026,
+        "replaced": true
+      },
+      {
+        "slot": "edwards-paver-walkway-front-planting.webp",
+        "asset": "assets/images/services/landscaping/curved-front-walkway-bordered-by-shrubs-mulched-planting-bed.webp",
+        "alt": "Curved front walkway bordered by shrubs and a mulched planting bed",
+        "width": 826,
+        "height": 1100,
+        "source": "raw:153",
+        "source_sha": "441ce0b55c6a638f3978e8772407ed5b5da2346f",
+        "asset_sha": "43e4fe764d96edc7447a65a6376b14127784d4e4",
+        "asset_bytes": 186484,
+        "replaced": true
+      }
+    ],
+    "services/mowing": [
+      {
+        "slot": "lawn-hero.jpg",
+        "asset": "assets/images/services/mowing/mowed-lawn-curved-stripes-mountain-views.webp",
+        "alt": "Mowed lawn with curved stripes and mountain views",
+        "width": 1200,
+        "height": 900,
+        "source": "existing:lawn-hero.jpg",
+        "source_sha": "5a7254916059ff3943b17bcabb350edec1c2beb8",
+        "asset_sha": "fa316187ec90d8ae1020cee4cb91a3e16c0ecd88",
+        "asset_bytes": 267810,
+        "replaced": false
+      },
+      {
+        "slot": "lawn-front.jpg",
+        "asset": "assets/images/services/mowing/aerial-view-wide-striped-lawn-landscaped-residential-drive.webp",
+        "alt": "Aerial view of a wide striped lawn and landscaped residential drive",
+        "width": 1100,
+        "height": 826,
+        "source": "raw:517",
+        "source_sha": "5ab68b14b38c57fe67607e6c960db52c45ad8f98",
+        "asset_sha": "19abb288490636f11ed0260ae93116e51160a124",
+        "asset_bytes": 171286,
+        "replaced": true
+      },
+      {
+        "slot": "lawn-brick.jpg",
+        "asset": "assets/images/services/mowing/mowed-lawn-planting-beds-outside-brick-home.webp",
+        "alt": "Mowed lawn and planting beds outside a brick home",
+        "width": 1100,
+        "height": 826,
+        "source": "existing:lawn-brick.jpg",
+        "source_sha": "59f7a5ff323648ef70cf9fcf374d54f218c674b0",
+        "asset_sha": "51035c62bc63589412e8bc47914954bf5fb27b53",
+        "asset_bytes": 169742,
+        "replaced": false
+      },
+      {
+        "slot": "lawn-pond.jpg",
+        "asset": "assets/images/services/mowing/striped-lawn-pond.webp",
+        "alt": "Striped lawn beside a pond",
+        "width": 1100,
+        "height": 826,
+        "source": "existing:lawn-pond.jpg",
+        "source_sha": "9880c049b3ea53956c1e03203617ce150cf67c91",
+        "asset_sha": "b9481efeac1ab16be28761edac948fd46ca81f9d",
+        "asset_bytes": 158262,
+        "replaced": false
+      },
+      {
+        "slot": "edwards-mowing-crew-sunlit-lawn.webp",
+        "asset": "assets/images/services/mowing/mower-curved-walkway-freshly-striped-lawn.webp",
+        "alt": "Mower beside a curved walkway and freshly striped lawn",
+        "width": 826,
+        "height": 1100,
+        "source": "raw:260",
+        "source_sha": "567167eac3bcf163aa09eed7adadee6429b4a0b8",
+        "asset_sha": "0e4e4cf1e635db4fdf13f0e9b0da564b81d782b9",
+        "asset_bytes": 170210,
+        "replaced": true
+      },
+      {
+        "slot": "freshly-mowed-striped-lawn-wooded-edge.webp",
+        "asset": "assets/images/services/mowing/freshly-mowed-striped-lawn-wooded-edge.webp",
+        "alt": "Freshly mowed lawn with defined alternating stripes beside a wooded edge",
+        "width": 1050,
+        "height": 700,
+        "source": "raw:060",
+        "source_sha": "1bcff29694ea4c5e0fb2294dd47ca43dfee7c550",
+        "asset_sha": "4d1a7f571dd3aa37da6ef825aae9889128a26a2c",
+        "asset_bytes": 268164,
+        "replaced": false
+      },
+      {
+        "slot": "edwards-striped-lawn-sidewalk.webp",
+        "asset": "assets/images/services/mowing/even-mowing-stripes-residential-sidewalk.webp",
+        "alt": "Even mowing stripes beside a residential sidewalk",
+        "width": 826,
+        "height": 1100,
+        "source": "existing:edwards-striped-lawn-sidewalk.webp",
+        "source_sha": "ff699ebbd7ef53d96fac61fe2c5dfbcfc250686d",
+        "asset_sha": "ff699ebbd7ef53d96fac61fe2c5dfbcfc250686d",
+        "asset_bytes": 151934,
+        "replaced": false
+      }
+    ],
+    "services/mulching": [
+      {
+        "slot": "edwards-mulched-front-beds-aerial.webp",
+        "asset": "assets/images/services/mulching/aerial-view-freshly-mulched-beds-shrubs-front-home.jpg",
+        "alt": "Aerial view of freshly mulched beds and shrubs in front of a home",
+        "width": 1600,
+        "height": 1200,
+        "source": "existing:mulch-front-aerial.jpg",
+        "source_sha": "1b7374adf8faca5ca84a0de891018f7f724b89f0",
+        "asset_sha": "1b7374adf8faca5ca84a0de891018f7f724b89f0",
+        "asset_bytes": 616457,
+        "replaced": true
+      },
+      {
+        "slot": "mulch-front-aerial.jpg",
+        "asset": "assets/images/services/mulching/freshly-mulched-planting-beds-brick-home-front-walkway.webp",
+        "alt": "Freshly mulched planting beds around a brick home and front walkway",
+        "width": 1100,
+        "height": 826,
+        "source": "raw:015",
+        "source_sha": "2a6186d160b2607e103384640b817ba1fc2db195",
+        "asset_sha": "bc23721a17e34dc84823f345422dceeb200f6616",
+        "asset_bytes": 304284,
+        "replaced": true
+      },
+      {
+        "slot": "mulch-walkway-highres.jpg",
+        "asset": "assets/images/services/mulching/freshly-mulched-beds-curved-walkway.jpg",
+        "alt": "Freshly mulched beds beside a curved walkway",
+        "width": 900,
+        "height": 1200,
+        "source": "existing:mulch-walkway-highres.jpg",
+        "source_sha": "ef934d63f4f40ac990d6d1c305f153a61495aef5",
+        "asset_sha": "ef934d63f4f40ac990d6d1c305f153a61495aef5",
+        "asset_bytes": 234683,
+        "replaced": false
+      },
+      {
+        "slot": "mulch-aerial-highres.jpg",
+        "asset": "assets/images/services/mulching/aerial-view-house-mulched-landscape-beds.jpg",
+        "alt": "Aerial view of a house with mulched landscape beds",
+        "width": 1600,
+        "height": 1200,
+        "source": "existing:mulch-aerial-highres.jpg",
+        "source_sha": "590d58743674e947278adfdb3801b230841cf535",
+        "asset_sha": "590d58743674e947278adfdb3801b230841cf535",
+        "asset_bytes": 424776,
+        "replaced": false
+      },
+      {
+        "slot": "edwards-mulched-border-walkway.webp",
+        "asset": "assets/images/services/mulching/mulched-garden-border-lawn-fence.webp",
+        "alt": "Mulched garden border beside a lawn and fence",
+        "width": 826,
+        "height": 1100,
+        "source": "existing:edwards-mulched-border-walkway.webp",
+        "source_sha": "03d95b6ddf777307d33b953611905594197d4ec0",
+        "asset_sha": "03d95b6ddf777307d33b953611905594197d4ec0",
+        "asset_bytes": 328358,
+        "replaced": false
+      },
+      {
+        "slot": "edwards-mulched-tree-bed.webp",
+        "asset": "assets/images/services/mulching/mature-tree-surrounded-by-dark-mulched-bed-lawn.webp",
+        "alt": "A mature tree surrounded by a dark mulched bed in a lawn",
+        "width": 826,
+        "height": 1100,
+        "source": "existing:edwards-mulched-tree-bed.webp",
+        "source_sha": "f4a233049dd346536e3e5284c503aee12a76fec7",
+        "asset_sha": "f4a233049dd346536e3e5284c503aee12a76fec7",
+        "asset_bytes": 323298,
+        "replaced": false
+      },
+      {
+        "slot": "edwards-dormant-season-mulched-beds.webp",
+        "asset": "assets/images/services/mulching/dark-mulch-planting-beds-residential-driveway.webp",
+        "alt": "Dark mulch around planting beds beside a residential driveway",
+        "width": 826,
+        "height": 1100,
+        "source": "raw:117",
+        "source_sha": "fd0eab61f245616edded4debfdb3bd104296b7ec",
+        "asset_sha": "9bc7f2c937fe42632b9447f74bd1f204f7201642",
+        "asset_bytes": 164910,
+        "replaced": true
+      }
+    ],
+    "services/tree-shrub-care": [
+      {
+        "slot": "shrub-hero-fixed.jpg",
+        "asset": "assets/images/services/tree-shrub-care/trees-shrubs-mulched-landscape-bed.jpg",
+        "alt": "Trees and shrubs in a mulched landscape bed",
+        "width": 900,
+        "height": 1200,
+        "source": "existing:shrub-hero-fixed.jpg",
+        "source_sha": "24c2886a38e6a74f1083e4c935a21d205b91b796",
+        "asset_sha": "24c2886a38e6a74f1083e4c935a21d205b91b796",
+        "asset_bytes": 318641,
+        "replaced": false
+      },
+      {
+        "slot": "shrub-front.jpg",
+        "asset": "assets/images/services/tree-shrub-care/aerial-view-shaped-shrubs-mulched-beds.webp",
+        "alt": "Aerial view of shaped shrubs and mulched beds",
+        "width": 1100,
+        "height": 826,
+        "source": "existing:shrub-front.jpg",
+        "source_sha": "1706bedd6f4029604d91a6660aec44690abd7147",
+        "asset_sha": "b5876e560c9ff8d6a8a77a921c5497561b381c2a",
+        "asset_bytes": 286048,
+        "replaced": false
+      },
+      {
+        "slot": "shrub-install-fixed.jpg",
+        "asset": "assets/images/services/tree-shrub-care/shrubs-arranged-mulched-planting-bed.jpg",
+        "alt": "Shrubs arranged in a mulched planting bed",
+        "width": 900,
+        "height": 1200,
+        "source": "existing:shrub-install-fixed.jpg",
+        "source_sha": "1d7dcb87c94b377863acda6253047ed22840e13b",
+        "asset_sha": "1d7dcb87c94b377863acda6253047ed22840e13b",
+        "asset_bytes": 246840,
+        "replaced": false
+      },
+      {
+        "slot": "shrub-garden-fixed.jpg",
+        "asset": "assets/images/services/tree-shrub-care/evergreen-shrubs-mulched-landscape-bed.jpg",
+        "alt": "Evergreen shrubs in a mulched landscape bed",
+        "width": 900,
+        "height": 1200,
+        "source": "existing:shrub-garden-fixed.jpg",
+        "source_sha": "f46d93be1515ab58a04f3880d9b96a256e470a5b",
+        "asset_sha": "f46d93be1515ab58a04f3880d9b96a256e470a5b",
+        "asset_bytes": 205931,
+        "replaced": false
+      },
+      {
+        "slot": "edwards-evergreen-shrubs-lawn.webp",
+        "asset": "assets/images/services/tree-shrub-care/evergreen-shrubs-flowering-plants-shaped-landscape-bed.webp",
+        "alt": "Evergreen shrubs and flowering plants in a shaped landscape bed",
+        "width": 826,
+        "height": 1100,
+        "source": "existing:edwards-evergreen-shrubs-lawn.webp",
+        "source_sha": "2cb2b4e1ecea6b4cceaf68c991a08eceb8efbe00",
+        "asset_sha": "2cb2b4e1ecea6b4cceaf68c991a08eceb8efbe00",
+        "asset_bytes": 183778,
+        "replaced": false
+      },
+      {
+        "slot": "edwards-shaped-shrubs-driveway.webp",
+        "asset": "assets/images/services/tree-shrub-care/neatly-shaped-shrubs-edging-driveway-beneath-mature-tree.webp",
+        "alt": "Neatly shaped shrubs edging a driveway beneath a mature tree",
+        "width": 826,
+        "height": 1100,
+        "source": "existing:edwards-shaped-shrubs-driveway.webp",
+        "source_sha": "b5af1e1732f23d3e2f4acfe5d69fbe2d48011b66",
+        "asset_sha": "b5af1e1732f23d3e2f4acfe5d69fbe2d48011b66",
+        "asset_bytes": 195594,
+        "replaced": false
+      },
+      {
+        "slot": "edwards-mulched-tree-bed.webp",
+        "asset": "assets/images/services/tree-shrub-care/neatly-mulched-circular-tree-bed-driveway.webp",
+        "alt": "A neatly mulched circular tree bed beside a driveway",
+        "width": 826,
+        "height": 1100,
+        "source": "raw:203",
+        "source_sha": "b639af64d8a3be4d8707a48625c8c0a9defb2bad",
+        "asset_sha": "f691ab7c1a32585bc3dadd8248b841a706fafd66",
+        "asset_bytes": 306240,
+        "replaced": true
+      }
+    ]
+  }
+}

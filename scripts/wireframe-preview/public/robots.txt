@@ -1,0 +1,3 @@
+# Wireframe preview: crawlers may read each page's noindex directive.
+User-agent: *
+Allow: /
